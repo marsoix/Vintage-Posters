@@ -79,8 +79,8 @@ The archive reads `src/data/items.json`. A small demo dataset is committed so th
 The script (`scripts/fetch-europeana.mjs`) queries the Europeana Search API with:
 
 ```text
-query      = (poster OR affiche OR plakat OR advertisement)
-             AND proxy_dc_type:(poster OR affiche OR plakat OR advertisement)
+query      = (poster OR affiche OR plakat OR cartel OR manifesto OR advertisement)
+             AND proxy_dc_type:(poster OR affiche OR plakat OR cartel OR manifesto)
 qf         = TYPE:IMAGE
 reusability= open
 media      = true
@@ -89,6 +89,8 @@ cursor     = *  (then follows nextCursor)
 ```
 
 The `proxy_dc_type` filter keeps actual posters in the result set instead of maps, stamps or medical plates that merely mention one of the words. You can override the query for another niche with `EUROPEANA_QUERY` in `.env`.
+
+Cursor pagination (`cursor=*` followed by `nextCursor`) has no 1,000-record ceiling like the old `start` parameter, so the same script can collect 3,000–5,000 records by raising `EUROPEANA_TARGET_ITEMS`. `EUROPEANA_MAX_PAGES` is an optional safety cap; by default it scales with the target.
 
 It keeps records that have `edmIsShownBy` or `edmPreview`, follows the cursor until it reaches ~700 valid records (configurable via `EUROPEANA_TARGET_ITEMS`), deduplicates by record and image URL, normalises the metadata and writes compact JSON to `src/data/items.json`.
 

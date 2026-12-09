@@ -25,7 +25,7 @@ const siteUrl = (import.meta.env.SITE || 'https://vintageposters.online').replac
  */
 export const SITE = {
   name: 'Vintage Posters & Ads Archive',
-  shortName: 'Vintage Archive',
+  shortName: 'Vintage Posters',
   tagline: 'Printed ephemera from the golden age of the poster.',
   description:
     'A curated archive of vintage posters, advertisements and printed ephemera from open European cultural heritage collections. Browse by era, country, category and license.',

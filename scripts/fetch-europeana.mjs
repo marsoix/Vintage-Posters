@@ -21,10 +21,9 @@ const API_URL = 'https://api.europeana.eu/record/v2/search.json';
 
 const QUERY =
   process.env.EUROPEANA_QUERY ||
-  '(poster OR affiche OR plakat OR advertisement) AND proxy_dc_type:(poster OR affiche OR plakat OR advertisement)';
+  '(poster OR affiche OR plakat OR cartel OR manifesto OR advertisement) AND proxy_dc_type:(poster OR affiche OR plakat OR cartel OR manifesto)';
 const DEFAULT_TARGET = 700;
 const DEFAULT_ROWS = 100;
-const MAX_PAGES = 16;
 const PAGE_DELAY_MS = 450;
 
 function loadDotEnv(file) {
@@ -312,6 +311,9 @@ async function main() {
 
   const target = Number(process.env.EUROPEANA_TARGET_ITEMS) || DEFAULT_TARGET;
   const rows = Math.min(Number(process.env.EUROPEANA_ROWS) || DEFAULT_ROWS, 100);
+  // Cursor pagination has no 1,000-record ceiling, so allow enough pages for
+  // large archives (3,000–5,000+) while keeping a safety cap.
+  const maxPages = Number(process.env.EUROPEANA_MAX_PAGES) || Math.max(20, Math.ceil(target / rows) * 6);
 
   console.log(`\nQuerying Europeana for ${target} reusable poster images…\n`);
 
@@ -321,7 +323,7 @@ async function main() {
   const seen = new Set();
   const seenImages = new Set();
 
-  while (cursor && collected.length < target && page < MAX_PAGES) {
+  while (cursor && collected.length < target && page < maxPages) {
     page += 1;
     const data = await fetchPage(apiKey, cursor, rows);
 

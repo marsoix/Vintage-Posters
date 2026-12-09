@@ -13,7 +13,7 @@ The site is fully static: no backend, database, accounts or tracking. It deploys
 - Quick-view modal plus one static, indexable page per poster at `/poster/[id]/`.
 - Auto-generated category and era collections at `/collections/[slug]/` with unique intros, skipped when they would be thin.
 - Related-poster internal linking on every record.
-- JSON-LD (`VisualArtwork`, `CollectionPage`, `BreadcrumbList`, `WebSite`), dynamic Open Graph/Twitter tags, `sitemap-index.xml` and `robots.txt`.
+- JSON-LD (`VisualArtwork`, `CollectionPage`, `BreadcrumbList`, `WebSite`), dynamic Open Graph/Twitter tags, `sitemap.xml` (plus `sitemap-index.xml`) and `robots.txt`.
 - Pinterest-ready metadata and save buttons on cards, modal and detail pages.
 - Cloudflare Pages `_headers` file for sensible caching and security defaults.
 
@@ -187,7 +187,7 @@ Swap those pieces and the same app can hold botanical plates, railway ephemera, 
    - **Build output directory:** `dist`
    - **Node version:** set `NODE_VERSION=20.12` or higher (or rely on the current default).
 4. Add an environment variable if your domain is not the fallback:
-   - `SITE_URL=https://your-project.pages.dev` (or your custom domain)
+   - `SITE_URL=https://vintageposters.online`
 5. Deploy. Every push builds a new static version.
 
 No adapter or server runtime is required. The `public/_headers` file is copied to `dist/_headers` and picked up by Cloudflare Pages automatically.

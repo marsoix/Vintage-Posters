@@ -16,7 +16,7 @@ export interface TagDefinition {
  * Set the SITE_URL environment variable on Cloudflare Pages (or edit the
  * fallback in astro.config.mjs) and everything else follows.
  */
-const siteUrl = (import.meta.env.SITE || 'https://vintage-posters.pages.dev').replace(/\/$/, '');
+const siteUrl = (import.meta.env.SITE || 'https://vintageposters.online').replace(/\/$/, '');
 
 /**
  * Single source of truth for the site's identity, navigation and interface copy.

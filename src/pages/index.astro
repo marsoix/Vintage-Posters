@@ -6,21 +6,13 @@ import { SITE } from '../config/site';
 import { getArchiveStats, getTagsInUse, posters } from '../lib/posters';
 import { getCollections, getCollectionsByKind } from '../lib/collections';
 import { websiteJsonLd, breadcrumbJsonLd } from '../lib/seo';
-import type { Poster } from '../types/poster';
 
 const stats = getArchiveStats();
 const collections = getCollections().slice(0, 6);
 const tagCollections = getCollectionsByKind('tag');
 const tagsInUse = getTagsInUse();
 
-const heroIds = [
-  'vulpera-tarasp-1923',
-  'bitter-campari-1921',
-  'cendrillon-theatre-porte-saint-martin-1899',
-];
-const heroItems = heroIds
-  .map((id) => posters.find((item) => item.id === id))
-  .filter((item): item is Poster => Boolean(item));
+const heroItems = posters.slice(0, 3);
 
 const heroClasses = [
   'left-0 top-10 z-20 w-[56%] -rotate-6',
@@ -32,7 +24,7 @@ const heroClasses = [
 <BaseLayout
   title={SITE.name}
   description={SITE.description}
-  image={posters[0]?.fullImage ?? SITE.ogImage}
+  image={posters[0]?.thumbnail ?? SITE.ogImage}
   jsonLd={[
     websiteJsonLd(),
     breadcrumbJsonLd([{ name: 'Home', href: '/' }]),

@@ -36,7 +36,7 @@ const heading = collection.kind === 'tag' ? `${collection.title} posters` : `Pos
 <BaseLayout
   title={`${collection.title} Vintage Posters`}
   description={collection.metaDescription}
-  image={collection.items[0]?.fullImage}
+  image={collection.items[0]?.thumbnail}
   imageAlt={`${collection.title} collection cover`}
   canonical={canonical}
   jsonLd={[collectionJsonLd(collection, canonical), breadcrumbJsonLd(crumbs)]}

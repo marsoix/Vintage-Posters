@@ -1,4 +1,4 @@
-import { useState, type ImgHTMLAttributes } from 'react';
+import { useEffect, useState, type ImgHTMLAttributes } from 'react';
 import { ImageOffIcon } from './icons';
 
 interface PinDataAttributes {
@@ -12,6 +12,7 @@ interface PinDataAttributes {
 interface Props extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'>, PinDataAttributes {
   src: string;
   alt: string;
+  fallbackSrc?: string;
   fallbackClassName?: string;
 }
 
@@ -19,13 +20,28 @@ interface Props extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'>
 export default function PosterImage({
   src,
   alt,
+  fallbackSrc,
   className,
   fallbackClassName = '',
   loading = 'lazy',
   decoding = 'async',
   ...rest
 }: Props) {
+  const [currentSrc, setCurrentSrc] = useState(src);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setCurrentSrc(src);
+    setFailed(false);
+  }, [src]);
+
+  function handleError() {
+    if (fallbackSrc && currentSrc !== fallbackSrc) {
+      setCurrentSrc(fallbackSrc);
+      return;
+    }
+    setFailed(true);
+  }
 
   if (failed) {
     return (
@@ -42,12 +58,12 @@ export default function PosterImage({
 
   return (
     <img
-      src={src}
+      src={currentSrc}
       alt={alt}
       className={className}
       loading={loading}
       decoding={decoding}
-      onError={() => setFailed(true)}
+      onError={handleError}
       {...rest}
     />
   );

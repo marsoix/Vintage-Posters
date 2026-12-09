@@ -19,7 +19,9 @@ const OUTPUT_FILE = path.join(ROOT, 'src', 'data', 'items.json');
 const TAXONOMY_FILE = path.join(ROOT, 'src', 'data', 'taxonomy.json');
 const API_URL = 'https://api.europeana.eu/record/v2/search.json';
 
-const QUERY = '(poster OR affiche OR plakat OR advertisement)';
+const QUERY =
+  process.env.EUROPEANA_QUERY ||
+  '(poster OR affiche OR plakat OR advertisement) AND proxy_dc_type:(poster OR affiche OR plakat OR advertisement)';
 const DEFAULT_TARGET = 700;
 const DEFAULT_ROWS = 100;
 const MAX_PAGES = 16;
@@ -317,6 +319,7 @@ async function main() {
   let page = 0;
   const collected = [];
   const seen = new Set();
+  const seenImages = new Set();
 
   while (cursor && collected.length < target && page < MAX_PAGES) {
     page += 1;
@@ -324,8 +327,10 @@ async function main() {
 
     for (const record of data.items ?? []) {
       const item = normalizeRecord(record);
-      if (!item || seen.has(item.id)) continue;
+      const imageKey = item?.fullImage.trim();
+      if (!item || seen.has(item.id) || seenImages.has(imageKey)) continue;
       seen.add(item.id);
+      seenImages.add(imageKey);
       collected.push(item);
     }
 

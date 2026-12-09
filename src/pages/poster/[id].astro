@@ -46,7 +46,7 @@ const imageAlt = `${item.title}${item.year ? `, ${item.year}` : ''}${item.countr
 <BaseLayout
   title={item.title}
   description={posterMetaDescription(item)}
-  image={item.fullImage}
+  image={item.thumbnail}
   imageAlt={imageAlt}
   type="article"
   canonical={canonical}
@@ -70,6 +70,7 @@ const imageAlt = `${item.title}${item.year ? `, ${item.year}` : ''}${item.countr
             loading="eager"
             decoding="async"
             class="mx-auto h-auto max-h-[78vh] w-auto max-w-full object-contain"
+            onerror={`this.onerror=null;this.src=${JSON.stringify(item.thumbnail)};`}
             data-pin-media={mediaUrl}
             data-pin-description={pinDescription}
             data-pin-url={pageUrl}

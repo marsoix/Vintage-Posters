@@ -111,6 +111,7 @@ export default function QuickView({ item, ui, siteUrl, onClose }: Props) {
           <div className="flex items-center justify-center bg-paper-deep p-5 sm:p-8">
             <PosterImage
               src={item.fullImage}
+              fallbackSrc={item.thumbnail}
               alt={`${item.title}${item.year ? `, ${item.year}` : ''} — vintage poster`}
               loading="eager"
               className="mx-auto max-h-[68vh] w-auto max-w-full object-contain shadow-[0_24px_60px_-30px_rgba(0,0,0,0.65)]"

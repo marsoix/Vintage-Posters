@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Gallery from '../../components/gallery/Gallery';
+import { SITE } from '../../config/site';
+import {
+  getCollections,
+  getRelatedCollections,
+  type CollectionSummary,
+} from '../../lib/collections';
+import { breadcrumbJsonLd, collectionJsonLd } from '../../lib/seo';
+import { collectionPath } from '../../lib/format';
+
+export function getStaticPaths() {
+  return getCollections().map((collection) => ({
+    params: { slug: collection.slug },
+    props: { collection },
+  }));
+}
+
+interface Props {
+  collection: CollectionSummary;
+}
+
+const { collection } = Astro.props;
+const canonical = new URL(collectionPath(collection.slug), SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Collections', href: '/collections/' },
+  { name: collection.title, href: collectionPath(collection.slug) },
+];
+const relatedCollections = getRelatedCollections(collection, 6);
+const heading = collection.kind === 'tag' ? `${collection.title} posters` : `Posters from the ${collection.title}`;
+---
+
+<BaseLayout
+  title={`${collection.title} Vintage Posters`}
+  description={collection.metaDescription}
+  image={collection.items[0]?.fullImage}
+  imageAlt={`${collection.title} collection cover`}
+  canonical={canonical}
+  jsonLd={[collectionJsonLd(collection, canonical), breadcrumbJsonLd(crumbs)]}
+>
+  <section class="border-b border-line">
+    <div class="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14">
+      <Breadcrumbs items={crumbs} />
+      <div class="mt-8 grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+        <div>
+          <p class="eyebrow">{collection.eyebrow} collection · {collection.items.length} works</p>
+          <h1 class="display-title mt-4 max-w-4xl text-[clamp(2.8rem,6vw,5rem)]">{heading}</h1>
+          <p class="mt-5 max-w-3xl text-base leading-relaxed text-muted">{collection.intro}</p>
+        </div>
+        <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <div>
+            <dt class="eyebrow">Years</dt>
+            <dd class="mt-1 font-display text-2xl font-medium">{collection.yearRange}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Works</dt>
+            <dd class="mt-1 font-display text-2xl font-medium">{collection.items.length}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Countries</dt>
+            <dd class="mt-1 font-display text-2xl font-medium">{collection.countryCount}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Institutions</dt>
+            <dd class="mt-1 font-display text-2xl font-medium">{collection.providerCount}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1440px] px-5 py-12 sm:px-8">
+    <Gallery
+      client:visible
+      items={collection.items}
+      ui={SITE.ui}
+      siteUrl={SITE.url}
+      itemsPerPage={SITE.itemsPerPage}
+    />
+
+    {
+      relatedCollections.length > 0 && (
+        <div class="mt-14 border-t border-line pt-8">
+          <p class="eyebrow">Keep exploring</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {relatedCollections.map((related) => (
+              <a href={collectionPath(related.slug)} class="chip">
+                {related.title}
+                <span class="text-muted">{related.items.length}</span>
+              </a>
+            ))}
+          </div>
+          <a
+            href="/collections/"
+            class="mt-6 inline-flex font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent"
+          >
+            ← All collections
+          </a>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

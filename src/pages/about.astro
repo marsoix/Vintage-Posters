@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+import { getArchiveStats } from '../lib/posters';
+import { aboutJsonLd, breadcrumbJsonLd } from '../lib/seo';
+
+const stats = getArchiveStats();
+const canonical = new URL('/about/', SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="About the Vintage Posters & Ads Archive: open cultural heritage data, reusable Astro template, licensing and credits."
+  canonical={canonical}
+  jsonLd={[aboutJsonLd(canonical), breadcrumbJsonLd(crumbs)]}
+>
+  <section class="border-b border-line">
+    <div class="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow mt-8">About the project</p>
+      <h1 class="display-title mt-4 max-w-4xl text-[clamp(3rem,7vw,5.5rem)]">
+        An archive built to be <span class="italic text-accent">reused</span>.
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+        {SITE.name} is a static, ad-free gallery of vintage posters and printed advertisements. It is
+        both a small cultural archive and a clean template for future micron niches.
+      </p>
+      <dl class="mt-9 flex flex-wrap gap-x-10 gap-y-5 border-t border-line pt-5">
+        <div>
+          <dt class="eyebrow">Works</dt>
+          <dd class="mt-1 font-display text-2xl font-medium">{stats.total}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Countries</dt>
+          <dd class="mt-1 font-display text-2xl font-medium">{stats.countries}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Eras</dt>
+          <dd class="mt-1 font-display text-2xl font-medium">{stats.eras}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Years</dt>
+          <dd class="mt-1 font-display text-2xl font-medium">{stats.yearRange}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[0.7fr_1.3fr]">
+    <div class="space-y-4">
+      <p class="eyebrow">01 / Data</p>
+      <h2 class="font-display text-3xl font-medium tracking-tight">Open cultural heritage, kept open.</h2>
+    </div>
+    <div class="prose-archive max-w-3xl text-sm sm:text-base">
+      <p>
+        The production dataset is designed to come from the Europeana Search API, the shared catalogue
+        of thousands of European museums, libraries and archives. A local Node script
+        (<code class="font-mono text-xs">scripts/fetch-europeana.mjs</code>) queries openly reusable
+        image records, normalises the metadata and writes a lightweight JSON file.
+      </p>
+      <p>
+        The demo dataset shipped with this template uses public-domain and openly licensed images
+        from Wikimedia Commons so the site works before an API key is configured. Each record keeps
+        its source URL, contributing institution and exact license.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-surface/30">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[0.7fr_1.3fr]">
+      <div class="space-y-4">
+        <p class="eyebrow">02 / Architecture</p>
+        <h2 class="font-display text-3xl font-medium tracking-tight">Static by design.</h2>
+      </div>
+      <div class="prose-archive max-w-3xl text-sm sm:text-base">
+        <p>
+          Astro renders every gallery, collection and poster record to HTML at build time. React
+          handles only the interactive layer: instant search, combinable filters, progressive loading
+          and the quick-view dialog. Tailwind CSS provides the editorial design system.
+        </p>
+        <p>
+          There is no database, no server and no tracking. The output is a folder of static files that
+          can be hosted for free on Cloudflare Pages, with automatic sitemap and robots.txt
+          generation for search engines and rich Open Graph metadata for Pinterest.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[0.7fr_1.3fr]">
+    <div class="space-y-4">
+      <p class="eyebrow">03 / Reuse</p>
+      <h2 class="font-display text-3xl font-medium tracking-tight">Change the JSON, keep the machine.</h2>
+    </div>
+    <div class="prose-archive max-w-3xl text-sm sm:text-base">
+      <p>
+        Site identity, navigation and interface copy live in
+        <code class="font-mono text-xs">src/config/site.ts</code>. Categories live in
+        <code class="font-mono text-xs">src/data/taxonomy.json</code>, and the archive itself is
+        <code class="font-mono text-xs">src/data/items.json</code>. Swap those three pieces and the same
+        app can hold botanical illustrations, railway ephemera, museum photography or any other
+        cultural visual collection.
+      </p>
+      <p>
+        Please respect the rights of each institution. Public domain does not always mean
+        rights-free in every jurisdiction, and some images carry attribution requirements. Follow the
+        license link on each record before reusing an image.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

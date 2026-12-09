@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CollectionCard from '../../components/CollectionCard.astro';
+import { SITE } from '../../config/site';
+import { getCollectionsByKind } from '../../lib/collections';
+import { breadcrumbJsonLd, collectionsIndexJsonLd } from '../../lib/seo';
+
+const tags = getCollectionsByKind('tag');
+const eras = getCollectionsByKind('era');
+const canonical = new URL('/collections/', SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Collections', href: '/collections/' },
+];
+---
+
+<BaseLayout
+  title="Collections"
+  description="Browse the Vintage Posters & Ads Archive by category and era: travel, theater, advertising, Art Nouveau, wartime propaganda and more."
+  canonical={canonical}
+  jsonLd={[collectionsIndexJsonLd(canonical), breadcrumbJsonLd(crumbs)]}
+>
+  <section class="border-b border-line">
+    <div class="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-14">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow mt-8">Curated paths</p>
+      <h1 class="display-title mt-4 max-w-4xl text-[clamp(3rem,7vw,5.5rem)]">
+        Collections for <span class="italic text-accent">slow</span> looking.
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+        The archive arranged by subject and period. Each collection is generated only when at least
+        two works share a category or era, so every page has something to show.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-2">
+        <a href="#categories" class="chip">Categories · {tags.length}</a>
+        <a href="#eras" class="chip">Eras · {eras.length}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" class="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-14 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+      <div>
+        <p class="eyebrow">By subject</p>
+        <h2 class="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">Categories</h2>
+      </div>
+      <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+        {tags.length} collections
+      </p>
+    </div>
+    <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {tags.map((collection) => <CollectionCard collection={collection} />)}
+    </div>
+  </section>
+
+  <section id="eras" class="border-t border-line bg-surface/30">
+    <div class="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-14 sm:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+        <div>
+          <p class="eyebrow">By period</p>
+          <h2 class="mt-2 font-display text-3xl font-medium tracking-tight sm:text-4xl">Eras</h2>
+        </div>
+        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          {eras.length} collections
+        </p>
+      </div>
+      <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {eras.map((collection) => <CollectionCard collection={collection} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

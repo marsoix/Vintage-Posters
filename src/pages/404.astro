@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PosterTile from '../components/PosterTile.astro';
+import { posters } from '../lib/posters';
+
+const suggestions = posters.slice(0, 4);
+---
+
+<BaseLayout title="Page not found" description="This page is missing from the archive." noindex>
+  <section class="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24">
+    <p class="eyebrow">404 · Missing record</p>
+    <h1 class="display-title mt-4 max-w-3xl text-[clamp(3.5rem,10vw,8rem)]">
+      This page is not in the <span class="italic text-accent">archive</span>.
+    </h1>
+    <p class="mt-5 max-w-xl text-base leading-relaxed text-muted">
+      The record may have moved, or the link may be incomplete. Try the gallery, or start from one of
+      these works.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/" class="btn btn-primary">Back to the gallery</a>
+      <a href="/collections/" class="btn">Browse collections</a>
+    </div>
+
+    {
+      suggestions.length > 0 && (
+        <div class="mt-14 border-t border-line pt-8">
+          <p class="eyebrow">A few works from the archive</p>
+          <div class="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+            {suggestions.map((item) => <PosterTile item={item} />)}
+          </div>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

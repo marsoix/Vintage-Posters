@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PosterTile from '../../components/PosterTile.astro';
+import PinLink from '../../components/PinLink.astro';
+import { SITE } from '../../config/site';
+import { getRelatedPosters, posters } from '../../lib/posters';
+import { getCollectionForEra, getCollectionForTag } from '../../lib/collections';
+import {
+  breadcrumbJsonLd,
+  posterJsonLd,
+  posterMetaDescription,
+} from '../../lib/seo';
+import { posterPath } from '../../lib/format';
+import { absoluteMediaUrl, posterPageUrl } from '../../lib/share';
+import type { Poster } from '../../types/poster';
+
+export function getStaticPaths() {
+  return posters.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+
+interface Props {
+  item: Poster;
+}
+
+const { item } = Astro.props;
+const canonical = new URL(posterPath(item.id), SITE.url).toString();
+const pageUrl = posterPageUrl(SITE.url, item.id);
+const mediaUrl = absoluteMediaUrl(SITE.url, item.fullImage);
+const pinDescription = `${item.title}${item.year ? ` (${item.year})` : ''} · Vintage poster from ${item.country}`;
+
+const related = getRelatedPosters(item, 8);
+const eraCollection = getCollectionForEra(item.decade);
+const tagLinks = item.tags.map((tag) => ({ name: tag, collection: getCollectionForTag(tag) }));
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Collections', href: '/collections/' },
+  ...(eraCollection ? [{ name: item.decade, href: `/collections/${eraCollection.slug}/` }] : []),
+  { name: item.title, href: posterPath(item.id) },
+];
+
+const imageAlt = `${item.title}${item.year ? `, ${item.year}` : ''}${item.country ? `, ${item.country}` : ''} — vintage poster`;
+---
+
+<BaseLayout
+  title={item.title}
+  description={posterMetaDescription(item)}
+  image={item.fullImage}
+  imageAlt={imageAlt}
+  type="article"
+  canonical={canonical}
+  jsonLd={[posterJsonLd(item, canonical), breadcrumbJsonLd(crumbs)]}
+>
+  <article class="mx-auto max-w-[1440px] px-5 pb-8 pt-8 sm:px-8">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <Breadcrumbs items={crumbs} />
+      <a href="/" class="font-mono text-[9px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent">
+        ← Back to the archive
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+      <div>
+        <figure class="paper-note p-3 sm:p-5">
+          <img
+            src={item.fullImage}
+            alt={imageAlt}
+            width="960"
+            loading="eager"
+            decoding="async"
+            class="mx-auto h-auto max-h-[78vh] w-auto max-w-full object-contain"
+            data-pin-media={mediaUrl}
+            data-pin-description={pinDescription}
+            data-pin-url={pageUrl}
+          />
+          <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line px-1 pt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
+            <span>{item.rights.label}</span>
+            <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">
+              Source image ↗
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="min-w-0">
+        <p class="eyebrow">Archive record · {item.decade}</p>
+        <h1 class="mt-3 font-display text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[0.98] tracking-tight">
+          {item.title}
+        </h1>
+        <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          {item.year ?? 'Undated'} · {item.country} · {item.provider}
+        </p>
+
+        {item.description && (
+          <p class="mt-6 max-w-xl text-sm leading-relaxed text-muted sm:text-base">{item.description}</p>
+        )}
+
+        <dl class="mt-8 divide-y divide-line border-y border-line text-sm">
+          <div class="flex items-start justify-between gap-6 py-3">
+            <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Year</dt>
+            <dd>{item.year ?? 'Undated'}</dd>
+          </div>
+          <div class="flex items-start justify-between gap-6 py-3">
+            <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Era</dt>
+            <dd>
+              {eraCollection ? (
+                <a href={`/collections/${eraCollection.slug}/`} class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent">{item.decade}</a>
+              ) : (
+                item.decade
+              )}
+            </dd>
+          </div>
+          <div class="flex items-start justify-between gap-6 py-3">
+            <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Country</dt>
+            <dd>{item.country}</dd>
+          </div>
+          <div class="flex items-start justify-between gap-6 py-3">
+            <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Institution</dt>
+            <dd class="text-right">{item.provider}</dd>
+          </div>
+          <div class="flex items-start justify-between gap-6 py-3">
+            <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">License</dt>
+            <dd class="text-right">
+              <a href={item.rights.url} target="_blank" rel="noopener noreferrer" class="underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent">
+                {item.rights.label}
+              </a>
+            </dd>
+          </div>
+          <div class="flex items-start justify-between gap-6 py-3">
+            <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Record ID</dt>
+            <dd class="break-all text-right font-mono text-[10px] uppercase tracking-[0.08em]">{item.id}</dd>
+          </div>
+        </dl>
+
+        <div class="mt-5 flex flex-wrap gap-1.5">
+          {
+            tagLinks.map(({ name, collection }) =>
+              collection ? (
+                <a href={`/collections/${collection.slug}/`} class="chip">{name}</a>
+              ) : (
+                <span class="chip">{name}</span>
+              ),
+            )
+          }
+        </div>
+
+        <div class="mt-7 flex flex-wrap gap-2">
+          <PinLink
+            pageUrl={pageUrl}
+            mediaUrl={mediaUrl}
+            description={pinDescription}
+            label="Save to Pinterest"
+            class="btn btn-primary"
+          />
+          <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" class="btn">
+            Open source record
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href={item.fullImage} target="_blank" rel="noopener noreferrer" class="btn">
+            Full image
+          </a>
+        </div>
+
+        <div class="mt-8 border border-line p-4">
+          <p class="eyebrow">Cite this record</p>
+          <p class="mt-2 font-mono text-[10px] leading-relaxed text-muted">
+            {item.title}. {item.year ?? 'Undated'}. {item.provider}. {item.rights.label}. {canonical}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="mt-16 border-t border-line pt-10" aria-labelledby="related-heading">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="eyebrow">Keep looking</p>
+              <h2 id="related-heading" class="mt-2 font-display text-3xl font-medium tracking-tight">
+                Related vintage posters
+              </h2>
+            </div>
+            <p class="max-w-sm text-sm text-muted">
+              More works sharing a category, country or era with this record.
+            </p>
+          </div>
+          <div class="mt-7 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+            {related.map((relatedItem) => <PosterTile item={relatedItem} />)}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

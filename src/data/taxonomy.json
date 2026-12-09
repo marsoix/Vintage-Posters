@@ -1,0 +1,94 @@
+{
+  "tags": [
+    {
+      "name": "Travel",
+      "slug": "travel",
+      "description": "Vintage travel posters that sold dreamy destinations, from mountain spas and seaside resorts to railway excursions and grand hotels.",
+      "keywords": ["travel", "tourism", "tourist", "voyage", "resort", "riviera", "excursion", "visit", "holiday", "spa", "mountain", "hotel", "railway", "destination", "casino"]
+    },
+    {
+      "name": "Theater & Cinema",
+      "slug": "theater-cinema",
+      "description": "Playbills, film posters and stage ephemera from the golden age of entertainment, when a single sheet of paper could fill a theater.",
+      "keywords": ["theater", "theatre", "cinema", "film", "movie", "cabaret", "opera", "stage", "play", "spectacle", "vaudeville", "pantomime", "actress", "actor"]
+    },
+    {
+      "name": "Advertising",
+      "slug": "advertising",
+      "description": "Product campaigns and brand imagery from the first century of mass advertising, when illustrators turned everyday goods into icons.",
+      "keywords": ["advertisement", "advertising", "publicité", "reclame", "brand", "commercial", "product", "shop", "store", "cigarette", "manufacturer", "company"]
+    },
+    {
+      "name": "Exhibition",
+      "slug": "exhibition",
+      "description": "Posters made for world's fairs, salons, galleries and museum exhibitions, often designed as small manifestos of their era.",
+      "keywords": ["exhibition", "exposition", "fair", "salon", "museum", "gallery", "arts decoratifs", "world's fair", "expo", "display"]
+    },
+    {
+      "name": "Art Nouveau",
+      "slug": "art-nouveau",
+      "description": "Whiplash lines, botanical ornament and the decorative revolution of the fin de siècle, from Mucha to the Secession.",
+      "keywords": ["art nouveau", "jugendstil", "secession", "mucha", "ornament", "decorative", "belle époque", "belle epoque", "symbolist"]
+    },
+    {
+      "name": "War & Propaganda",
+      "slug": "war-propaganda",
+      "description": "Recruitment, fundraising and public-information posters made in wartime, a powerful chapter in the history of graphic persuasion.",
+      "keywords": ["war", "propaganda", "army", "recruit", "military", "soldier", "navy", "victory", "liberty loan", "red cross", "air service", "resistance", "front"]
+    },
+    {
+      "name": "Food & Drink",
+      "slug": "food-drink",
+      "description": "Chocolate, beer, coffee and champagne: the appetizing side of commercial print, designed to make a product irresistible.",
+      "keywords": ["chocolate", "coffee", "tea", "wine", "beer", "bière", "biere", "absinthe", "biscuit", "restaurant", "campari", "champagne", "café", "cafe", "food", "drink", "liqueur", "cognac"]
+    },
+    {
+      "name": "Fashion",
+      "slug": "fashion",
+      "description": "Couture, perfume and beauty advertisements from the illustrated press, where style was sold as a way of life.",
+      "keywords": ["fashion", "mode", "dress", "couture", "hat", "corset", "lingerie", "jewelry", "perfume", "beauty", "chic"]
+    },
+    {
+      "name": "Aviation",
+      "slug": "aviation",
+      "description": "The romance and speed of flight in early airline, aircraft and air-show publicity.",
+      "keywords": ["aviation", "airline", "airplane", "aeroplane", "zeppelin", "air service", "flight", "aero", "airport"]
+    },
+    {
+      "name": "Automobile",
+      "slug": "automobile",
+      "description": "Motor cars, racing and the open road in early automotive advertising, when the automobile still felt like a promise of freedom.",
+      "keywords": ["automobile", "motor car", "motorcar", "racing", "garage", "tire", "tyre", "chauffeur", "roadster", "motor"]
+    },
+    {
+      "name": "Maritime",
+      "slug": "maritime",
+      "description": "Ocean liners, cruises and harbor scenes from the age of the great steamship and the romantic sea voyage.",
+      "keywords": ["ship", "steamship", "ocean liner", "cruise", "harbor", "harbour", "maritime", "naval", "sail", "liner", "seaport"]
+    },
+    {
+      "name": "Music",
+      "slug": "music",
+      "description": "Concerts, instruments and recording culture in vintage poster art, from piano houses to dance bands.",
+      "keywords": ["music", "concert", "piano", "orchestra", "phonograph", "gramophone", "jazz", "band", "choir", "composer"]
+    },
+    {
+      "name": "Sports",
+      "slug": "sports",
+      "description": "Olympic games, cycling, winter sports and other athletic spectacles that turned the body into a graphic subject.",
+      "keywords": ["sport", "olympic", "bicycle", "bicycles", "football", "ski", "racing", "regatta", "tennis", "athletic", "gymnastic"]
+    },
+    {
+      "name": "Architecture & Interiors",
+      "slug": "architecture-interiors",
+      "description": "Buildings, furniture and interior decoration presented as modern living, often by architects who designed the poster too.",
+      "keywords": ["architecture", "interior", "furniture", "decoration", "building", "house", "garden", "apartment", "salon"]
+    },
+    {
+      "name": "Print & Graphic Design",
+      "slug": "print-graphic-design",
+      "description": "Lithography, lettering and poster craft for its own sake, celebrating the printer's art as much as the message.",
+      "keywords": ["graphic", "typography", "lithograph", "print", "design", "poster art", "lettering", "imprimerie", "printer"]
+    }
+  ]
+}

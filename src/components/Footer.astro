@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../config/site';
+import { AMAZON_AFFILIATE_DISCLOSURE } from '../lib/amazon';
 
 const year = new Date().getFullYear();
 ---
@@ -40,6 +41,13 @@ const year = new Date().getFullYear();
           <a class="text-muted transition-colors hover:text-accent" href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Demo images: Wikimedia Commons</a>
         </li>
       </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-5 py-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:px-8">
+      <p>{AMAZON_AFFILIATE_DISCLOSURE}</p>
+      <p>Affiliate links help keep the archive open.</p>
     </div>
   </div>
 

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PosterTile from '../../components/PosterTile.astro';
 import PinLink from '../../components/PinLink.astro';
+import DisplayPrintEditions from '../../components/DisplayPrintEditions.astro';
 import { SITE } from '../../config/site';
 import { getRelatedPosters, posters } from '../../lib/posters';
 import { getCollectionForEra, getCollectionForTag } from '../../lib/collections';
@@ -171,6 +172,8 @@ const imageAlt = `${item.title}${item.year ? `, ${item.year}` : ''}${item.countr
         </div>
       </div>
     </div>
+
+    <DisplayPrintEditions item={item} />
 
     {
       related.length > 0 && (

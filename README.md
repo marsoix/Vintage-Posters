@@ -211,9 +211,12 @@ npm run export:pinterest                          # first batch: 200 valid rows 
 npm run export:pinterest -- --limit=700           # more batches (200 rows per file)
 npm run export:pinterest -- --limit=all           # every valid result the API returns
 npm run export:pinterest -- --batch-size=50       # smaller files (50 rows each) if Pinterest rejects a 200-row upload
+npm run export:pinterest -- --limit=200 --batch-size=50 --ascii --local-media=public/pins
 npm run export:pinterest -- --board="Vintage Posters" \
   --publish-start=2026-01-05T09:00:00Z --interval-hours=6
 ```
+
+`--local-media=public/pins` downloads each row's image into `public/pins/<poster-id>.jpg` and writes a direct `https://vintageposters.online/pins/<poster-id>.jpg` Media URL (redeploy so Pinterest can fetch them). `--ascii` transliterates accents. Titles are de-duplicated automatically (`(year)` / `(variant N)` suffix) and descriptions include the final title, so no two rows share the same title, description, link or media URL.
 
 It sends the same request as `fetch:data` (`query`, `qf=TYPE:IMAGE`, `reusability=open`, `media=true`, cursor pagination) using `EUROPEANA_API_KEY` from `.env`, and reuses `src/data/taxonomy.json` for category keywords. Output goes to `pinterest-exports/`:
 
@@ -223,10 +226,10 @@ It sends the same request as `fetch:data` (`query`, `qf=TYPE:IMAGE`, `reusabilit
 
 | Column | Content |
 | --- | --- |
-| `Title` | Clean title (English title when Europeana provides one), HTML/entities/newlines removed, max 100 chars and 100 UTF-8 bytes. |
-| `Media URL` | `edmIsShownBy` only when it is a direct `.jpg`/`.jpeg`/`.png`/`.webp` URL that answers HTTP 200 with `image/*`; otherwise `edmPreview` if it answers HTTP 200 with `image/*`. Records without a valid image are discarded. Duplicates by Europeana ID or Media URL are skipped. |
+| `Title` | Clean title (English title when Europeana provides one), HTML/entities/newlines removed, max 100 chars and 100 UTF-8 bytes, unique across the export (repeated titles get a short `(year)` or `(variant N)` suffix). |
+| `Media URL` | With `--local-media=public/pins`: direct `https://vintageposters.online/pins/<poster-id>.jpg` URL mirrored into the site. Otherwise `edmIsShownBy` only when it is a direct `.jpg`/`.jpeg`/`.png`/`.webp` URL that answers HTTP 200 with `image/*`; otherwise `edmPreview` if it answers HTTP 200 with `image/*`. Records without a valid image are discarded. Duplicates by Europeana ID or Media URL are skipped. |
 | `Pinterest board` | `--board` / `PINTEREST_BOARD`, default `Vintage Posters`. |
-| `Description` | Max 500 chars: creator, year, contributing institution/provider, plus vintage-poster hashtags inferred from the archive categories. |
+| `Description` | Max 500 chars: final title, creator, year, contributing institution/provider, plus vintage-poster hashtags inferred from the archive categories. Unique per row because the title is included. |
 | `Link` | Public `/poster/<id>/` page on the site when the record exists in `src/data/items.json`; otherwise `edmIsShownAt`, otherwise the homepage (configurable with `--link-mode`). |
 | `Publish date` | Empty by default (pins publish immediately). With `--publish-start` and/or `--interval-hours`, sequential UTC timestamps `YYYY-MM-DDTHH:MM:SS`; all rows share the start time when no interval is given. |
 

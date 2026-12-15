@@ -79,6 +79,9 @@ Options:
                           edm:     edmIsShownAt, else homepage.
                           home:    project homepage for every row.
   --site-url=URL          Public site base URL. Default ${DEFAULT_SITE_URL} (or SITE_URL).
+  --local-media=DIR       Mirror each row's image into DIR inside public/ (e.g. public/pins)
+                          and use <site-url>/<DIR without public>/<id>.<ext> as Media URL.
+                          Produces direct .jpg/.png/.webp links served from your own site.
   --ascii                 Transliterate Title/Description to plain ASCII (maximum compatibility).
   --verbose               Print why individual records were discarded.
   -h, --help              Show this help.
@@ -86,6 +89,8 @@ Options:
 Text fields are always made CSV-friendly: straight/curly double quotes become single
 quotes, "…" becomes "...", dashes become "-", and line breaks are removed. Titles are
 limited to 100 characters and 100 UTF-8 bytes; descriptions to 500 of each.
+Duplicate titles are disambiguated with a short (year) / (variant N) suffix, and each
+description includes the final title so every row is unique for Pinterest.
 
 Environment (read from .env, real environment variables win):
   EUROPEANA_API_KEY       Required Europeana Search API key.
@@ -420,11 +425,29 @@ function inferTags(title, sourceDescription, tagRules) {
   return ['Print & Graphic Design'];
 }
 
-function buildDescription(record, title, year, tags, options) {
+function collectDescriptionMeta(record, year, tags, options) {
   const creators = pickCreators(record, options);
   const { institution, aggregator } = pickCollection(record, options);
 
-  let text = 'Vintage poster';
+  const hashtags = [...BASE_HASHTAGS];
+  for (const tag of tags) {
+    const slug = TAG_HASHTAGS[tag] ?? fold(tag).replace(/[^a-z0-9]+/g, '');
+    if (slug) hashtags.push(`#${slug}`);
+  }
+
+  return {
+    creators,
+    institution,
+    aggregator,
+    year,
+    hashtags: [...new Set(hashtags)],
+  };
+}
+
+function buildDescription(title, meta, options) {
+  const { creators, institution, aggregator, year, hashtags } = meta;
+
+  let text = `Vintage poster '${title}'`;
   if (creators.length > 0) text += ` by ${creators.join(', ')}`;
   if (year) text += `, ${year}`;
   text += '.';
@@ -433,20 +456,58 @@ function buildDescription(record, title, year, tags, options) {
   if (institution) collectionParts.push(institution);
   if (aggregator) collectionParts.push(`aggregated by ${aggregator}`);
   text += ` Collection: ${collectionParts.length > 0 ? collectionParts.join('; ') : 'Europeana'} (Europeana).`;
-
-  const hashtags = [...BASE_HASHTAGS];
-  for (const tag of tags) {
-    const slug = TAG_HASHTAGS[tag] ?? fold(tag).replace(/[^a-z0-9]+/g, '');
-    if (slug) hashtags.push(`#${slug}`);
-  }
-  const uniqueHashtags = [...new Set(hashtags)];
-  text += ` ${uniqueHashtags.join(' ')}`;
+  text += ` ${hashtags.join(' ')}`;
 
   return truncateForCsv(
     sanitizePinterestText(text, options.ascii),
     MAX_DESCRIPTION,
     MAX_DESCRIPTION_BYTES,
   );
+}
+
+/** Append a suffix without exceeding Pinterest's char/byte limits. */
+function appendTitleSuffix(base, suffix, maxChars, maxBytes) {
+  const fits = (value) => value.length <= maxChars && Buffer.byteLength(value, 'utf8') <= maxBytes;
+  let cut = base.slice(0, Math.max(0, maxChars - suffix.length));
+  while (cut.length > 0 && !fits(`${cut}${suffix}`)) cut = cut.slice(0, -1);
+  if (!cut) return truncateForCsv(suffix.trim(), maxChars, maxBytes);
+  const trimmed = cut.replace(/[\s.,;:!?\-]+$/u, '');
+  const result = `${trimmed || cut}${suffix}`;
+  return fits(result) ? result : truncateForCsv(result, maxChars, maxBytes);
+}
+
+/** Make every Title unique (case/diacritic-insensitive) so Pinterest never sees repeats. */
+function ensureUniqueTitles(entries) {
+  const used = new Set();
+  const key = (value) => fold(value).replace(/\s+/g, ' ').trim();
+
+  for (const entry of entries) {
+    const base = entry.row.Title;
+    const baseKey = key(base);
+    if (!used.has(baseKey)) {
+      used.add(baseKey);
+      continue;
+    }
+
+    const candidates = [];
+    if (entry.year && !new RegExp(`\\b${entry.year}\\b`).test(base)) {
+      candidates.push(` (${entry.year})`);
+    }
+    for (let n = 2; n <= 50; n += 1) {
+      candidates.push(entry.year ? ` (${entry.year}, variant ${n})` : ` (variant ${n})`);
+    }
+
+    let unique = base;
+    for (const suffix of candidates) {
+      const candidate = appendTitleSuffix(base, suffix, MAX_TITLE, MAX_TITLE_BYTES);
+      if (!used.has(key(candidate))) {
+        unique = candidate;
+        break;
+      }
+    }
+    entry.row.Title = unique;
+    used.add(key(unique));
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -702,6 +763,58 @@ function toCsv(rows) {
   return [CSV_HEADERS.join(','), ...rows.map(csvRow)].join('\r\n') + '\r\n';
 }
 
+const IMAGE_EXTENSIONS = {
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/gif': 'gif',
+  'image/svg+xml': 'svg',
+};
+
+function existingMirrorFile(dir, baseName) {
+  for (const ext of ['jpg', 'png', 'webp', 'gif', 'svg']) {
+    if (existsSync(path.join(dir, `${baseName}.${ext}`))) return ext;
+  }
+  return '';
+}
+
+async function mirrorEntryMedia(entry, dir) {
+  const posterMatch = entry.row.Link.match(/\/poster\/([^/]+)\/?$/);
+  let baseName = posterMatch ? safeDecode(posterMatch[1]) : '';
+  baseName = baseName.replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
+  if (!baseName) baseName = entry.europeanaId.replace(/[^a-zA-Z0-9._-]+/g, '_');
+
+  const existing = existingMirrorFile(dir, baseName);
+  if (existing) return { baseName, ext: existing };
+
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(entry.row['Media URL'], {
+        headers: {
+          'User-Agent': USER_AGENT,
+          Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+        },
+        signal: AbortSignal.timeout(API_TIMEOUT_MS),
+      });
+      const contentType = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+      if (response.status !== 200 || !contentType.startsWith('image/')) {
+        throw new Error(`HTTP ${response.status} ${contentType || '(no content-type)'}`);
+      }
+      const buffer = Buffer.from(await response.arrayBuffer());
+      if (buffer.length === 0) throw new Error('empty image response');
+      const ext = IMAGE_EXTENSIONS[contentType] || 'jpg';
+      await writeFile(path.join(dir, `${baseName}.${ext}`), buffer);
+      return { baseName, ext };
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await sleep(500 * attempt);
+    }
+  }
+  throw new Error(`Could not mirror media for "${entry.row.Title}": ${lastError?.message || lastError}`);
+}
+
 async function removeOldExports(dir) {
   if (!existsSync(dir)) return 0;
   let removed = 0;
@@ -791,11 +904,12 @@ function parseArgs(argv, env) {
     intervalHours: envInterval == null || String(envInterval).trim() === '' ? 0 : Number(envInterval),
     linkMode: (env.PINTEREST_LINK_MODE || '').trim().toLowerCase() || 'auto',
     siteUrl: normalizeSiteUrl((env.SITE_URL || '').trim() || DEFAULT_SITE_URL),
+    localMedia: '',
   };
 
   const valueFlags = new Set([
     'limit', 'batch-size', 'board', 'out', 'query', 'rows', 'max-pages',
-    'publish-start', 'interval-hours', 'link-mode', 'site-url',
+    'publish-start', 'interval-hours', 'link-mode', 'site-url', 'local-media',
   ]);
   const seen = new Set();
 
@@ -874,6 +988,12 @@ function parseArgs(argv, env) {
       case 'site-url':
         options.siteUrl = normalizeSiteUrl(String(value).trim());
         break;
+      case 'local-media': {
+        const dir = String(value).trim();
+        if (!dir) throw new Error('--local-media cannot be empty.');
+        options.localMedia = dir;
+        break;
+      }
       default:
         break;
     }
@@ -1036,6 +1156,7 @@ async function main() {
       const year = extractYear(record);
       const sourceDescription = cleanStrings(record.dcDescription ?? record.description).join(' ');
       const tags = inferTags(title, sourceDescription, tagRules);
+      const descriptionMeta = collectDescriptionMeta(record, year, tags, options);
       const archived = findArchivedItem(archive, record);
       const link = resolveLink(record, archived, options.linkMode, options.siteUrl);
 
@@ -1043,7 +1164,7 @@ async function main() {
         Title: title,
         'Media URL': media.url,
         'Pinterest board': options.board,
-        Description: buildDescription(record, title, year, tags, options),
+        Description: buildDescription(title, descriptionMeta, options),
         Link: link.url,
         'Publish date': '',
       };
@@ -1051,7 +1172,15 @@ async function main() {
       exportedIds.add(europeanaId);
       exportedMedia.add(media.url);
       linkCounts[link.kind] += 1;
-      rows.push({ row, mediaSource: media.source, europeanaId, linkKind: link.kind, archived: Boolean(archived) });
+      rows.push({
+        row,
+        mediaSource: media.source,
+        europeanaId,
+        linkKind: link.kind,
+        archived: Boolean(archived),
+        year,
+        descriptionMeta,
+      });
     }
 
     // Pass 4 — optional Publish date schedule, applied in final export order.
@@ -1074,6 +1203,34 @@ async function main() {
 
   for (let i = 0; i < rows.length; i += 1) {
     rows[i].row['Publish date'] = publish ? formatUtcTimestamp(publish.startMs + i * publish.intervalMs) : '';
+  }
+
+  // Make titles unique, then rebuild descriptions from the final title so every row differs.
+  ensureUniqueTitles(rows);
+  for (const entry of rows) {
+    entry.row.Description = buildDescription(entry.row.Title, entry.descriptionMeta, options);
+  }
+
+  // Optionally mirror images into public/ so Media URL is a direct image on our own site.
+  if (options.localMedia) {
+    const publicRoot = path.join(ROOT, 'public');
+    const mirrorDir = path.resolve(ROOT, options.localMedia);
+    const relToPublic = path.relative(publicRoot, mirrorDir);
+    if (!relToPublic || relToPublic.startsWith('..') || path.isAbsolute(relToPublic)) {
+      throw new Error('--local-media must be a folder inside public/ (for example public/pins).');
+    }
+    await mkdir(mirrorDir, { recursive: true });
+    console.log(`\nMirroring ${rows.length} images to ${displayPath(mirrorDir)}/ …`);
+    let mirrored = 0;
+    const urlFolder = relToPublic.split(path.sep).map(encodeURIComponent).join('/');
+    await mapPool(rows, PROBE_CONCURRENCY, async (entry) => {
+      const { baseName, ext } = await mirrorEntryMedia(entry, mirrorDir);
+      entry.row['Media URL'] = `${options.siteUrl}/${urlFolder}/${baseName}.${ext}`;
+      mirrored += 1;
+      if (mirrored % 25 === 0 || mirrored === rows.length) {
+        console.log(`  mirrored ${mirrored}/${rows.length}`);
+      }
+    });
   }
 
   // Write batches (max options.batchSize rows each) plus the 5-row test file.

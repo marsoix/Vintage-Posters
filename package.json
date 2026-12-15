@@ -9,7 +9,8 @@
     "build": "astro build",
     "check": "astro check",
     "preview": "astro preview",
-    "fetch:data": "node scripts/fetch-europeana.mjs"
+    "fetch:data": "node scripts/fetch-europeana.mjs",
+    "export:pinterest": "node scripts/export-pinterest-csv.js"
   },
   "dependencies": {
     "@astrojs/react": "^4.0.0",

@@ -202,6 +202,38 @@ For a custom domain, add it under the Pages project's **Custom domains** setting
 - Validate rich pins at [developers.pinterest.com/tools/url-debugger](https://developers.pinterest.com/tools/url-debugger/) after deploying.
 - Add your Pinterest domain verification code in `src/config/site.ts` (`pinterestVerification`) if you claim the site.
 
+## Exporting Pinterest bulk-upload CSV
+
+`scripts/export-pinterest-csv.js` is a local, dependency-free (Node 20+) utility that builds CSV files ready for Pinterest's bulk pin upload. It never deploys or changes the website.
+
+```bash
+npm run export:pinterest                          # first batch: 200 valid rows + 5-row test file
+npm run export:pinterest -- --limit=700           # more batches (200 rows per file)
+npm run export:pinterest -- --limit=all           # every valid result the API returns
+npm run export:pinterest -- --batch-size=50       # smaller files (50 rows each) if Pinterest rejects a 200-row upload
+npm run export:pinterest -- --board="Vintage Posters" \
+  --publish-start=2026-01-05T09:00:00Z --interval-hours=6
+```
+
+It sends the same request as `fetch:data` (`query`, `qf=TYPE:IMAGE`, `reusability=open`, `media=true`, cursor pagination) using `EUROPEANA_API_KEY` from `.env`, and reuses `src/data/taxonomy.json` for category keywords. Output goes to `pinterest-exports/`:
+
+- `pinterest-batch-1.csv`, `pinterest-batch-2.csv`, … — UTF-8 (no BOM), CRLF, exact header `Title,Media URL,Pinterest board,Description,Link,Publish date`, at most 200 data rows per file (configurable with `--batch-size=N`, 1–200).
+- `pinterest-test-5.csv` — the first 5 exported rows, for a small test upload.
+- Older `pinterest-batch-*.csv` / `pinterest-test-5.csv` files in that folder are replaced on every successful run so stale batches cannot be uploaded twice.
+
+| Column | Content |
+| --- | --- |
+| `Title` | Clean title (English title when Europeana provides one), HTML/entities/newlines removed, max 100 chars and 100 UTF-8 bytes. |
+| `Media URL` | `edmIsShownBy` only when it is a direct `.jpg`/`.jpeg`/`.png`/`.webp` URL that answers HTTP 200 with `image/*`; otherwise `edmPreview` if it answers HTTP 200 with `image/*`. Records without a valid image are discarded. Duplicates by Europeana ID or Media URL are skipped. |
+| `Pinterest board` | `--board` / `PINTEREST_BOARD`, default `Vintage Posters`. |
+| `Description` | Max 500 chars: creator, year, contributing institution/provider, plus vintage-poster hashtags inferred from the archive categories. |
+| `Link` | Public `/poster/<id>/` page on the site when the record exists in `src/data/items.json`; otherwise `edmIsShownAt`, otherwise the homepage (configurable with `--link-mode`). |
+| `Publish date` | Empty by default (pins publish immediately). With `--publish-start` and/or `--interval-hours`, sequential UTC timestamps `YYYY-MM-DDTHH:MM:SS`; all rows share the start time when no interval is given. |
+
+Text hygiene for Pinterest's importer: `Title` and `Description` never contain straight double quotes (they become `'`), curly quotes/dashes/ellipsis are folded to ASCII (`'`, `-`, `...`), line breaks are removed, and accented letters are kept. Add `--ascii` to transliterate all text to plain ASCII if a particular upload still complains about characters.
+
+Run `npm run export:pinterest -- --help` for every option. The summary printed at the end reports valid rows, how many used `edmIsShownBy` vs `edmPreview`, skipped records and the first three rows.
+
 ## License and images
 
 The template code is free to reuse. The posters and advertisements keep the rights stated on each record: public domain, CC0, CC BY, CC BY-SA or the license shown on the source page. Always check the license link before reusing an image. Demo images come from Wikimedia Commons; production data is expected from Europeana and its contributing institutions.

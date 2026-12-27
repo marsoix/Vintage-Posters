@@ -1,7 +1,10 @@
 import { SITE } from '../config/site';
 import type { Poster } from '../types/poster';
+<<<<<<< HEAD
 import type { BlogArticle } from './blog';
 import { BLOG_DESCRIPTION, BLOG_TITLE } from './blog';
+=======
+>>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac
 import type { CollectionSummary } from './collections';
 import { collectionPath, posterPath, truncate } from './format';
 
@@ -153,6 +156,7 @@ export function aboutJsonLd(canonical: string) {
 export function tagCollectionHref(slug: string): string {
   return collectionPath(slug);
 }
+<<<<<<< HEAD
 
 /* -------------------------------------------------------------------------- */
 /* Journal (blog) structured data                                              */
@@ -244,3 +248,5 @@ export function articleJsonLd(
     },
   };
 }
+=======
+>>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac

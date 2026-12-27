@@ -14,9 +14,12 @@ interface Props {
   canonical?: string;
   jsonLd?: unknown | unknown[];
   noindex?: boolean;
+<<<<<<< HEAD
   /** Article metadata (only used when `type` is "article"). */
   publishedTime?: string;
   authorName?: string;
+=======
+>>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac
 }
 
 const {
@@ -28,8 +31,11 @@ const {
   canonical,
   jsonLd,
   noindex = false,
+<<<<<<< HEAD
   publishedTime,
   authorName,
+=======
+>>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac
 } = Astro.props;
 
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE.url).toString();
@@ -62,8 +68,11 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:alt" content={imageAlt} />
+<<<<<<< HEAD
     {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {type === 'article' && authorName && <meta property="article:author" content={authorName} />}
+=======
+>>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -94,9 +103,12 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     </script>
 
     {jsonLdBlocks.map((block) => <script type="application/ld+json" set:html={safeJsonLd(block)} />)}
+<<<<<<< HEAD
 
     <!-- Per-page extras (blog articles load their own display and text typefaces here). -->
     <slot name="head" />
+=======
+>>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac
   </head>
   <body>
     <a

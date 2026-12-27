@@ -1,4 +1,4 @@
-﻿import taxonomyData from '../data/taxonomy.json';
+import taxonomyData from '../data/taxonomy.json';
 
 export interface NavItem {
   label: string;

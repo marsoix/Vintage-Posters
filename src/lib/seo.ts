@@ -1,4 +1,4 @@
-﻿import { SITE } from '../config/site';
+import { SITE } from '../config/site';
 import type { Poster } from '../types/poster';
 import type { BlogArticle } from './blog';
 import { BLOG_DESCRIPTION, BLOG_TITLE } from './blog';

@@ -1,10 +1,7 @@
-import { SITE } from '../config/site';
+﻿import { SITE } from '../config/site';
 import type { Poster } from '../types/poster';
-<<<<<<< HEAD
 import type { BlogArticle } from './blog';
 import { BLOG_DESCRIPTION, BLOG_TITLE } from './blog';
-=======
->>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac
 import type { CollectionSummary } from './collections';
 import { collectionPath, posterPath, truncate } from './format';
 
@@ -18,7 +15,7 @@ export function absoluteUrl(pathOrUrl: string): string {
 
 export function pageTitle(title?: string): string {
   if (!title || title === SITE.name) return SITE.name;
-  return `${title} · ${SITE.name}`;
+  return `${title} Â· ${SITE.name}`;
 }
 
 export function posterMetaDescription(item: Poster): string {
@@ -146,7 +143,7 @@ export function aboutJsonLd(canonical: string) {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     '@id': `${canonical}#about`,
-    name: `About · ${SITE.name}`,
+    name: `About Â· ${SITE.name}`,
     description: SITE.description,
     url: canonical,
     isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
@@ -156,7 +153,6 @@ export function aboutJsonLd(canonical: string) {
 export function tagCollectionHref(slug: string): string {
   return collectionPath(slug);
 }
-<<<<<<< HEAD
 
 /* -------------------------------------------------------------------------- */
 /* Journal (blog) structured data                                              */
@@ -180,7 +176,7 @@ export function blogIndexJsonLd(
     '@context': 'https://schema.org',
     '@type': 'Blog',
     '@id': `${canonical}#blog`,
-    name: `${BLOG_TITLE} · ${SITE.name}`,
+    name: `${BLOG_TITLE} Â· ${SITE.name}`,
     description: BLOG_DESCRIPTION,
     url: canonical,
     inLanguage: 'en',
@@ -237,7 +233,7 @@ export function articleJsonLd(
     isPartOf: {
       '@type': 'Blog',
       '@id': `${absoluteUrl('/blog/')}#blog`,
-      name: `${BLOG_TITLE} · ${SITE.name}`,
+      name: `${BLOG_TITLE} Â· ${SITE.name}`,
       url: absoluteUrl('/blog/'),
     },
     about: article.keywords.slice(0, 4).map((keyword) => ({ '@type': 'Thing', name: keyword })),
@@ -248,5 +244,3 @@ export function articleJsonLd(
     },
   };
 }
-=======
->>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac

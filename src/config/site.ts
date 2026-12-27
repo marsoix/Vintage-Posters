@@ -1,4 +1,4 @@
-import taxonomyData from '../data/taxonomy.json';
+﻿import taxonomyData from '../data/taxonomy.json';
 
 export interface NavItem {
   label: string;
@@ -41,15 +41,12 @@ export const SITE = {
   nav: [
     { label: 'Gallery', href: '/' },
     { label: 'Collections', href: '/collections/' },
-<<<<<<< HEAD
     { label: 'Blog', href: '/blog/' },
-=======
->>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac
     { label: 'About', href: '/about/' },
   ] as NavItem[],
   /** Main editorial copy, kept here so the homepage can be re-themed in one file. */
   copy: {
-    heroEyebrow: 'Open cultural heritage · Est. 2026',
+    heroEyebrow: 'Open cultural heritage Â· Est. 2026',
     headerKicker: 'Posters & Advertisements',
     openHeritage: 'Open heritage',
     heroTitleBefore: 'The',
@@ -65,14 +62,11 @@ export const SITE = {
       'Search by title, institution or keyword. Combine category, era, country and license filters to narrow the archive.',
     collectionsEyebrow: 'Curated paths',
     collectionsTitle: 'Collections to wander',
-<<<<<<< HEAD
     blogEyebrow: 'The journal',
     blogTitle: 'Four voices on the vintage poster',
     blogIntro:
-      'A travel editor, a decorative-arts curator, a Swiss typographer and a printmaker each take one corner of poster history — with their own page design, pace and point of view.',
+      'A travel editor, a decorative-arts curator, a Swiss typographer and a printmaker each take one corner of poster history â€” with their own page design, pace and point of view.',
     blogAllLabel: 'Read the journal',
-=======
->>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac
     aboutEyebrow: 'About the archive',
     aboutTitle: 'A reusable template for cultural-data micron niches.',
     readMore: 'Read more about the project',
@@ -81,7 +75,7 @@ export const SITE = {
     statYears: 'Years',
   },
   ui: {
-    searchPlaceholder: 'Search title, institution or keyword…',
+    searchPlaceholder: 'Search title, institution or keywordâ€¦',
     searchLabel: 'Search the archive',
     filtersLabel: 'Refine the archive',
     filterTag: 'Category',

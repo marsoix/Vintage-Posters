@@ -1,14 +1,11 @@
----
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Gallery from '../components/gallery/Gallery';
 import CollectionCard from '../components/CollectionCard.astro';
 import { SITE } from '../config/site';
 import { getArchiveStats, getTagsInUse, posters } from '../lib/posters';
 import { getCollections, getCollectionsByKind } from '../lib/collections';
-<<<<<<< HEAD
 import { BLOG_ARTICLES, blogPostPath, getHeroAsset } from '../lib/blog';
-=======
->>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac
 import { websiteJsonLd, breadcrumbJsonLd } from '../lib/seo';
 
 const stats = getArchiveStats();
@@ -152,7 +149,6 @@ const heroClasses = [
     </div>
   </section>
 
-<<<<<<< HEAD
   <section id="journal" class="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-14 sm:px-8">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
@@ -175,7 +171,7 @@ const heroClasses = [
               class="group flex flex-col bg-paper p-5 transition-colors hover:bg-surface"
             >
               <div class="flex items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                <span>No. {String(article.order).padStart(2, '0')} · {article.topic}</span>
+                <span>No. {String(article.order).padStart(2, '0')} Â· {article.topic}</span>
                 <span>{article.readingMinutes} min</span>
               </div>
               <div
@@ -218,8 +214,6 @@ const heroClasses = [
     </div>
   </section>
 
-=======
->>>>>>> 53965b2e3717387850c5253cba2cb0236da439ac
   <section class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8">
     <div class="grid gap-8 border border-line p-6 md:grid-cols-[1fr_1.3fr] md:p-10">
       <div>
@@ -241,11 +235,11 @@ const heroClasses = [
         </p>
         <p class="pt-1 text-xs">
           <span class="font-mono uppercase tracking-[0.12em] text-muted">
-            {tagsInUse.length} categories · {stats.eras} eras · {stats.providers} institutions
+            {tagsInUse.length} categories Â· {stats.eras} eras Â· {stats.providers} institutions
           </span>
         </p>
         <a href="/about/" class="mt-4 inline-flex font-mono text-[10px] uppercase tracking-[0.14em]">
-          {SITE.copy.readMore} →
+          {SITE.copy.readMore} â†’
         </a>
       </div>
     </div>

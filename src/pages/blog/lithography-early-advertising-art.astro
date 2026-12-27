@@ -1,0 +1,2047 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import {
+  BLOG_TITLE,
+  blogPostPath,
+  getArticle,
+  getBlogAsset,
+  getOtherArticles,
+  listArticleAssets,
+  type BlogSlug,
+} from '../../lib/blog';
+import { articleJsonLd, breadcrumbJsonLd } from '../../lib/seo';
+
+const slug: BlogSlug = 'lithography-early-advertising-art';
+const article = getArticle(slug);
+const others = getOtherArticles(slug);
+const assets = listArticleAssets(slug);
+const canonical = new URL(blogPostPath(slug), SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: BLOG_TITLE, href: '/blog/' },
+  { name: article.cardTitle, href: blogPostPath(slug) },
+];
+
+const WORDS = 3354;
+
+const hero = getBlogAsset(slug, 'lautrec-moulin-rouge');
+const stones = getBlogAsset(slug, 'caspari-litho-stones');
+const cheretJardin = getBlogAsset(slug, 'cheret-jardin-de-paris');
+const cheretPantomimes = getBlogAsset(slug, 'cheret-pantomimes');
+const bruant = getBlogAsset(slug, 'lautrec-aristide-bruant');
+const revue = getBlogAsset(slug, 'lautrec-revue-blanche');
+const jugend = getBlogAsset(slug, 'jugend-1896');
+
+const studioChecks = [
+  {
+    title: 'Look at the grain',
+    body: 'Lithography is planographic: image and non-image sit on one flat surface. In a flat tint or a crayon stroke you can usually see the fine tooth of the limestone, like very smooth sandpaper. No wood grain, no engraved line — just stone.',
+  },
+  {
+    title: 'Tell crayon from tusche',
+    body: 'Crayon leaves a grainy, pencil-like mark that breaks with the stone and builds up in layers, as on the fur of the Revue Blanche coat. Tusche is a liquid grease brushed, washed or splattered on — the fluid lettering and bursts of colour in Chéret are tusche work.',
+  },
+  {
+    title: 'Count the colours as layers',
+    body: 'Every tone is a separate pass through the press. Where two flat colours overlap you get a third; where the register slips you get a hairline of bare paper. On a good poster the misregistration is part of the charm.',
+  },
+  {
+    title: 'Find the spatter',
+    body: 'Lautrec and his printers flicked tusche from a stiff brush to edge silhouettes with a fine spray: look around the hats and coats in the Moulin Rouge sheet. It is a fingerprint of hand-drawn lithography that no photograph can fake.',
+  },
+  {
+    title: 'Read the small print',
+    body: 'At the edge of the Chéret sheets runs the printer’s imprint — Imp. Chaix, 20 rue Bergère, Paris. A poster is a duet between an artist and a workshop. Learn the printers’ names and you have a second signature to date and authenticate by.',
+  },
+];
+
+const glossary = [
+  {
+    term: 'Planographic',
+    def: 'Printed from a flat surface. Unlike relief (woodcut) or intaglio (etching), nothing is cut away: ink and water are separated by chemistry, not by depth.',
+  },
+  {
+    term: 'Lithographic limestone',
+    def: 'Dense, fine-grained Jurassic limestone from Solnhofen in Bavaria. It absorbs grease evenly, holds a sharp edge and can be reground and reused again and again.',
+  },
+  {
+    term: 'Lithographic crayon',
+    def: 'A greasy drawing stick of pigment, wax and soap. It skips over the stone’s grain, giving the granular tone that reads, in print, as velvety or furry.',
+  },
+  {
+    term: 'Tusche',
+    def: 'Liquid drawing ink rich in grease, applied with a brush or pen. Thinned, it gives washes; thick, it gives solid black and the bold calligraphic lettering of the 1890s poster.',
+  },
+  {
+    term: 'The etch',
+    def: 'A mixture of gum arabic and a little nitric acid run across the stone after drawing. It seals the bare limestone so it holds water, while the greasy marks still accept ink.',
+  },
+  {
+    term: 'Chromolithography',
+    def: 'Colour lithography from several stones, each carrying one tint and registered to the others. Patented in 1837 by Godefroy Engelmann; the ancestor of the colour poster.',
+  },
+  {
+    term: 'Registration',
+    def: 'The crosses, pins or punched marks that keep every colour layer in its exact place from first pull to last. Registration is the difference between a picture and a smear.',
+  },
+  {
+    term: 'Offset',
+    def: 'A lithographic image transferred from plate to rubber blanket to paper, patented in 1875 by Robert Barclay and made practical on rotary presses by Ira Rubel in 1904. The direct descendant of Senefelder’s stone.',
+  },
+];
+
+const jsonLd = [
+  articleJsonLd(article, canonical, {
+    images: assets.map((asset) => asset.file),
+    wordCount: WORDS,
+  }),
+  breadcrumbJsonLd(crumbs),
+];
+---
+
+<BaseLayout
+  title={article.cardTitle}
+  description={article.excerpt}
+  canonical={canonical}
+  image={hero.file}
+  imageAlt={hero.alt}
+  type="article"
+  publishedTime={article.published}
+  authorName={article.author.name}
+  jsonLd={jsonLd}
+>
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;0,6..96,900;1,6..96,400;1,6..96,500;1,6..96,600;1,6..96,700;1,6..96,800;1,6..96,900&family=Cutive+Mono&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+  />
+
+  <div class="pr">
+    <!-- Ink bar -->
+    <div class="pr-inkbar" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Masthead -->
+    <div class="pr-mast">
+      <div class="pr-wrap pr-mast__inner">
+        <span class="pr-mast__title">The Print Room</span>
+        <span class="pr-mast__mid">Broadsheet No. 04 · Notes from the press</span>
+        <span class="pr-mast__right">London · 18 December 2026</span>
+      </div>
+    </div>
+
+    <article>
+      <!-- Hero -->
+      <header class="pr-wrap pr-hero">
+        <div class="pr-hero__copy">
+          <p class="pr-kicker">
+            <span class="pr-kicker__box">Print &amp; Process</span>
+            <span>Essay · {article.readingMinutes} min read</span>
+          </p>
+          <h1 class="pr-title">
+            How <em>Lithography</em> Shaped Early Advertising Art
+          </h1>
+          <p class="pr-subtitle">Flat colours, textures and the birth of the modern poster.</p>
+          <p class="pr-deck">
+            Before a poster could shout from a Paris hoarding, it had to be invented on a slab of
+            limestone. Grease, water, stone and a few brilliant chemists: a printmaker’s tour of the
+            process that turned the street into a gallery.
+          </p>
+          <div class="pr-byline">
+            <span class="pr-byline__stamp" aria-hidden="true">{article.author.initials}</span>
+            <div>
+              <p class="pr-byline__name">{article.author.name}</p>
+              <p class="pr-byline__role">{article.author.role} · {article.author.location}</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="pr-hero__figure">
+          <div class="pr-proof">
+            <span class="pr-reg pr-reg--tl" aria-hidden="true"><i></i></span>
+            <span class="pr-reg pr-reg--tr" aria-hidden="true"><i></i></span>
+            <span class="pr-reg pr-reg--bl" aria-hidden="true"><i></i></span>
+            <span class="pr-reg pr-reg--br" aria-hidden="true"><i></i></span>
+            <img
+              src={hero.file}
+              alt={hero.alt}
+              width={hero.width}
+              height={hero.height}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="pr-cap">
+            <span class="pr-cap__no">Plate 01 · Cover · Paris, 1891</span>
+            {hero.caption}
+          </figcaption>
+          <p class="pr-credit">
+            <span>{hero.credit}</span>
+            <span>
+              {hero.licenseUrl ? (
+                <a href={hero.licenseUrl} target="_blank" rel="noopener noreferrer">{hero.license}</a>
+              ) : (
+                hero.license
+              )}
+              {' · '}
+              <a href={hero.sourceUrl} target="_blank" rel="noopener noreferrer">{hero.source}</a>
+            </span>
+          </p>
+        </figure>
+      </header>
+
+      <div class="pr-wrap"><div class="pr-rule" aria-hidden="true"></div></div>
+
+      <!-- Intro -->
+      <section class="pr-wrap pr-intro" aria-label="Introduction">
+        <p class="pr-drop">
+          Every printmaker I know has a Senefelder story, and mine starts with a dirty sponge. I was
+          nineteen, a lithography student in a studio that smelled of gum arabic and hot metal, and
+          my tutor set a slab of Solnhofen limestone on the bench in front of me and said: “Don’t
+          draw on it. Persuade it.”
+        </p>
+        <p>
+          That is the whole art of lithography in a sentence. Unlike woodcut or engraving, nothing is
+          cut, gouged or scratched. The image sits on a flat surface — <em>planographic</em>, in the
+          trade’s language — and the stone itself decides where ink will go. Grease is drawn onto the
+          limestone; the surface is etched with gum arabic and a few drops of nitric acid; a sponge of
+          water is passed over its face; and then a leather roller charged with oily ink is rolled
+          across it. Where the grease went, ink clings. Where there is only water, the ink refuses.
+          Draw a mark, print a mark. It is the nearest thing printing has to magic, and it was
+          discovered by a man who was simply trying to avoid paying a printer.
+        </p>
+        <p>
+          So before the modern poster could shout from a Paris hoarding, it had to be invented on a
+          slab of Bavarian limestone. That is not a figure of speech. The flat colour, the grain of
+          the crayon, the spatter around a silhouette, the crowd at the Moulin Rouge reduced to a row
+          of black hats: all of it begins with the geology of a quarry near Solnhofen and the
+          chemistry of oil and water refusing to mix. What follows is a broadside from the print
+          room: the accident, the colour, the three or four artists who made lithography the language
+          of the modern street, and the stones that remain, two centuries on, the best teachers I
+          know.
+        </p>
+      </section>
+
+      <!-- Step 01 -->
+      <section class="pr-wrap pr-step" aria-labelledby="pr-h1">
+        <span class="pr-step__no pr-step__no--cyan" aria-hidden="true">01</span>
+        <p class="pr-step__meta">Press step 01 · The accident</p>
+        <h2 id="pr-h1">The happy accident in the quarry</h2>
+        <div class="pr-step__body">
+          <div class="pr-step__split">
+            <div class="pr-step__text">
+              <p class="pr-lead">
+                Alois Senefelder was a playwright in Munich with more ideas than money. Around 1796,
+                casting about for a cheap way to print his own plays, he began experimenting with
+                slabs of Solnhofen limestone — a fine-grained, honey-coloured stone that quarrymen
+                had long used for paving and building.
+              </p>
+              <p>
+                Senefelder found that if he drew on the stone with a greasy ink and then treated the
+                surface with a weak solution of gum arabic and acid, the drawn areas would attract
+                oily printing ink while the damp bare stone would reject it. He called the process
+                <em>Steindruck</em> — stone printing — and then, more grandly, lithography, from the
+                Greek for “stone” and “writing”. It was the first printing method that asked nothing
+                special of the artist’s hand. No carving, no burin, no mirror-image gouging in boxwood:
+                a draughtsman could draw on the stone as naturally as on paper, hand it to a printer,
+                and have thousands of copies by the morning.
+              </p>
+              <p>
+                When I teach the chemistry now, I describe it as a standoff between grease and water.
+                Limestone is porous and faintly alkaline. A drawing made with oily crayon or liquid
+                tusche sinks into the pores. The etch — gum arabic with a few drops of nitric acid —
+                binds itself into the bare stone and makes it hold water like a sponge, while leaving
+                the greasy marks free to accept ink. Pass a damp sponge over the slab and the bare
+                stone turns matte and wet; the drawing stays dry-looking and waiting. Roll it with ink
+                and the drawing darkens at once while the rest stays clean.
+              </p>
+              <p>
+                The stone is the silent partner in every lithograph. It has a grain, a temper and a
+                memory. It has no opinion about whether you can draw. It only asks for grease.
+              </p>
+            </div>
+
+            <figure class="pr-fig pr-fig--tall">
+              <div class="pr-mount">
+                <img
+                  src={stones.file}
+                  alt={stones.alt}
+                  width={stones.width}
+                  height={stones.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="pr-cap">
+                <span class="pr-cap__no">Plate 02 · The ghost stones</span>
+                {stones.caption}
+              </figcaption>
+              <p class="pr-credit">
+                <span>{stones.credit}</span>
+                <span>
+                  {stones.license}
+                  {' · '}
+                  <a href={stones.sourceUrl} target="_blank" rel="noopener noreferrer">{stones.source}</a>
+                </span>
+              </p>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 02 -->
+      <section class="pr-wrap pr-step" aria-labelledby="pr-h2">
+        <span class="pr-step__no pr-step__no--magenta" aria-hidden="true">02</span>
+        <p class="pr-step__meta">Press step 02 · The rainbow</p>
+        <h2 id="pr-h2">A rainbow on a slab</h2>
+        <div class="pr-step__body">
+          <p class="pr-lead">
+            For its first forty years lithography was a black-and-white trade: quick, cheap and
+            useful for music covers, maps, caricatures and playbills. Colour was added by hand, with
+            watercolour, stencil and pounced chalk. Then, in Mulhouse in 1837, a printer named
+            Godefroy Engelmann took out a patent for what he called <em>chromolithography</em>:
+            printing a coloured picture from a series of separate stones, each carrying one tint, each
+            registered to the last.
+          </p>
+          <p>
+            The method is simpler to describe than to do. The printer begins with a key stone,
+            usually carrying the drawing and the structure in black or a dark tone. Then comes a stone
+            for every colour: a flat yellow for the sunlight, a red for the lettering, a blue for the
+            night sky. For a big showbill there might be a dozen stones or more, each one drawn on its
+            own slab and each one printed in a single pass. The paper is dampened so that it presses
+            gently into the stone. Registration crosses cut into the sheets keep each layer in its
+            place to within a hair’s breadth.
+          </p>
+          <p>
+            The result is not a photograph in colour; it is a mosaic assembled from flat, bright,
+            unmodulated areas, with the white of the paper doing the highlights. That look — pure
+            colour, hard edges, no shading — is what we now call poster colour, and it is a
+            lithographic look before it is anything else. It came about not because artists preferred
+            flatness but because a stone carrying a flat tint is easy to print and a stone carrying
+            graded tones is not. The medium’s limitations became the century’s style.
+          </p>
+          <p>
+            Why does this matter for advertising? Because by the 1860s a chromolithograph could reach
+            the street in thousands at a price that a theatre, a soap, a bicycle or a biscuit company
+            could afford. For the first time colour was not a luxury reserved for royal portraits and
+            hand-tinted keepsakes. In a Victorian street, the hoarding became the brightest surface
+            in the city — and the poster, as we recognise it, was born.
+          </p>
+        </div>
+      </section>
+
+      <!-- Marginalia: ink bars -->
+      <aside class="pr-marginalia" aria-label="Press-room shorthand">
+        <div class="pr-wrap pr-marginalia__inner">
+          <div class="pr-bars__head">
+            <p class="pr-marginalia__label">Press-room shorthand</p>
+            <p class="pr-bars__title">Four inks, or a dozen stones?</p>
+          </div>
+          <div class="pr-bars" role="img" aria-label="A modern CMYK colour bar: cyan, magenta, yellow and black rectangles in a row.">
+            <div class="pr-bars__cell">
+              <span class="pr-bars__swatch pr-bars__swatch--c"></span>
+              <span class="pr-bars__code">C · Cyan</span>
+            </div>
+            <div class="pr-bars__cell">
+              <span class="pr-bars__swatch pr-bars__swatch--m"></span>
+              <span class="pr-bars__code">M · Magenta</span>
+            </div>
+            <div class="pr-bars__cell">
+              <span class="pr-bars__swatch pr-bars__swatch--y"></span>
+              <span class="pr-bars__code">Y · Yellow</span>
+            </div>
+            <div class="pr-bars__cell">
+              <span class="pr-bars__swatch pr-bars__swatch--k"></span>
+              <span class="pr-bars__code">K · Key (black)</span>
+            </div>
+          </div>
+          <p class="pr-marginalia__note">
+            A modern process colour bar, four plates for almost every printed thing you own. A
+            chromolithographer of the 1870s worked differently: each tint was its own stone,
+            mixed by eye, and a grand showbill might go through the press ten or twelve times.
+            Four inks or a dozen stones, the principle is the same — colour is built layer by layer.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Step 03 -->
+      <section class="pr-wrap pr-step" aria-labelledby="pr-h3">
+        <span class="pr-step__no pr-step__no--yellow" aria-hidden="true">03</span>
+        <p class="pr-step__meta">Press step 03 · The fireworks</p>
+        <h2 id="pr-h3">Chéret’s fireworks</h2>
+        <div class="pr-step__body">
+          <p class="pr-lead">
+            If the modern poster has a father, he is Jules Chéret (1836–1932) — and he came to the
+            trade, as so many printers do, from the wrong direction. He began as a lithographer’s
+            apprentice in Paris, went to London to learn the English way of making theatrical bills,
+            and came home in 1866 with an idea that would change the look of the Paris street: that a
+            poster could be a painting in flat colour, printed from three or four stones and sized to
+            stop a passer-by dead.
+          </p>
+
+          <div class="pr-gallery">
+            <figure class="pr-fig">
+              <div class="pr-mount">
+                <img
+                  src={cheretJardin.file}
+                  alt={cheretJardin.alt}
+                  width={cheretJardin.width}
+                  height={cheretJardin.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="pr-cap">
+                <span class="pr-cap__no">Plate 03 · Jules Chéret, 1890</span>
+                {cheretJardin.caption}
+              </figcaption>
+              <p class="pr-credit">
+                <span>{cheretJardin.credit}</span>
+                <span>
+                  {cheretJardin.licenseUrl ? (
+                    <a href={cheretJardin.licenseUrl} target="_blank" rel="noopener noreferrer">{cheretJardin.license}</a>
+                  ) : (
+                    cheretJardin.license
+                  )}
+                  {' · '}
+                  <a href={cheretJardin.sourceUrl} target="_blank" rel="noopener noreferrer">{cheretJardin.source}</a>
+                  {cheretJardin.recordUrl && (
+                    <>
+                      {' · '}
+                      <a href={cheretJardin.recordUrl} target="_blank" rel="noopener noreferrer">Europeana</a>
+                    </>
+                  )}
+                </span>
+              </p>
+            </figure>
+
+            <figure class="pr-fig pr-fig--drop">
+              <div class="pr-mount">
+                <img
+                  src={cheretPantomimes.file}
+                  alt={cheretPantomimes.alt}
+                  width={cheretPantomimes.width}
+                  height={cheretPantomimes.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="pr-cap">
+                <span class="pr-cap__no">Plate 04 · Jules Chéret, 1892</span>
+                {cheretPantomimes.caption}
+              </figcaption>
+              <p class="pr-credit">
+                <span>{cheretPantomimes.credit}</span>
+                <span>
+                  {cheretPantomimes.licenseUrl ? (
+                    <a href={cheretPantomimes.licenseUrl} target="_blank" rel="noopener noreferrer">{cheretPantomimes.license}</a>
+                  ) : (
+                    cheretPantomimes.license
+                  )}
+                  {' · '}
+                  <a href={cheretPantomimes.sourceUrl} target="_blank" rel="noopener noreferrer">{cheretPantomimes.source}</a>
+                  {cheretPantomimes.recordUrl && (
+                    <>
+                      {' · '}
+                      <a href={cheretPantomimes.recordUrl} target="_blank" rel="noopener noreferrer">Europeana</a>
+                    </>
+                  )}
+                </span>
+              </p>
+            </figure>
+          </div>
+
+          <p>
+            Look at the two sheets here, made three years apart for two very different nights out.
+            The <em>Jardin de Paris</em> poster of 1890 is a firework in itself. A dancer in pale
+            yellow and white whirls through the middle of the sheet, her dark fan open, one arm
+            thrown up, while behind her the ground is a shout of vermilion and the fireworks are
+            scratched out in pale rays. The lettering — cream and blue on red at the top, hand-drawn
+            brushwork, not a trace of set type — leans and jostles like the crowd. At the foot, the
+            programme of the evening is listed like a menu: spectacle, concert, <em>fête de nuit</em>,
+            ball, Tuesdays, Wednesdays, Fridays and Saturdays. And along the left margin runs the
+            printer’s imprint: <em>Imp. Chaix, 20 rue Bergère, Paris</em>.
+          </p>
+          <p>
+            Two years later, Chéret advertised a novelty that makes the poster a piece of film
+            history. <em>Pantomimes lumineuses</em> at the Musée Grévin was Émile Reynaud’s
+            <em>Théâtre Optique</em>, a machine that projected hand-painted animated scenes to music
+            in 1892 — three years before the Lumière brothers charged the first public admission for
+            a moving picture. Chéret sells the invention with a dancer in a yellow dress dotted with
+            red, a great yellow hat with a flower, and behind her a pale figure who might be Pierrot
+            or might be one of Reynaud’s ghosts. A tambourine and a mandolin lie at her feet; the
+            lettering <em>Pantomimes lumineuses</em> arches over the blue like a billboard in the sky.
+            Chéret was fifty-six when he made this sheet, and he was still drawing like a man who
+            had only just discovered what colour could do. He had another forty years of work ahead
+            of him.
+          </p>
+          <p>
+            What Chéret understood — and what every poster artist after him borrowed — is that
+            lithographic colour is light. Not reflected light, not the light of the salon, but the
+            light of the street lamp, the gas flare and the footlights, built in flat layers and
+            registering one over another. He drew the figures and lettering in tusche and crayon,
+            reduced the palette to three or four stones, and let the overprints do the rest. The
+            lithe, laughing, weightless women who dance through these sheets were nicknamed
+            <em>chérettes</em> by an admiring public, and they did for the streets of Paris what the
+            Impressionists were doing for the canvas: they treated colour as an event.
+          </p>
+        </div>
+      </section>
+
+      <!-- Pull quote -->
+      <aside class="pr-quote" aria-label="Pull quote">
+        <div class="pr-wrap">
+          <blockquote>
+            <p>A lithograph is not a picture of a printing process. It is the process, showing off.</p>
+            <cite>— Priya Raman, from the studio bench</cite>
+          </blockquote>
+        </div>
+      </aside>
+
+      <!-- Step 04 -->
+      <section class="pr-wrap pr-step" aria-labelledby="pr-h4">
+        <span class="pr-step__no pr-step__no--cyan" aria-hidden="true">04</span>
+        <p class="pr-step__meta">Press step 04 · The crayon</p>
+        <h2 id="pr-h4">Lautrec’s crayon</h2>
+        <div class="pr-step__body">
+          <p class="pr-lead">
+            Chéret’s heir was a small, aristocratic man from Albi who drank in Montmartre, slept by
+            day and drew at night, and who showed how little of Chéret’s apparatus a great poster
+            actually needs. Henri de Toulouse-Lautrec (1864–1901) came to lithography in 1891, when
+            the Moulin Rouge commissioned him to advertise its new season. He was twenty-six. He had
+            never made a poster before. He had been drawing dancers and prostitutes and horse-races
+            for years.
+          </p>
+          <p>
+            The result — the sheet at the top of this page — is still the loudest thing on the wall.
+            The words <em>MOULIN ROUGE</em> are repeated three times across the top in a hand-drawn
+            coral, and again across the middle and the bottom, so that the name becomes a drumbeat.
+            Behind the action a row of top-hatted men is reduced to black silhouettes, their hats a
+            skyline of cylinders and crescents; the dancer La Goulue, in a polka-dot blouse and white
+            petticoat, lifts her leg in a skirt that is barely more than a pale outline; and in the
+            foreground Valentin le Désossé, the contortionist, is a grey-green shadow with a tall hat
+            and a hand like a piece of driftwood. Nothing is shaded in the academic sense. Nothing is
+            picturesque. The whole thing is a caricature in four or five colours, printed from a
+            handful of stones, and it looks as modern as tomorrow’s bus shelter.
+          </p>
+
+          <div class="pr-gallery pr-gallery--lautrec">
+            <figure class="pr-fig">
+              <div class="pr-mount">
+                <img
+                  src={bruant.file}
+                  alt={bruant.alt}
+                  width={bruant.width}
+                  height={bruant.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="pr-cap">
+                <span class="pr-cap__no">Plate 05 · Henri de Toulouse-Lautrec, 1893</span>
+                {bruant.caption}
+              </figcaption>
+              <p class="pr-credit">
+                <span>{bruant.credit}</span>
+                <span>
+                  {bruant.licenseUrl ? (
+                    <a href={bruant.licenseUrl} target="_blank" rel="noopener noreferrer">{bruant.license}</a>
+                  ) : (
+                    bruant.license
+                  )}
+                  {' · '}
+                  <a href={bruant.sourceUrl} target="_blank" rel="noopener noreferrer">{bruant.source}</a>
+                </span>
+              </p>
+            </figure>
+
+            <figure class="pr-fig pr-fig--drop">
+              <div class="pr-mount">
+                <img
+                  src={revue.file}
+                  alt={revue.alt}
+                  width={revue.width}
+                  height={revue.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="pr-cap">
+                <span class="pr-cap__no">Plate 06 · Henri de Toulouse-Lautrec, 1895</span>
+                {revue.caption}
+              </figcaption>
+              <p class="pr-credit">
+                <span>{revue.credit}</span>
+                <span>
+                  {revue.licenseUrl ? (
+                    <a href={revue.licenseUrl} target="_blank" rel="noopener noreferrer">{revue.license}</a>
+                  ) : (
+                    revue.license
+                  )}
+                  {' · '}
+                  <a href={revue.sourceUrl} target="_blank" rel="noopener noreferrer">{revue.source}</a>
+                </span>
+              </p>
+            </figure>
+          </div>
+
+          <p>
+            Two more sheets show the range of the same crayon. The poster for Aristide Bruant — the
+            singer and owner of the cabaret Le Mirliton, a huge man in a black cape and a wide-brimmed
+            hat — is almost nothing but a back view: a black cloak, a black hat, boots, and one line
+            of orange lettering. You would recognise the man across a crowded boulevard from the back
+            of his neck. It is a portrait made out of what the artist decided to leave out.
+          </p>
+          <p>
+            And <em>La Revue Blanche</em> of 1895 is the quietest of the three: a fashionable woman
+            in profile, with a dark green dress scattered with red spots and a great fur-trimmed coat
+            and muff, set against the bare tan of the paper. There is no background, no ground line,
+            no frame. Just the feather on her hat, the texture of the fur — scribbled in with
+            lithographic crayon so that every hair seems to hold ink the way the stone grain held the
+            grease — and the red lettering of the magazine’s title at the upper right, with its price
+            and address set in the same hand. The whole print is a few thin layers of colour; the rest
+            is paper and air.
+          </p>
+          <p>
+            What Lautrec proves, on stone, is that a poster does not need to describe the world; it
+            needs to select from it. Chéret paints the whole room in colour. Lautrec puts a black hat
+            and a shadow on the line and lets your eye do the rest. The stones did not change between
+            them. The economy did.
+          </p>
+        </div>
+      </section>
+
+      <!-- Step 05 -->
+      <section class="pr-wrap pr-step" aria-labelledby="pr-h5">
+        <span class="pr-step__no pr-step__no--magenta" aria-hidden="true">05</span>
+        <p class="pr-step__meta">Press step 05 · The press and its rivals</p>
+        <h2 id="pr-h5">The magazine and the machine</h2>
+        <div class="pr-step__body">
+          <p class="pr-lead">
+            By the 1890s lithography was not only selling the night out; it was selling the magazine
+            you read about it in. In Munich in 1896 a new illustrated weekly called <em>Jugend</em>
+            — “Youth” — began publication, printed by the new colour lithography and printed
+            beautifully. Within a decade its name had become a whole movement: <em>Jugendstil</em>,
+            the German branch of Art Nouveau, ran through furniture, ceramics, book design and every
+            poster hoarding in central Europe.
+          </p>
+
+          <div class="pr-step__split pr-step__split--end">
+            <div class="pr-step__text">
+              <p>
+                The magazine’s poster is one of the happiest objects in this essay. Two red-haired
+                young women in olive-green dresses, their skirts whipping like sails, charge across
+                a green meadow dragging a bald, black-clad man between them by the arms. The sky is a
+                flat sheet of muted teal; the word <em>JUGEND</em> undulates across it in huge cream
+                letters that look cut from dough. At the foot, in orange and black, the magazine sets
+                out its own identity and its prices: <em>Münchner illustrierte Wochenschrift für Kunst
+                und Leben</em>, three marks a quarter, thirty pfennigs a number, published in Munich
+                by G. Hirth. This is lithography as a house style: the cover, the advertisement and
+                the manifesto rolled into one sheet.
+              </p>
+              <p>
+                A poster could afford this kind of lavish flat colour because the stone was cheap to
+                prepare and the print run was limited. The magazine inside could not: every copy had
+                to be printed by faster presses. And already, in the 1870s, a quieter technology had
+                appeared on the other side of the Atlantic. In 1875 an English patent by Robert
+                Barclay described transferring a lithographic image from a plate to a rubber blanket
+                and from the blanket to paper — <em>offset</em> printing. It left the image unmirrored
+                and put far less wear on the plate. In 1904 the American printer Ira Rubel, so the
+                story goes, saw an image accidentally transferred to a rubber blanket after a misfed
+                sheet and realised that the blanket, not the plate, could do the printing. Offset
+                rotary presses followed: lithographic images wrapped around a cylinder, printing
+                faster, softer and cheaper than any flat-bed stone ever could.
+              </p>
+              <p>
+                By the middle of the twentieth century, offset had taken over the commercial world —
+                posters and magazines, packaging and postcards. But the chemistry did not change. An
+                offset plate is still a lithographic surface: the image area still takes grease and
+                ink, the non-image area still takes water and refuses ink. Every glossy travel poster
+                of the 1930s, every Helvetica exhibition sheet of the 1950s, every Chinese takeaway
+                menu stuck to your fridge, runs on the principle Senefelder found under a slab of
+                Solnhofen stone. The stone retired. Its temper did not.
+              </p>
+            </div>
+
+            <figure class="pr-fig pr-fig--tall">
+              <div class="pr-mount">
+                <img
+                  src={jugend.file}
+                  alt={jugend.alt}
+                  width={jugend.width}
+                  height={jugend.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="pr-cap">
+                <span class="pr-cap__no">Plate 07 · Jugend, Munich, 1896</span>
+                {jugend.caption}
+              </figcaption>
+              <p class="pr-credit">
+                <span>{jugend.credit}</span>
+                <span>
+                  {jugend.licenseUrl ? (
+                    <a href={jugend.licenseUrl} target="_blank" rel="noopener noreferrer">{jugend.license}</a>
+                  ) : (
+                    jugend.license
+                  )}
+                  {' · '}
+                  <a href={jugend.sourceUrl} target="_blank" rel="noopener noreferrer">{jugend.source}</a>
+                  {jugend.recordUrl && (
+                    <>
+                      {' · '}
+                      <a href={jugend.recordUrl} target="_blank" rel="noopener noreferrer">Europeana</a>
+                    </>
+                  )}
+                </span>
+              </p>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Studio -->
+      <section class="pr-studio" aria-labelledby="pr-studio-heading">
+        <div class="pr-wrap">
+          <p class="pr-studio__label"><span aria-hidden="true">✦</span> From the studio · A printer’s loupe</p>
+          <h2 id="pr-studio-heading">How to read a lithograph in five looks</h2>
+          <p class="pr-studio__lede">
+            You do not need a magnifying glass to read a hand-drawn lithograph, though it helps.
+            Hold the sheet close to a window, tilt it toward the light, and look for these five
+            things in this order.
+          </p>
+          <ol class="pr-studio__list">
+            {
+              studioChecks.map((check, index) => (
+                <li>
+                  <span class="pr-studio__no" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{check.title}</h3>
+                    <p>{check.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="pr-studio__sign">
+            — P.R., studio bench, December 2026 <span aria-hidden="true">·</span> Ink under the
+            fingernails is optional.
+          </p>
+        </div>
+      </section>
+
+      <!-- Glossary -->
+      <section class="pr-wrap pr-gloss" aria-labelledby="pr-gloss-heading">
+        <header class="pr-gloss__head">
+          <p class="pr-label">The ink-stained glossary</p>
+          <h2 id="pr-gloss-heading">Eight words from the stone</h2>
+        </header>
+        <dl class="pr-gloss__grid">
+          {
+            glossary.map((entry, index) => (
+              <div class="pr-gloss__item">
+                <dt>
+                  <span class="pr-gloss__no" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  {entry.term}
+                </dt>
+                <dd>{entry.def}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <!-- Coda / closing -->
+      <section class="pr-wrap pr-coda" aria-label="Conclusion">
+        <div class="pr-coda__inner">
+          <span class="pr-coda__mark" aria-hidden="true">PR</span>
+          <div>
+            <h2>Last pull</h2>
+            <p class="pr-coda__lead">
+              The lithographic poster lasted, as a mass advertising form, for roughly half a
+              century: from the first chromolithographed showbills of the 1860s to the offset
+              revolution and the colour photograph.
+            </p>
+            <p>
+              In that time it taught advertisers nearly everything they still know about selling
+              with pictures: that a flat colour shouts louder than a shaded one, that a silhouette
+              can be a portrait, that a face or a dancing woman or three repeated words can carry a
+              whole evening on their back. It taught the public to read images at speed and to want
+              them on the wall. And it left behind a craft that refuses to become obsolete. In the
+              studio we still pull proofs from stone every week, because nothing else teaches the
+              same lesson: that the picture is not on top of the surface, but inside it.
+            </p>
+            <p>
+              So the next time a poster stops you on the street — a flat red, a bold name, a figure
+              in mid-turn — spare a thought for the slab of Solnhofen limestone that started it.
+              Somewhere under the ink, the stone is still waiting for grease.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Author -->
+      <section class="pr-author" aria-label="About the author">
+        <div class="pr-wrap pr-author__inner">
+          <span class="pr-author__stamp" aria-hidden="true">{article.author.initials}</span>
+          <div>
+            <p class="pr-author__label">Written at the bench by</p>
+            <h2>{article.author.name}</h2>
+            <p class="pr-author__role">{article.author.role} · {article.author.location}</p>
+            <p class="pr-author__bio">{article.author.bio}</p>
+            <p class="pr-author__meta">Filed from London · 18 December 2026 · {article.readingMinutes} min read</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Next -->
+      <section class="pr-wrap pr-next" aria-labelledby="pr-next-heading">
+        <p class="pr-label">The Journal · Issue 01 · Other broadsides</p>
+        <h2 id="pr-next-heading">Three more from the print tray</h2>
+        <div class="pr-next__grid">
+          {
+            others.map((other) => (
+              <a
+                href={blogPostPath(other.slug)}
+                class="pr-next__card"
+                style={`border-top-color:${other.tone.accent}`}
+              >
+                <span class="pr-next__topic" style={`color:${other.tone.deep}`}>{other.topic}</span>
+                <strong>{other.cardTitle}</strong>
+                <span class="pr-next__excerpt">{other.excerpt}</span>
+                <span class="pr-next__author">{other.author.name} · {other.readingMinutes} min</span>
+                <span class="pr-next__go">Read the essay →</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Sources -->
+      <section class="pr-sources" aria-labelledby="pr-sources-heading">
+        <div class="pr-wrap">
+          <p class="pr-label">Plates &amp; credits</p>
+          <h2 id="pr-sources-heading">Sources for this broadside</h2>
+          <p class="pr-sources__intro">
+            Seven plates from three public APIs: the Art Institute of Chicago API (three
+            Toulouse-Lautrec posters, released CC0), the Europeana Record API via the Rijksmuseum
+            (Chéret’s two sheets and the <em>Jugend</em> poster, Public Domain Mark) and Wikimedia
+            Commons (Gertrud Caspari’s stone plates). All images are hosted locally, optimised, and
+            linked to their catalogue records.
+          </p>
+          <ol>
+            {
+              assets.map((asset) => (
+                <li>
+                  <strong>{asset.artist}</strong>, <em>{asset.title}</em> ({asset.date}). {asset.institution}.
+                  {' '}
+                  {asset.licenseUrl ? (
+                    <a href={asset.licenseUrl} target="_blank" rel="noopener noreferrer">{asset.license}</a>
+                  ) : (
+                    asset.license
+                  )}
+                  {' · '}
+                  <a href={asset.sourceUrl} target="_blank" rel="noopener noreferrer">{asset.source}</a>
+                  {asset.recordUrl && (
+                    <>
+                      {' · '}
+                      <a href={asset.recordUrl} target="_blank" rel="noopener noreferrer">Europeana record</a>
+                    </>
+                  )}
+                </li>
+              ))
+            }
+          </ol>
+          <p class="pr-sources__note">
+            A note on the text: the Senefelder story, the Engelmann patent of 1837, Barclay’s 1875
+            offset patent and Rubel’s 1904 rotary offset process are standard accounts in the
+            history of printing; the studio advice is my own. Public domain status can vary by
+            jurisdiction. The CMYK bar in this essay is a modern diagram, not a historical colour
+            chart.
+          </p>
+          <a class="pr-back" href="/blog/">← Back to {BLOG_TITLE}</a>
+        </div>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .pr {
+    --cream: #f1e7d3;
+    --paper: #f8f1e2;
+    --ink: #1d1a17;
+    --soft-ink: #4c463d;
+    --line: rgba(29, 26, 23, 0.22);
+    --cyan: #1b8a99;
+    --magenta: #c8326e;
+    --yellow: #e8b620;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(232, 182, 32, 0.1), transparent 22rem),
+      radial-gradient(circle at 85% 40%, rgba(27, 138, 153, 0.07), transparent 26rem),
+      var(--cream);
+    color: var(--ink);
+    font-family: 'Karla', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.72;
+    overflow-x: clip;
+  }
+
+  .pr-wrap {
+    margin-inline: auto;
+    max-width: 1120px;
+    padding-inline: 1.25rem;
+    width: 100%;
+  }
+
+  .pr a {
+    color: inherit;
+  }
+
+  /* Ink bar */
+  .pr-inkbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 0.42rem;
+  }
+
+  .pr-inkbar span:nth-child(1) {
+    background: var(--cyan);
+  }
+
+  .pr-inkbar span:nth-child(2) {
+    background: var(--magenta);
+  }
+
+  .pr-inkbar span:nth-child(3) {
+    background: var(--yellow);
+  }
+
+  .pr-inkbar span:nth-child(4) {
+    background: var(--ink);
+  }
+
+  /* Masthead */
+  .pr-mast {
+    border-bottom: 3px double var(--ink);
+  }
+
+  .pr-mast__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 1.5rem;
+    justify-content: space-between;
+    padding-block: 0.85rem;
+  }
+
+  .pr-mast__title {
+    font-family: 'Bodoni Moda', 'Didot', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .pr-mast__mid,
+  .pr-mast__right {
+    font-family: 'Cutive Mono', ui-monospace, 'Courier New', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pr-mast__mid {
+    color: var(--soft-ink);
+  }
+
+  .pr-mast__right {
+    color: var(--magenta);
+  }
+
+  /* Hero */
+  .pr-hero {
+    display: grid;
+    gap: 2.75rem;
+    padding-block: 2.5rem 2.75rem;
+    align-items: center;
+  }
+
+  .pr-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.85rem;
+    margin: 0 0 1.4rem;
+    font-family: 'Cutive Mono', ui-monospace, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pr-kicker__box {
+    display: inline-block;
+    padding: 0.28rem 0.6rem;
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .pr-title {
+    margin: 0;
+    font-family: 'Bodoni Moda', 'Didot', Georgia, serif;
+    font-size: clamp(2.5rem, 6vw, 4.7rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+
+  .pr-title em {
+    color: var(--magenta);
+    font-weight: 800;
+  }
+
+  .pr-subtitle {
+    margin: 1.3rem 0 0;
+    font-family: 'Bodoni Moda', 'Didot', Georgia, serif;
+    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .pr-deck {
+    margin: 1.35rem 0 0;
+    max-width: 35rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--yellow);
+    color: var(--soft-ink);
+    font-size: 1.04rem;
+    line-height: 1.66;
+  }
+
+  .pr-byline {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.8rem;
+  }
+
+  .pr-byline__stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 2px solid var(--ink);
+    box-shadow: inset 0 0 0 2px var(--cream), inset 0 0 0 3px var(--magenta);
+    color: var(--ink);
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    transform: rotate(-4deg);
+  }
+
+  .pr-byline__name {
+    margin: 0;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .pr-byline__role {
+    margin: 0.15rem 0 0;
+    color: var(--soft-ink);
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  /* Proof sheet */
+  .pr-hero__figure {
+    margin: 0 auto;
+    max-width: 25rem;
+    width: 100%;
+  }
+
+  .pr-proof {
+    position: relative;
+    padding: 1.5rem 1.4rem;
+    background: var(--paper);
+    box-shadow:
+      0 0 0 1px var(--ink),
+      0 28px 44px -30px rgba(29, 26, 23, 0.7);
+  }
+
+  .pr-proof img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .pr-reg {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    color: var(--ink);
+  }
+
+  .pr-reg i {
+    position: absolute;
+    inset: 18%;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .pr-reg::before,
+  .pr-reg::after {
+    position: absolute;
+    background: currentColor;
+    content: '';
+  }
+
+  .pr-reg::before {
+    left: 50%;
+    top: -18%;
+    bottom: -18%;
+    width: 1px;
+    transform: translateX(-50%);
+  }
+
+  .pr-reg::after {
+    top: 50%;
+    left: -18%;
+    right: -18%;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+
+  .pr-reg--tl {
+    left: 0.85rem;
+    top: 0.85rem;
+  }
+
+  .pr-reg--tr {
+    right: 0.85rem;
+    top: 0.85rem;
+  }
+
+  .pr-reg--bl {
+    left: 0.85rem;
+    bottom: 0.85rem;
+  }
+
+  .pr-reg--br {
+    right: 0.85rem;
+    bottom: 0.85rem;
+  }
+
+  .pr-cap {
+    margin-top: 1.15rem;
+    color: var(--soft-ink);
+    font-size: 0.86rem;
+    line-height: 1.62;
+  }
+
+  .pr-cap__no {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--magenta);
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pr-credit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0.7rem 0 0;
+    padding-top: 0.6rem;
+    border-top: 1px dotted var(--line);
+    color: var(--soft-ink);
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.62rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .pr-credit a,
+  .pr-sources a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--magenta);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .pr-credit a:hover,
+  .pr-sources a:hover {
+    color: var(--magenta);
+  }
+
+  .pr-rule {
+    height: 6px;
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  /* Intro */
+  .pr-intro {
+    max-width: 50rem;
+    padding-block: 2.5rem 3rem;
+  }
+
+  .pr-intro p {
+    margin: 0 0 1.15rem;
+    font-size: 1.06rem;
+    line-height: 1.74;
+  }
+
+  .pr-intro p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pr-drop::first-letter {
+    float: left;
+    margin: 0.08em 0.13em 0 0;
+    color: var(--cyan);
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 4.3em;
+    font-weight: 800;
+    line-height: 0.78;
+  }
+
+  /* Steps */
+  .pr-step {
+    display: grid;
+    grid-template-columns: 3.15rem minmax(0, 1fr);
+    gap: 0 0.9rem;
+    padding-block: 2.75rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .pr-step__no {
+    display: inline-flex;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-items: center;
+    justify-content: center;
+    width: 3.15rem;
+    height: 3.15rem;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .pr-step__no--cyan {
+    background: var(--cyan);
+    color: #fffdf5;
+  }
+
+  .pr-step__no--magenta {
+    background: var(--magenta);
+    color: #fffdf5;
+  }
+
+  .pr-step__no--yellow {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  .pr-step__meta {
+    grid-column: 2;
+    margin: 0.1rem 0 0.35rem;
+    color: var(--soft-ink);
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pr-step h2 {
+    grid-column: 2;
+    margin: 0 0 1.3rem;
+    font-family: 'Bodoni Moda', 'Didot', Georgia, serif;
+    font-size: clamp(2rem, 4.2vw, 3.15rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  .pr-step__body {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .pr-step__body > p {
+    margin: 0 0 1.1rem;
+    max-width: 46rem;
+  }
+
+  .pr-step__body > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pr-lead {
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.68;
+  }
+
+  .pr-lead::first-letter {
+    font-weight: 700;
+  }
+
+  .pr-step__body em {
+    font-style: italic;
+  }
+
+  .pr-step__split {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .pr-step__text p {
+    margin: 0 0 1.1rem;
+    max-width: 44rem;
+  }
+
+  .pr-step__text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pr-step__text .pr-lead {
+    margin-bottom: 1.1rem;
+  }
+
+  /* Figures */
+  .pr-fig {
+    margin: 0 auto;
+    max-width: 24rem;
+    width: 100%;
+  }
+
+  .pr-fig--tall {
+    max-width: 19rem;
+  }
+
+  .pr-mount {
+    padding: 0.7rem;
+    background: var(--paper);
+    box-shadow:
+      0 0 0 1px var(--ink),
+      0 22px 36px -28px rgba(29, 26, 23, 0.75);
+  }
+
+  .pr-mount img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .pr-gallery {
+    display: grid;
+    gap: 2.5rem;
+    margin: 2rem 0 2.25rem;
+  }
+
+  .pr-gallery .pr-fig {
+    max-width: 23rem;
+  }
+
+  /* Marginalia band */
+  .pr-marginalia {
+    background: var(--ink);
+    color: var(--cream);
+    padding-block: 2.25rem;
+    border-top: 4px solid var(--yellow);
+    border-bottom: 4px solid var(--magenta);
+  }
+
+  .pr-marginalia__inner {
+    display: grid;
+    gap: 1.4rem;
+    align-items: center;
+  }
+
+  .pr-marginalia__label,
+  .pr-label {
+    margin: 0 0 0.4rem;
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pr-marginalia__label {
+    color: var(--yellow);
+  }
+
+  .pr-label {
+    color: var(--magenta);
+  }
+
+  .pr-bars__title {
+    margin: 0;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .pr-bars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .pr-bars__cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .pr-bars__swatch {
+    display: block;
+    height: 3.4rem;
+  }
+
+  .pr-bars__swatch--c {
+    background: var(--cyan);
+  }
+
+  .pr-bars__swatch--m {
+    background: var(--magenta);
+  }
+
+  .pr-bars__swatch--y {
+    background: var(--yellow);
+  }
+
+  .pr-bars__swatch--k {
+    background: var(--cream);
+  }
+
+  .pr-bars__code {
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .pr-marginalia__note {
+    margin: 0;
+    color: #cfc6b2;
+    font-size: 0.86rem;
+    line-height: 1.66;
+  }
+
+  /* Pull quote */
+  .pr-quote {
+    padding-block: 3rem;
+    background:
+      radial-gradient(circle at 88% 20%, rgba(241, 231, 211, 0.16), transparent 16rem),
+      var(--magenta);
+    color: #fff8ea;
+  }
+
+  .pr-quote blockquote {
+    margin: 0;
+  }
+
+  .pr-quote p {
+    margin: 0;
+    max-width: 46rem;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(1.6rem, 3.6vw, 2.7rem);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+  }
+
+  .pr-quote cite {
+    display: block;
+    margin-top: 1rem;
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.64rem;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Studio */
+  .pr-studio {
+    padding-block: 3.25rem;
+    background: var(--ink);
+    color: #efe6d3;
+  }
+
+  .pr-studio__label {
+    margin: 0 0 0.6rem;
+    color: var(--yellow);
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pr-studio__label span {
+    margin-right: 0.3rem;
+    color: var(--magenta);
+  }
+
+  .pr-studio h2 {
+    margin: 0 0 1rem;
+    color: #fffaf0;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(2rem, 4.2vw, 3.15rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  .pr-studio__lede {
+    margin: 0 0 2rem;
+    max-width: 42rem;
+    color: #cdc4b0;
+    font-size: 0.98rem;
+    line-height: 1.68;
+  }
+
+  .pr-studio__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(241, 231, 211, 0.25);
+  }
+
+  .pr-studio__list li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid rgba(241, 231, 211, 0.18);
+  }
+
+  .pr-studio__no {
+    color: var(--yellow);
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .pr-studio__list li:nth-child(2) .pr-studio__no {
+    color: var(--cyan);
+  }
+
+  .pr-studio__list li:nth-child(3) .pr-studio__no {
+    color: var(--magenta);
+  }
+
+  .pr-studio__list li:nth-child(4) .pr-studio__no {
+    color: var(--yellow);
+  }
+
+  .pr-studio__list li:nth-child(5) .pr-studio__no {
+    color: var(--cyan);
+  }
+
+  .pr-studio h3 {
+    margin: 0 0 0.3rem;
+    color: #fffaf0;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .pr-studio__list p {
+    margin: 0;
+    max-width: 42rem;
+    color: #d6cdba;
+    font-size: 0.93rem;
+    line-height: 1.66;
+  }
+
+  .pr-studio__sign {
+    margin: 1.5rem 0 0;
+    color: #a9a08d;
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pr-studio__sign span {
+    margin-inline: 0.35rem;
+    color: var(--magenta);
+  }
+
+  /* Glossary */
+  .pr-gloss {
+    padding-block: 3.25rem 1rem;
+  }
+
+  .pr-gloss__head {
+    margin-bottom: 1.8rem;
+  }
+
+  .pr-gloss h2 {
+    margin: 0;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+  }
+
+  .pr-gloss__grid {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .pr-gloss__item {
+    padding: 1.15rem 1.2rem 1.25rem;
+    background: var(--paper);
+  }
+
+  .pr-gloss dt {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin: 0 0 0.4rem;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .pr-gloss__no {
+    color: var(--cyan);
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .pr-gloss__item:nth-child(2n) .pr-gloss__no {
+    color: var(--magenta);
+  }
+
+  .pr-gloss dd {
+    margin: 0;
+    color: var(--soft-ink);
+    font-size: 0.9rem;
+    line-height: 1.64;
+  }
+
+  /* Coda */
+  .pr-coda {
+    padding-block: 2.25rem 3.25rem;
+  }
+
+  .pr-coda__inner {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: 2.25rem;
+    border-top: 3px double var(--ink);
+  }
+
+  .pr-coda__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border: 2px solid var(--ink);
+    box-shadow: inset 0 0 0 2px var(--cream), inset 0 0 0 3px var(--cyan);
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    transform: rotate(-4deg);
+  }
+
+  .pr-coda h2 {
+    margin: 0 0 1rem;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+  }
+
+  .pr-coda p {
+    margin: 0 0 1.05rem;
+    max-width: 46rem;
+  }
+
+  .pr-coda__lead {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* Author */
+  .pr-author {
+    padding-block: 2.5rem;
+    background: var(--paper);
+    border-block: 1px solid var(--ink);
+  }
+
+  .pr-author__inner {
+    display: grid;
+    gap: 1.2rem;
+    align-items: start;
+  }
+
+  .pr-author__stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.2rem;
+    height: 4.2rem;
+    border: 2px solid var(--ink);
+    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--magenta);
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    transform: rotate(-4deg);
+  }
+
+  .pr-author__label {
+    margin: 0 0 0.3rem;
+    color: var(--magenta);
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pr-author h2 {
+    margin: 0;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .pr-author__role {
+    margin: 0.35rem 0 0.85rem;
+    color: var(--soft-ink);
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pr-author__bio {
+    margin: 0 0 0.85rem;
+    max-width: 44rem;
+    font-size: 0.98rem;
+    line-height: 1.68;
+  }
+
+  .pr-author__meta {
+    margin: 0;
+    padding-top: 0.7rem;
+    border-top: 1px dotted var(--line);
+    color: var(--soft-ink);
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Next */
+  .pr-next {
+    padding-block: 3rem 3.25rem;
+  }
+
+  .pr-next h2 {
+    margin: 0 0 1.5rem;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .pr-next__grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .pr-next__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.3rem 1.3rem 1.2rem;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    border-top: 5px solid var(--cyan);
+    text-decoration: none;
+    transition: transform 170ms ease, box-shadow 170ms ease;
+  }
+
+  .pr-next__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 28px -24px rgba(29, 26, 23, 0.8);
+  }
+
+  .pr-next__topic {
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pr-next__card strong {
+    margin-top: 0.5rem;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .pr-next__excerpt {
+    margin-top: 0.55rem;
+    color: var(--soft-ink);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .pr-next__author {
+    margin-top: 0.85rem;
+    color: var(--soft-ink);
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pr-next__go {
+    margin-top: 0.7rem;
+    color: var(--magenta);
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Sources */
+  .pr-sources {
+    padding-block: 2.5rem 3.5rem;
+    background: var(--paper);
+    border-top: 3px double var(--ink);
+  }
+
+  .pr-sources h2 {
+    margin: 0 0 0.85rem;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  .pr-sources__intro,
+  .pr-sources__note {
+    max-width: 48rem;
+    margin: 0 0 1rem;
+    color: var(--soft-ink);
+    font-size: 0.88rem;
+    line-height: 1.66;
+  }
+
+  .pr-sources ol {
+    max-width: 54rem;
+    margin: 0 0 1rem;
+    padding-left: 1.15rem;
+    color: var(--soft-ink);
+    font-size: 0.84rem;
+    line-height: 1.62;
+  }
+
+  .pr-sources li {
+    margin-bottom: 0.55rem;
+    overflow-wrap: anywhere;
+  }
+
+  .pr-sources li strong {
+    color: var(--ink);
+  }
+
+  .pr-sources__note {
+    padding-top: 0.9rem;
+    border-top: 1px dotted var(--line);
+  }
+
+  .pr-back {
+    display: inline-block;
+    font-family: 'Cutive Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .pr-back:hover {
+    color: var(--magenta);
+  }
+
+  /* Responsive */
+  @media (min-width: 640px) {
+    .pr-wrap {
+      padding-inline: 2rem;
+    }
+
+    .pr-hero {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 3.25rem;
+      padding-block: 3rem 3.25rem;
+    }
+
+    .pr-step {
+      grid-template-columns: 4.2rem minmax(0, 1fr);
+      gap: 0 1.5rem;
+    }
+
+    .pr-step__no {
+      width: 4.2rem;
+      height: 4.2rem;
+      font-size: 1.7rem;
+    }
+
+    .pr-step__split {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+      gap: 2.25rem;
+    }
+
+    .pr-step__split--end {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+
+    .pr-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .pr-gallery .pr-fig {
+      max-width: none;
+    }
+
+    .pr-fig--drop {
+      margin-top: 2.75rem;
+    }
+
+    .pr-marginalia__inner {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 1.25rem 2.5rem;
+    }
+
+    .pr-marginalia__note {
+      grid-column: 1 / -1;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(241, 231, 211, 0.22);
+    }
+
+    .pr-gloss__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pr-coda__inner {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .pr-author__inner {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.6rem;
+    }
+
+    .pr-next__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .pr-marginalia__inner {
+      grid-template-columns: 0.85fr 1fr 0.95fr;
+      gap: 2.25rem;
+    }
+
+    .pr-marginalia__note {
+      grid-column: auto;
+      padding-top: 0;
+      padding-left: 1.5rem;
+      border-top: 0;
+      border-left: 1px solid rgba(241, 231, 211, 0.22);
+    }
+
+    .pr-step {
+      grid-template-columns: 5rem minmax(0, 1fr);
+      gap: 0 2.25rem;
+      padding-block: 3.5rem;
+    }
+
+    .pr-step__no {
+      width: 5rem;
+      height: 5rem;
+      font-size: 2.05rem;
+    }
+
+    .pr-step__meta {
+      margin-top: 0.35rem;
+    }
+
+    .pr-step__body {
+      padding-right: 3.5rem;
+    }
+
+    .pr-gloss__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .pr-studio {
+      padding-block: 4rem;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .pr-step__body {
+      padding-right: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pr-next__card {
+      transition: none;
+    }
+  }
+</style>

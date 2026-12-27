@@ -1,0 +1,1755 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import {
+  BLOG_TITLE,
+  blogPostPath,
+  getArticle,
+  getBlogAsset,
+  getOtherArticles,
+  listArticleAssets,
+  type BlogSlug,
+} from '../../lib/blog';
+import { articleJsonLd, breadcrumbJsonLd } from '../../lib/seo';
+
+const slug: BlogSlug = 'mid-century-modern-swiss-style-posters';
+const article = getArticle(slug);
+const others = getOtherArticles(slug);
+const assets = listArticleAssets(slug);
+const canonical = new URL(blogPostPath(slug), SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: BLOG_TITLE, href: '/blog/' },
+  { name: article.cardTitle, href: blogPostPath(slug) },
+];
+
+const WORDS = 2765;
+
+const hero = getBlogAsset(slug, 'muller-brockmann-1957');
+const klein = getBlogAsset(slug, 'twa-new-york');
+const tule = getBlogAsset(slug, 'tule-meiega');
+const kauffer = getBlogAsset(slug, 'american-over-the-world');
+const formFarbe = getBlogAsset(slug, 'hofmann-form-farbe');
+const musicaViva = getBlogAsset(slug, 'muller-brockmann-musica-viva');
+const hofmannJapan = getBlogAsset(slug, 'hofmann-japan-1959');
+
+/** Geometry of the 1957 Juni-Festwochen poster, measured from the image (percentages). */
+const bands = [
+  { id: 'A', left: 0, top: 0, width: 51.5, height: 59.8 },
+  { id: 'B', left: 51.7, top: 23.4, width: 25.3, height: 59.4 },
+  { id: 'C', left: 77.3, top: 40, width: 12.4, height: 60 },
+  { id: 'D', left: 90, top: 14.3, width: 6.1, height: 59.6 },
+  { id: 'E', left: 96.4, top: 0, width: 3.6, height: 59.7 },
+];
+
+const rules = [
+  ['Decide what the poster must say before you decide how it looks.', 'Write the sentence on a sheet of paper. If you cannot write it in one line, you do not have a poster yet; you have a brochure.'],
+  ['Set type for the person at the back of the room, not for your portfolio.', 'Read the date and the venue from three metres away. Everything else is a second and third reading, and that is fine.'],
+  ['One family, two or three weights. A second typeface is a concession.', 'Most of the posters on this page use a single sans-serif family. Contrast comes from size, weight and position, not from a costume change.'],
+  ['Build the grid, then break it once, on purpose.', 'The break is where the meaning lives: the coral T in a tilted headline, the one band that runs off the bottom edge. If everything breaks, nothing does.'],
+  ['Prefer one big idea to three small decorations.', 'A poster has about three seconds of a stranger’s attention. Spend it on one thought, stated clearly, and let it be large.'],
+  ['Empty space is not unused; it is where the eye rests.', 'White is an active material. It separates, it points, it gives the orange bands somewhere to stand.'],
+  ['Show it to someone who does not share your taste.', 'If they can tell you what it is for and when it happens, the poster works. Your preferences are not the test.'],
+];
+
+const jsonLd = [
+  articleJsonLd(article, canonical, {
+    images: assets.map((asset) => asset.file),
+    wordCount: WORDS,
+  }),
+  breadcrumbJsonLd(crumbs),
+];
+---
+
+<BaseLayout
+  title={article.cardTitle}
+  description={article.excerpt}
+  canonical={canonical}
+  image={hero.file}
+  imageAlt={hero.alt}
+  type="article"
+  publishedTime={article.published}
+  authorName={article.author.name}
+  jsonLd={jsonLd}
+>
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+  />
+
+  <div class="jk">
+    <!-- Meta bar -->
+    <div class="jk-bar">
+      <div class="jk-wrap jk-bar__inner">
+        <span class="jk-bar__left"><i aria-hidden="true"></i> The Journal — Essay 03 / 04</span>
+        <span class="jk-bar__mid">Graphic Design</span>
+        <span class="jk-bar__right">04.12.2026 · Basel</span>
+      </div>
+    </div>
+
+    <article>
+      <!-- Hero -->
+      <header class="jk-wrap jk-hero">
+        <div class="jk-hero__copy">
+          <p class="jk-kicker">
+            <span class="jk-kicker__no">03</span>
+            <span>Essay · {article.readingMinutes} min read</span>
+          </p>
+          <h1 class="jk-title">
+            Mid-Century Modern <span class="jk-title__amp">&amp;</span> Swiss Style
+          </h1>
+          <p class="jk-subtitle">From classic illustration to clean typography and minimal design.</p>
+          <p class="jk-deck">
+            Two answers to the same question, both from the 1950s: should the modern poster keep
+            painting pictures, or should it hand the whole job to type? A typography teacher walks
+            through the road from one to the other — and back again.
+          </p>
+          <div class="jk-byline">
+            <span class="jk-byline__mark" aria-hidden="true">{article.author.initials}</span>
+            <div>
+              <p class="jk-byline__name">{article.author.name}</p>
+              <p class="jk-byline__role">{article.author.role} · {article.author.location}</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="jk-hero__figure">
+          <div class="jk-plate jk-plate--offset">
+            <img
+              src={hero.file}
+              alt={hero.alt}
+              width={hero.width}
+              height={hero.height}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <figcaption>
+            <dl class="jk-meta">
+              <div><dt>Plate</dt><dd>01 — cover</dd></div>
+              <div><dt>Artist</dt><dd>{hero.artist}</dd></div>
+              <div><dt>Work</dt><dd>{hero.title}, {hero.date}</dd></div>
+              <div><dt>Medium</dt><dd>{hero.medium}</dd></div>
+              <div><dt>Source</dt><dd><a href={hero.sourceUrl} target="_blank" rel="noopener noreferrer">{hero.source}</a> · {hero.license}</dd></div>
+            </dl>
+            <p class="jk-cap">{hero.caption}</p>
+            <p class="jk-cap jk-cap--credit">{hero.credit}</p>
+          </figcaption>
+        </figure>
+      </header>
+
+      <!-- Intro -->
+      <section class="jk-wrap jk-intro" aria-label="Introduction">
+        <p class="jk-intro__lead">
+          On my walk to work in Basel, there is a glass case that holds a different poster every
+          term. Last winter it held a reproduction of a 1957 sheet for Zurich’s June Festival Weeks.
+          Five vertical bands of orange, each starting and stopping at a different height, and a block
+          of small black type in the white space beneath. No orchestra. No conductor. No instrument.
+          Not even a decorative squiggle.
+        </p>
+        <div class="jk-intro__cols">
+          <div>
+            <p>
+              If your idea of a vintage poster comes from travel advertising, the sheet looks almost
+              suspiciously empty, as if the picture had failed to arrive. But by 1957 a poster could
+              be made in two very different ways. One was the route of <strong>Mid-Century Modern</strong>:
+              keep the illustration, polish it until it shines, and let it borrow whatever it likes
+              from modern art. The other was the route of the <strong>Swiss Style</strong>: trust the
+              grid, the sans-serif and the empty sheet, and let typography do the persuading.
+            </p>
+            <p>
+              The two are often sold together under one friendly label, and they do share a decade, a
+              confidence and a love of flat colour. Their instincts, though, pull in opposite
+              directions — one extends the draughtsman’s art, the other asks whether the poster needs
+              a picture at all. This essay follows the road between them, and stops where the road
+              gets interesting: at the point where each begins to borrow from the other.
+            </p>
+          </div>
+          <aside class="jk-intro__note" aria-label="Editorial note">
+            <p class="jk-note-label">Studio note 01</p>
+            <p>
+              I teach this material to first-year students in Basel. Every year someone asks the same
+              question: “Is this allowed to be so simple?” The honest answer is that it took a great
+              deal of work to make it look this obvious.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 01 -->
+      <section class="jk-wrap jk-sec" aria-labelledby="jk-h1">
+        <div class="jk-sec__label" aria-hidden="true">
+          <span class="jk-sec__no">01</span>
+          <span class="jk-sec__word">Grid</span>
+        </div>
+        <div class="jk-sec__body">
+          <h2 id="jk-h1">The grid is not a cage</h2>
+          <p class="jk-sec__lead">
+            Swiss Style was never a single studio with a house rulebook. It was a loose network
+            gathered around two schools — the Allgemeine Gewerbeschule in Basel, where Armin Hofmann
+            began teaching in 1946 and Emil Ruder a year later, and the Kunstgewerbeschule in Zurich,
+            where Josef Müller-Brockmann took up a professorship in 1957 — and around a magazine.
+          </p>
+          <p>
+            That magazine was <em>Neue Grafik</em>, founded in 1958 by Müller-Brockmann, Richard Paul
+            Lohse, Hans Neuburg and Carlo Vivarelli. Its pages argued, in three languages at once, for
+            design as a public service: clear, international, unsentimental, stripped of ornament.
+            Anglo-American writers later called the movement the International Typographic Style. The
+            tools were straightforward — a grid of columns and baselines, sans-serif type, objective
+            photography, abundant white space — and so was the enemy: the poster as a vehicle for the
+            artist’s temperament.
+          </p>
+          <p>
+            Used badly, a grid becomes a cage: every line locked, every column filled, the page as
+            dull as a tax form. Used well, it works the other way round. The grid does not tell you
+            what to put in the composition; it tells you where you are, so that every departure from
+            the pattern is legible. Think of it as a rhythm section. The drummer keeps time so that
+            the solo can be heard when it arrives.
+          </p>
+          <p>
+            <strong>Look for:</strong> columns you can sense even when they are empty; unequal blocks
+            of type aligned to a shared structure; huge jumps in size between one line and the next;
+            and a margin that is allowed to stay blank. A Swiss poster is rarely symmetrical. It
+            balances unequal things against the same measure.
+          </p>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="jk-wrap jk-sec" aria-labelledby="jk-h2">
+        <div class="jk-sec__label" aria-hidden="true">
+          <span class="jk-sec__no">02</span>
+          <span class="jk-sec__word">Type</span>
+        </div>
+        <div class="jk-sec__body">
+          <h2 id="jk-h2">Type as the image</h2>
+          <p class="jk-sec__lead">
+            If there is a shortcut to understanding the Swiss school, it is the poster Armin Hofmann
+            made in 1951 for an exhibition at the Gewerbemuseum Winterthur. The show was called
+            <em>Form und Farbe</em> — form and colour — and the poster does not illustrate either one.
+            It simply says them.
+          </p>
+          <p>
+            On a black ground, enormous condensed sans-serif letters spell out the two words across
+            the sheet: <em>Form</em> in a cool grey, the ampersand and <em>Farbe</em> in a strong
+            yellow. The letters are so big that they stop behaving like text and start behaving
+            like objects. The grey word sits partly in front of the yellow one; the ampersand does the
+            work of a hinge; small white details along the top are set like the caption on a
+            scientific plate. The title is the exhibit. Nothing has been added to make the sheet
+            “creative”.
+          </p>
+          <p>
+            Eight years later Hofmann pushed the same principle in a different direction. His poster
+            for <em>Alte und neue Formen in Japan</em> at the Gewerbemuseum Basel is a single tilted
+            square of black, subdivided by thick golden-yellow lines, dropped onto a yellow field. A
+            square within a square within a square: read one way it is a sliding paper window, read
+            another it is a lesson in dynamic balance. Nothing sits quite where symmetry would put
+            it, and yet the poster feels completely still.
+          </p>
+
+          <div class="jk-figures jk-figures--pair">
+            <figure class="jk-fig">
+              <div class="jk-plate">
+                <img
+                  src={formFarbe.file}
+                  alt={formFarbe.alt}
+                  width={formFarbe.width}
+                  height={formFarbe.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>
+                <dl class="jk-meta">
+                  <div><dt>Plate</dt><dd>02</dd></div>
+                  <div><dt>Artist</dt><dd>{formFarbe.artist}</dd></div>
+                  <div><dt>Work</dt><dd>{formFarbe.title}, {formFarbe.date}</dd></div>
+                  <div><dt>Source</dt><dd><a href={formFarbe.sourceUrl} target="_blank" rel="noopener noreferrer">{formFarbe.source}</a> · {formFarbe.license}</dd></div>
+                </dl>
+                <p class="jk-cap">{formFarbe.caption}</p>
+              </figcaption>
+            </figure>
+
+            <figure class="jk-fig jk-fig--drop">
+              <div class="jk-plate">
+                <img
+                  src={hofmannJapan.file}
+                  alt={hofmannJapan.alt}
+                  width={hofmannJapan.width}
+                  height={hofmannJapan.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>
+                <dl class="jk-meta">
+                  <div><dt>Plate</dt><dd>03</dd></div>
+                  <div><dt>Artist</dt><dd>{hofmannJapan.artist}</dd></div>
+                  <div><dt>Work</dt><dd>{hofmannJapan.title}, {hofmannJapan.date}</dd></div>
+                  <div><dt>Source</dt><dd><a href={hofmannJapan.sourceUrl} target="_blank" rel="noopener noreferrer">{hofmannJapan.source}</a> · {hofmannJapan.license}</dd></div>
+                </dl>
+                <p class="jk-cap">{hofmannJapan.caption}</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <p>
+            A student once objected that these posters were “just type”. Yes — and that is the
+            point. When the letterform becomes the subject, the poster no longer needs to borrow a
+            picture from elsewhere. It has one in its own mouth. The caution is that this kind of
+            economy only works when the choice of type, weight and interval is exact. The Swiss
+            poster is not empty because the designer had nothing to say. It is empty the way a
+            sentence is empty after you have removed every word that was not needed.
+          </p>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="jk-wrap jk-sec" aria-labelledby="jk-h3">
+        <div class="jk-sec__label" aria-hidden="true">
+          <span class="jk-sec__no">03</span>
+          <span class="jk-sec__word">Rhythm</span>
+        </div>
+        <div class="jk-sec__body jk-sec__body--wide">
+          <h2 id="jk-h3">Rhythm is an argument</h2>
+          <div class="jk-split">
+            <div class="jk-split__text">
+              <p class="jk-sec__lead">
+                Now look back at the poster on my walk to work: Müller-Brockmann’s sheet for Zurich’s
+                June Festival Weeks, 1957. It advertises a performance of Beethoven’s Ninth Symphony in
+                the Tonhalle’s Grosser Saal on 2 and 3 July, conducted by Carl Schuricht, with Maria
+                Stader, Katharina Marti, Josef Traxel and Otto von Rohr, and the mixed choir of
+                Zurich. It could have shown a conductor’s silhouette, a lyre, a burst of fireworks.
+                Instead it shows intervals.
+              </p>
+              <p>
+                The names of the soloists are set in lowercase sans-serif and hung inside the largest
+                orange band, each first name right-aligned against its surname so that the block reads
+                as a piece of music in itself. The band ends below the last line; the facts of the
+                concert continue underneath on the white paper. The other bands do not frame the type
+                or echo a melody; they establish a tempo. Each begins and ends at a different height,
+                like phrases entering and leaving. The eye moves down and across, stops, starts again.
+                You are reading a score without realising it.
+              </p>
+              <p>
+                Two years later, in his <em>Musica Viva</em> poster for the Tonhalle-Gesellschaft, he
+                pushed the idea further: a large off-white square, tilted like a page on a music
+                stand, scattered with tiny squares and diamonds in yellow, red, blue and black, while
+                the programme text runs diagonally along the lower left. Some marks are paired, some
+                alone, none form a picture. It is music translated into position.
+              </p>
+            </div>
+
+            <figure class="jk-fig jk-split__fig">
+              <div class="jk-plate">
+                <img
+                  src={musicaViva.file}
+                  alt={musicaViva.alt}
+                  width={musicaViva.width}
+                  height={musicaViva.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>
+                <dl class="jk-meta">
+                  <div><dt>Plate</dt><dd>04</dd></div>
+                  <div><dt>Artist</dt><dd>{musicaViva.artist}</dd></div>
+                  <div><dt>Work</dt><dd>{musicaViva.title}, {musicaViva.date}</dd></div>
+                  <div><dt>Source</dt><dd><a href={musicaViva.sourceUrl} target="_blank" rel="noopener noreferrer">{musicaViva.source}</a> · {musicaViva.license}</dd></div>
+                </dl>
+                <p class="jk-cap">{musicaViva.caption}</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <blockquote class="jk-quote">
+            <p>
+              “The grid system is an aid, not a guarantee. It permits a number of possible uses and
+              each designer can look for a solution appropriate to his personal style. But one must
+              learn how to use the grid; it is an art that requires practice.”
+            </p>
+            <cite>Josef Müller-Brockmann, <em>Grid Systems in Graphic Design</em>, 1981</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Diagram -->
+      <section class="jk-diagram" aria-labelledby="jk-diagram-heading">
+        <div class="jk-wrap jk-diagram__inner">
+          <div class="jk-diagram__copy">
+            <p class="jk-diagram__label">Analytical diagram · drawn in CSS, not the poster</p>
+            <h2 id="jk-diagram-heading">Five rectangles, no picture</h2>
+            <p>
+              I sometimes ask students to redraw a classic poster as a diagram, with every word taken
+              out. It is the fastest way to see how a composition actually works. This is the
+              structure of Müller-Brockmann’s 1957 sheet, measured from the printed image: five
+              vertical bands, each starting and stopping at a different height, plus a white field
+              that carries the facts of the concert.
+            </p>
+            <ol class="jk-key">
+              {
+                bands.map((band) => (
+                  <li>
+                    <span class="jk-key__id">{band.id}</span>
+                    <span class="jk-key__text">
+                      {band.id === 'A' && 'Starts at the top edge and drops to about three-fifths. Holds the soloists’ names inside the orange.'}
+                      {band.id === 'B' && 'Enters a quarter of the way down and runs to four-fifths: the longest vertical.'}
+                      {band.id === 'C' && 'Starts lower still and runs off the bottom edge: the anchor.'}
+                      {band.id === 'D' && 'A narrow column dropping from the upper right; it stops short of the foot.'}
+                      {band.id === 'E' && 'A sliver at the right edge, from the top down to the same level as band A: the closing bracket.'}
+                    </span>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="jk-diagram__fine">
+              The type is not shown. In the original, black lowercase text sits inside band A (the
+              soloists) and on the white field below (title, dates, venue, tickets). The diagram is a
+              teaching aid, not a reproduction; the photograph above shows the real thing.
+            </p>
+          </div>
+
+          <figure class="jk-diagram__figure">
+            <div class="jk-diagram__canvas" role="img" aria-label="Analytical diagram of the 1957 Juni-Festwochen poster: five orange vertical bands of different widths and heights hang from the top and right edges of a white rectangle.">
+              <span class="jk-diagram__stamp">Diagram — not the poster</span>
+              {
+                bands.map((band) => (
+                  <span
+                    class="jk-diagram__band"
+                    style={`left:${band.left}%; top:${band.top}%; width:${band.width}%; height:${band.height}%`}
+                  >
+                    <i>{band.id}</i>
+                  </span>
+                ))
+              }
+              <span class="jk-diagram__facts" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </span>
+            </div>
+            <figcaption>
+              Diagram 01 — Structure of <em>Juni-Festwochen Zürich 1957</em> by Josef Müller-Brockmann.
+              SVG-free: HTML spans positioned on a percentage grid. Orange bands 1:1 to the measured
+              print; type omitted.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="jk-wrap jk-sec" aria-labelledby="jk-h4">
+        <div class="jk-sec__label" aria-hidden="true">
+          <span class="jk-sec__no">04</span>
+          <span class="jk-sec__word">Two languages</span>
+        </div>
+        <div class="jk-sec__body jk-sec__body--wide">
+          <h2 id="jk-h4">The other language: keep the picture</h2>
+          <p class="jk-sec__lead">
+            Everything above could give the impression that the 1950s belonged entirely to the grid.
+            They did not. Across the Atlantic — and in studios from London to Tallinn — the poster’s
+            other great tradition was enjoying its own golden age. We call it mid-century modern,
+            and it is the reason so many people who have never heard of <em>Neue Grafik</em> still
+            pin a TWA jet or a cocktail-hour abstraction on their kitchen wall.
+          </p>
+          <p>
+            The mid-century illustrators were children of modern art. Cubism had broken the object
+            into planes; expressionism had freed colour from description; surrealism had made the
+            impossible look natural. Commercial artists took those lessons and put them to work on
+            travel, whisky and refrigerators. David Klein’s 1958 poster for TWA is a textbook case.
+            A tiny jetliner flies at the top of the sheet, and beneath it Times Square has become a
+            canyon of neon shards: slanted rectangles of yellow, cyan, pink and red, dotted light
+            trails, star-like sparkles on a black night. Nothing is photographed. Everything is
+            shaped. It is an abstract painting that also sells plane tickets.
+          </p>
+
+          <div class="jk-figures jk-figures--trio">
+            <figure class="jk-fig">
+              <div class="jk-plate">
+                <img
+                  src={klein.file}
+                  alt={klein.alt}
+                  width={klein.width}
+                  height={klein.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>
+                <dl class="jk-meta">
+                  <div><dt>Plate</dt><dd>05</dd></div>
+                  <div><dt>Artist</dt><dd>{klein.artist}</dd></div>
+                  <div><dt>Work</dt><dd>{klein.title}, {klein.date}</dd></div>
+                  <div><dt>Source</dt><dd><a href={klein.sourceUrl} target="_blank" rel="noopener noreferrer">{klein.source}</a> · {klein.license}</dd></div>
+                </dl>
+                <p class="jk-cap">{klein.caption}</p>
+              </figcaption>
+            </figure>
+
+            <figure class="jk-fig">
+              <div class="jk-plate">
+                <img
+                  src={kauffer.file}
+                  alt={kauffer.alt}
+                  width={kauffer.width}
+                  height={kauffer.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>
+                <dl class="jk-meta">
+                  <div><dt>Plate</dt><dd>06</dd></div>
+                  <div><dt>Artist</dt><dd>{kauffer.artist}</dd></div>
+                  <div><dt>Work</dt><dd>{kauffer.title}, {kauffer.date}</dd></div>
+                  <div><dt>Source</dt><dd><a href={kauffer.sourceUrl} target="_blank" rel="noopener noreferrer">{kauffer.source}</a> · {kauffer.license}</dd></div>
+                </dl>
+                <p class="jk-cap">{kauffer.caption}</p>
+              </figcaption>
+            </figure>
+
+            <figure class="jk-fig">
+              <div class="jk-plate">
+                <img
+                  src={tule.file}
+                  alt={tule.alt}
+                  width={tule.width}
+                  height={tule.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>
+                <dl class="jk-meta">
+                  <div><dt>Plate</dt><dd>07</dd></div>
+                  <div><dt>Artist</dt><dd>{tule.artist}</dd></div>
+                  <div><dt>Work</dt><dd>{tule.title}, {tule.date}</dd></div>
+                  <div><dt>Source</dt><dd><a href={tule.sourceUrl} target="_blank" rel="noopener noreferrer">{tule.source}</a> · {tule.license}</dd></div>
+                </dl>
+                <p class="jk-cap">{tule.caption}</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <p>
+            Edward McKnight Kauffer, an American who spent the interwar years in London designing
+            some of the most inventive posters the Underground ever commissioned, made the same move
+            in reverse. His 1947 sheet for American Airlines, <em>Over the World</em>, sends a single
+            blue eagle across a globe while orange, yellow and navy lettering tilts around it. After
+            a decade of cubist and vorticist experiment, Kauffer knew exactly how much realism a
+            modern poster could afford; the eagle is generous, almost heraldic, and completely
+            convincing. He had learned in Europe that a poster could be modern; in America he showed
+            that it could also be warm.
+          </p>
+          <p>
+            And the language travelled further than the Cold War maps suggest. Siima Škop’s
+            <em>Tule meiega!</em> (“Come with us!”), made in 1959 for a youth summer festival in
+            Soviet-era Estonia, gives us a young woman with dark wavy hair, a grey dress dusted with
+            petals, reaching out her hand in a green meadow of daisies. The figure is cropped by the
+            frame, the colour is flat, the gesture is immediate — and the poster is held in the Art
+            Museum of Estonia as a design classic. Mid-century graphic modernism was not simply an
+            American consumer idyll or a Swiss laboratory. It was a shared vocabulary, spoken in
+            very different economies and under very different flags.
+          </p>
+          <p>
+            Put the two languages side by side and the difference is not one of skill. It is one of
+            address. Klein, Kauffer and Škop want you to recognise a feeling — neon, flight,
+            summer — and they give you a figure, a creature or a face to feel it with. Müller-Brockmann
+            and Hofmann want you to recognise an order. Illustration invites you into the picture.
+            Swiss typography hands you a map. Both can be manipulated; both can be honest; both, at
+            their best, are far more careful than they look.
+          </p>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="jk-wrap jk-sec" aria-labelledby="jk-h5">
+        <div class="jk-sec__label" aria-hidden="true">
+          <span class="jk-sec__no">05</span>
+          <span class="jk-sec__word">Critique</span>
+        </div>
+        <div class="jk-sec__body">
+          <h2 id="jk-h5">What the grid cannot fix</h2>
+          <p class="jk-sec__lead">
+            I teach in Basel, so I am expected to be partisan. Let me disappoint you. The Swiss Style
+            has a great deal to answer for, and not only in the hands of its imitators.
+          </p>
+          <p>
+            The first charge is that it turned into a corporate costume. By the 1960s and ’70s, the
+            grid, the grotesque typeface and the cool white margin had become the fastest way for a
+            bank, an airline or a chemicals company to look trustworthy. Helvetica — designed in 1957
+            by Max Miedinger with Eduard Hoffmann at the Haas foundry just outside Basel — went from
+            being a beautifully calm piece of engineering to being the default voice of every
+            institution on earth. A method that was meant to make communication clearer ended up
+            making every corporation sound the same.
+          </p>
+          <p>
+            The second charge is that “objectivity” is a rhetorical pose. A photograph is never
+            neutral: someone chose the angle, the crop, the moment, and someone decided what would
+            not appear in the frame. A grid can order those choices beautifully, but it cannot tell
+            you whether they are true. I have seen student posters that were immaculate on the grid
+            and said nothing at all — every column aligned, no idea in the room.
+          </p>
+          <p>
+            The third charge is about the story itself. The canon of Swiss Style is mostly men, mostly
+            Zurich and Basel, mostly told through a handful of celebrated teachers and their books.
+            The movement was also carried by uncredited assistants, wives, students and printers, and
+            its neat lineage leaves out plenty of designers who worked in the same cities and never
+            got a monograph. A style that prides itself on clarity should be clear about its own
+            history too.
+          </p>
+          <p>
+            None of this makes the best work less good. Müller-Brockmann’s concert posters were made
+            for music he cared about, with intervals he could hear; Hofmann’s squares are playful,
+            not mechanical. What fails is the formula. The grid was never the point — the decisions
+            were. And decisions cannot be borrowed along with the layout.
+          </p>
+        </div>
+      </section>
+
+      <!-- 06 rules -->
+      <section class="jk-wrap jk-sec jk-sec--rules" aria-labelledby="jk-h6">
+        <div class="jk-sec__label" aria-hidden="true">
+          <span class="jk-sec__no">06</span>
+          <span class="jk-sec__word">Studio</span>
+        </div>
+        <div class="jk-sec__body">
+          <h2 id="jk-h6">Seven rules I give my students</h2>
+          <p class="jk-sec__lead">
+            None of these is a law of nature. They are the things I find myself repeating at the
+            critique table, week after week, for both the illustrators and the typographers.
+          </p>
+          <ol class="jk-rules">
+            {
+              rules.map(([title, body], index) => (
+                <li>
+                  <span class="jk-rules__no">{String(index + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <!-- Closing -->
+      <section class="jk-wrap jk-closing" aria-label="Conclusion">
+        <div class="jk-closing__col">
+          <h2>Two languages, one lesson</h2>
+          <p class="jk-closing__lead">
+            The 1950s left us two ways to make a modern poster: polish the picture until it becomes a
+            sign, or give up the picture and let type build the sign.
+          </p>
+          <p>
+            The interesting part is that the best designers never stayed in one lane. Klein’s neon
+            shards are constructed as carefully as any grid; Müller-Brockmann’s orange bands are
+            composed like a picture, with a painter’s eye for interval and a musician’s ear for
+            sequence. The Swiss Style is often taught as the moment illustration lost the argument.
+            It is more accurate to say the argument stopped being interesting — and the designers
+            who noticed that made the best work on both sides.
+          </p>
+          <p>
+            As for the glass case on my walk to work, it now holds a poster for a chamber concert:
+            a face, a violin, a great deal of warm brown. I don’t mind. Tomorrow it will change
+            again. But I still walk past slowly, because for one winter the case held five orange
+            bands and no picture at all, and you could hear every note of the Ninth Symphony through
+            the glass.
+          </p>
+        </div>
+      </section>
+
+      <!-- Author -->
+      <section class="jk-author" aria-label="About the author">
+        <div class="jk-wrap jk-author__inner">
+          <span class="jk-author__mark" aria-hidden="true">{article.author.initials}</span>
+          <div>
+            <p class="jk-author__label">About the author</p>
+            <h2>{article.author.name}</h2>
+            <p class="jk-author__role">{article.author.role} · {article.author.location}</p>
+            <p class="jk-author__bio">{article.author.bio}</p>
+            <p class="jk-author__meta">Published 4 December 2026 · {article.readingMinutes} min read · Essay 03 / 04</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Next -->
+      <section class="jk-wrap jk-next" aria-labelledby="jk-next-heading">
+        <p class="jk-kicker"><span class="jk-kicker__no">+</span><span>The Journal · Issue 01</span></p>
+        <h2 id="jk-next-heading">Other viewpoints in this issue</h2>
+        <div class="jk-next__grid">
+          {
+            others.map((other) => (
+              <a href={blogPostPath(other.slug)} class="jk-next__card">
+                <span class="jk-next__topic">{other.topic}</span>
+                <strong>{other.cardTitle}</strong>
+                <span class="jk-next__excerpt">{other.excerpt}</span>
+                <span class="jk-next__author">{other.author.name} · {other.readingMinutes} min</span>
+                <span class="jk-next__go">Read the essay →</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Sources -->
+      <section class="jk-wrap jk-sources" aria-labelledby="jk-sources-heading">
+        <h2 id="jk-sources-heading">Sources &amp; credits</h2>
+        <p class="jk-sources__intro">
+          Seven posters, three public APIs: the Europeana Record API, the Art Institute of Chicago
+          API and Wikimedia Commons. Each image is hosted locally and linked to its source record.
+        </p>
+        <ol>
+          {
+            assets.map((asset) => (
+              <li>
+                <strong>{asset.artist}</strong>, <em>{asset.title}</em> ({asset.date}). {asset.institution}.
+                {' '}
+                {asset.licenseUrl ? (
+                  <a href={asset.licenseUrl} target="_blank" rel="noopener noreferrer">{asset.license}</a>
+                ) : (
+                  asset.license
+                )}
+                {' · '}
+                <a href={asset.sourceUrl} target="_blank" rel="noopener noreferrer">{asset.source}</a>
+                {asset.recordUrl && (
+                  <>
+                    {' · '}
+                    <a href={asset.recordUrl} target="_blank" rel="noopener noreferrer">Europeana record</a>
+                  </>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+        <p class="jk-sources__note">
+          Licence note: several of the 20th-century posters here are marked public domain in their
+          source records (Wikimedia Commons or the contributing museum); the rights status of
+          modernist graphic work can differ between jurisdictions, so check the linked record before
+          reuse. The Müller-Brockmann diagram is an original analytical drawing, not a reproduction
+          of the poster.
+        </p>
+        <a class="jk-back" href="/blog/">← Back to {BLOG_TITLE}</a>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .jk {
+    --paper: #f4f2ed;
+    --white: #fbfaf7;
+    --ink: #111111;
+    --red: #e03127;
+    --orange: #f3a01c;
+    --grey: #63635f;
+    --rule: #cbc9c1;
+    --rule-soft: #dedcd5;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.62;
+    overflow-x: clip;
+  }
+
+  .jk-wrap {
+    margin-inline: auto;
+    max-width: 1240px;
+    padding-inline: 1.25rem;
+    width: 100%;
+  }
+
+  .jk a {
+    color: inherit;
+  }
+
+  /* Meta bar */
+  .jk-bar {
+    border-bottom: 2px solid var(--ink);
+    font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .jk-bar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 1.5rem;
+    justify-content: space-between;
+    padding-block: 0.8rem;
+  }
+
+  .jk-bar__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 600;
+  }
+
+  .jk-bar__left i {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--red);
+  }
+
+  .jk-bar__mid {
+    color: var(--grey);
+  }
+
+  /* Hero */
+  .jk-hero {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 2.5rem 3rem;
+    align-items: start;
+  }
+
+  .jk-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.3rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .jk-kicker__no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.9rem;
+    height: 1.5rem;
+    padding-inline: 0.3rem;
+    background: var(--red);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .jk-title {
+    margin: 0;
+    font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(2.5rem, 6.4vw, 5.4rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.93;
+  }
+
+  .jk-title__amp {
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  .jk-subtitle {
+    margin: 1.4rem 0 0;
+    max-width: 24ch;
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(1.2rem, 2.3vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .jk-deck {
+    margin: 1.5rem 0 0;
+    max-width: 35rem;
+    color: var(--grey);
+    font-size: 1.04rem;
+    line-height: 1.65;
+  }
+
+  .jk-byline {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--ink);
+    max-width: 35rem;
+  }
+
+  .jk-byline__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Archivo', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .jk-byline__name {
+    margin: 0;
+    font-family: 'Archivo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .jk-byline__role {
+    margin: 0.1rem 0 0;
+    color: var(--grey);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  /* Plates + metadata */
+  .jk-hero__figure {
+    margin: 0;
+  }
+
+  .jk-plate {
+    position: relative;
+    padding: 0.55rem;
+    background: #fff;
+    border: 1px solid var(--ink);
+    z-index: 0;
+  }
+
+  .jk-plate img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .jk-plate--offset::before {
+    position: absolute;
+    inset: 0.9rem -0.9rem -0.9rem 0.9rem;
+    z-index: -1;
+    background: var(--red);
+    content: '';
+  }
+
+  .jk-meta {
+    margin: 1rem 0 0;
+    border-top: 1px solid var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    line-height: 1.5;
+  }
+
+  .jk-meta > div {
+    display: grid;
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .jk-meta dt {
+    color: var(--grey);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .jk-meta dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .jk-meta a {
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+
+  .jk-cap {
+    margin: 0.7rem 0 0;
+    color: #2d2d2b;
+    font-size: 0.82rem;
+    line-height: 1.58;
+  }
+
+  .jk-cap--credit {
+    margin-top: 0.4rem;
+    color: var(--grey);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.02em;
+    line-height: 1.55;
+  }
+
+  /* Intro */
+  .jk-intro {
+    padding-block: 1rem 2.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .jk-intro__lead {
+    margin: 2rem 0 2.25rem;
+    max-width: 54rem;
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(1.35rem, 2.7vw, 2.05rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.26;
+  }
+
+  .jk-intro__cols {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .jk-intro__cols p {
+    margin: 0 0 1rem;
+    font-size: 1.02rem;
+    line-height: 1.66;
+  }
+
+  .jk-intro__note {
+    padding: 1.1rem 1.2rem 1.15rem;
+    background: var(--ink);
+    color: #f0eee8;
+  }
+
+  .jk-note-label {
+    margin: 0 0 0.5rem !important;
+    color: var(--orange) !important;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem !important;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .jk-intro__note p:last-child {
+    margin: 0 !important;
+    font-size: 0.86rem !important;
+    line-height: 1.62 !important;
+  }
+
+  /* Sections */
+  .jk-sec {
+    display: grid;
+    gap: 1rem;
+    padding-block: 2.75rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .jk-sec__label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+
+  .jk-sec__no {
+    font-family: 'Archivo', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+
+  .jk-sec__word {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .jk-sec h2 {
+    margin: 0 0 1.1rem;
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .jk-sec__body p {
+    margin: 0 0 1.05rem;
+    max-width: 44rem;
+  }
+
+  .jk-sec__body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .jk-sec__lead {
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .jk-sec__body em {
+    font-style: italic;
+  }
+
+  .jk-sec__body strong {
+    font-weight: 600;
+  }
+
+  /* Figures */
+  .jk-figures {
+    display: grid;
+    gap: 2rem;
+    margin: 2rem 0 2.25rem;
+  }
+
+  .jk-fig {
+    margin: 0;
+  }
+
+  .jk-fig .jk-meta {
+    margin-top: 0.85rem;
+  }
+
+  .jk-split {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .jk-quote {
+    margin: 2.25rem 0 0;
+    padding: 1.4rem 1.4rem 1.35rem;
+    border-left: 6px solid var(--red);
+    background: var(--white);
+  }
+
+  .jk-quote p {
+    margin: 0;
+    max-width: 42rem;
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.32;
+  }
+
+  .jk-quote cite {
+    display: block;
+    margin-top: 0.8rem;
+    color: var(--grey);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-style: normal;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Diagram band */
+  .jk-diagram {
+    background: var(--ink);
+    color: #f0eee8;
+    padding-block: 3.25rem;
+  }
+
+  .jk-diagram__inner {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .jk-diagram__label {
+    margin: 0 0 0.7rem;
+    color: var(--orange);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .jk-diagram h2 {
+    margin: 0 0 1.1rem;
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .jk-diagram__copy > p {
+    margin: 0 0 1.05rem;
+    max-width: 34rem;
+    color: #d9d6ce;
+    font-size: 0.96rem;
+    line-height: 1.66;
+  }
+
+  .jk-key {
+    margin: 1.5rem 0 1.2rem;
+    padding: 0;
+    max-width: 34rem;
+    list-style: none;
+    border-top: 1px solid rgba(244, 242, 237, 0.25);
+  }
+
+  .jk-key li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(244, 242, 237, 0.18);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .jk-key__id {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    background: var(--orange);
+    color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .jk-key__text {
+    color: #e4e1da;
+  }
+
+  .jk-diagram .jk-diagram__fine {
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(244, 242, 237, 0.25);
+    color: #a9a69f;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.02em;
+    line-height: 1.65;
+  }
+
+  .jk-diagram__figure {
+    margin: 0 auto;
+    max-width: 27rem;
+    width: 100%;
+  }
+
+  .jk-diagram__canvas {
+    position: relative;
+    aspect-ratio: 1400 / 1983;
+    overflow: hidden;
+    background-color: #f7f6f2;
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(100% / 6 - 1px),
+      rgba(17, 17, 17, 0.09) calc(100% / 6 - 1px),
+      rgba(17, 17, 17, 0.09) calc(100% / 6)
+    );
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 30px 50px -30px rgba(0, 0, 0, 0.9);
+  }
+
+  .jk-diagram__band {
+    position: absolute;
+    display: block;
+    background: var(--orange);
+    box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.08);
+  }
+
+  .jk-diagram__band i {
+    position: absolute;
+    left: 0.3rem;
+    top: 0.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    background: var(--ink);
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .jk-diagram__stamp {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 3;
+    padding: 0.3rem 0.45rem;
+    background: var(--ink);
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .jk-diagram__facts {
+    position: absolute;
+    left: 21.5%;
+    top: 64%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    width: 21%;
+  }
+
+  .jk-diagram__facts i {
+    display: block;
+    height: 5px;
+    background: rgba(17, 17, 17, 0.22);
+  }
+
+  .jk-diagram__facts i:nth-child(1) {
+    width: 70%;
+    height: 7px;
+    background: rgba(17, 17, 17, 0.4);
+  }
+
+  .jk-diagram__facts i:nth-child(3) {
+    width: 88%;
+  }
+
+  .jk-diagram__facts i:nth-child(4) {
+    width: 55%;
+  }
+
+  .jk-diagram__figure figcaption {
+    margin-top: 0.9rem;
+    color: #a9a69f;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+  }
+
+  /* Rules */
+  .jk-rules {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+  }
+
+  .jk-rules li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .jk-rules li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .jk-rules__no {
+    color: var(--red);
+    font-family: 'Archivo', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .jk-rules h3 {
+    margin: 0 0 0.25rem;
+    font-family: 'Archivo', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    line-height: 1.3;
+  }
+
+  .jk-rules p {
+    margin: 0;
+    max-width: 40rem;
+    color: #3c3c39;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  /* Closing */
+  .jk-closing {
+    padding-block: 1rem 3.25rem;
+  }
+
+  .jk-closing__col {
+    max-width: 46rem;
+  }
+
+  .jk-closing h2 {
+    margin: 0 0 1.1rem;
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .jk-closing p {
+    margin: 0 0 1.05rem;
+  }
+
+  .jk-closing__lead {
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+
+  /* Author */
+  .jk-author {
+    background: var(--red);
+    color: #fff;
+    padding-block: 2.5rem;
+  }
+
+  .jk-author__inner {
+    display: grid;
+    gap: 1.2rem;
+    align-items: start;
+  }
+
+  .jk-author__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.2rem;
+    height: 4.2rem;
+    background: var(--ink);
+    color: #fff;
+    font-family: 'Archivo', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  .jk-author__label {
+    margin: 0 0 0.3rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .jk-author h2 {
+    margin: 0;
+    font-family: 'Archivo', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .jk-author__role {
+    margin: 0.35rem 0 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .jk-author__bio {
+    margin: 0 0 0.8rem;
+    max-width: 42rem;
+    font-size: 0.95rem;
+    line-height: 1.62;
+  }
+
+  .jk-author__meta {
+    margin: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Next */
+  .jk-next {
+    padding-block: 3rem 3.25rem;
+  }
+
+  .jk-next h2 {
+    margin: 0 0 1.5rem;
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+
+  .jk-next__grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .jk-next__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.2rem 1.2rem 1.15rem;
+    background: var(--white);
+    border: 1px solid var(--ink);
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .jk-next__card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--red);
+  }
+
+  .jk-next__topic {
+    color: var(--red);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .jk-next__card strong {
+    margin-top: 0.5rem;
+    font-family: 'Archivo', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  .jk-next__excerpt {
+    margin-top: 0.55rem;
+    color: #464643;
+    font-size: 0.86rem;
+    line-height: 1.56;
+  }
+
+  .jk-next__author {
+    margin-top: 0.85rem;
+    color: var(--grey);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .jk-next__go {
+    margin-top: 0.7rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Sources */
+  .jk-sources {
+    padding-block: 2.25rem 3.25rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .jk-sources h2 {
+    margin: 0 0 0.8rem;
+    font-family: 'Archivo', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .jk-sources__intro,
+  .jk-sources__note {
+    max-width: 46rem;
+    margin: 0 0 1rem;
+    color: var(--grey);
+    font-size: 0.86rem;
+    line-height: 1.62;
+  }
+
+  .jk-sources ol {
+    max-width: 52rem;
+    margin: 0 0 1rem;
+    padding-left: 1.15rem;
+    color: #3c3c39;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    line-height: 1.65;
+  }
+
+  .jk-sources li {
+    margin-bottom: 0.55rem;
+    overflow-wrap: anywhere;
+  }
+
+  .jk-sources a {
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+    text-underline-offset: 3px;
+  }
+
+  .jk-sources__note {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .jk-back {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .jk-back:hover {
+    color: var(--red);
+  }
+
+  /* Responsive */
+  @media (min-width: 640px) {
+    .jk-wrap {
+      padding-inline: 2rem;
+    }
+
+    .jk-figures--pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .jk-fig--drop {
+      margin-top: 2.5rem;
+    }
+
+    .jk-next__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .jk-rules li {
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+      gap: 1.2rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .jk-hero {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 1.5rem;
+      padding-block: 3.25rem 3.75rem;
+    }
+
+    .jk-hero__copy {
+      grid-column: 1 / span 7;
+    }
+
+    .jk-hero__figure {
+      grid-column: 9 / span 4;
+      margin-top: 0.25rem;
+    }
+
+    .jk-intro__cols {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.8fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .jk-sec {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 1.5rem;
+      padding-block: 3.5rem;
+    }
+
+    .jk-sec__label {
+      position: sticky;
+      top: 6rem;
+      grid-column: 1 / span 2;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      align-self: start;
+    }
+
+    .jk-sec__no {
+      font-size: 3.2rem;
+    }
+
+    .jk-sec__word {
+      padding-top: 0.5rem;
+      border-top: 2px solid var(--red);
+      line-height: 1.5;
+    }
+
+    .jk-sec__body {
+      grid-column: 4 / span 8;
+    }
+
+    .jk-sec__body--wide {
+      grid-column: 3 / -1;
+    }
+
+    .jk-split {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      column-gap: 2.75rem;
+      align-items: start;
+    }
+
+    .jk-split__fig {
+      margin-top: 0.35rem;
+    }
+
+    .jk-figures--trio {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .jk-figures--trio .jk-cap {
+      font-size: 0.78rem;
+    }
+
+    .jk-diagram {
+      padding-block: 4rem;
+    }
+
+    .jk-diagram__inner {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      column-gap: 3.5rem;
+      align-items: center;
+    }
+
+    .jk-diagram__figure {
+      margin: 0 0 0 auto;
+      max-width: 29rem;
+    }
+
+    .jk-author__inner {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.6rem;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .jk-sec__body {
+      grid-column: 4 / span 7;
+    }
+
+    .jk-sec__body--wide {
+      grid-column: 3 / span 9;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jk-next__card {
+      transition: none;
+    }
+  }
+</style>

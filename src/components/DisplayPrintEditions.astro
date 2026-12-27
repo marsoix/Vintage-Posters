@@ -1,0 +1,144 @@
+---
+import type { Poster } from '../types/poster';
+import {
+  AMAZON_AFFILIATE_DISCLOSURE,
+  posterEditionLinks,
+  posterSearchSubject,
+} from '../lib/amazon';
+
+interface Props {
+  item: Poster;
+}
+
+const { item } = Astro.props;
+
+const subject = posterSearchSubject(item);
+const editions = posterEditionLinks(item);
+
+const frames = [
+  { id: 'black', label: 'Matte Black' },
+  { id: 'wood', label: 'Warm Wood' },
+  { id: 'parchment', label: 'Parchment Mat' },
+] as const;
+
+const imageAlt = `${item.title}${item.year ? `, ${item.year}` : ''} — framed preview`;
+const fallbackImage = JSON.stringify(item.thumbnail);
+---
+
+<section class="mt-14 border-t border-line pt-10" aria-labelledby="display-editions-heading">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="eyebrow">Collect the look</p>
+      <h2 id="display-editions-heading" class="mt-2 font-display text-3xl font-medium tracking-tight">
+        Display &amp; Print Editions
+      </h2>
+    </div>
+    <p class="max-w-sm text-sm leading-relaxed text-muted">
+      A frame study and curated Amazon searches for prints, frames and books inspired by this record.
+    </p>
+  </div>
+
+  <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
+    <div class="paper-note p-4 sm:p-5" data-frame-group>
+      <div class="flex items-center justify-between gap-3 border-b border-line pb-3">
+        <p class="eyebrow">Gallery preview</p>
+        <p class="font-mono text-[9px] uppercase tracking-[0.12em] text-muted" data-frame-label>Matte Black</p>
+      </div>
+
+      <div class="py-6">
+        <div class="wall-frame mx-auto max-w-[420px]" data-frame="black" data-frame-preview>
+          <div class="wall-frame__mat">
+            <img
+              src={item.fullImage}
+              alt={imageAlt}
+              loading="lazy"
+              decoding="async"
+              class="wall-frame__image"
+              onerror={`this.onerror=null;this.src=${fallbackImage};`}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-line pt-4">
+        <p class="eyebrow">Frame style</p>
+        <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Frame style">
+          {
+            frames.map((frame, index) => (
+              <button
+                type="button"
+                class="frame-option"
+                data-frame-option={frame.id}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                {frame.label}
+              </button>
+            ))
+          }
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-muted">
+          A CSS frame study on the archive image — no external product photography.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-3">
+        <p class="eyebrow">Shop the look</p>
+        <p class="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
+          Amazon.com · {subject}
+        </p>
+      </div>
+
+      <ol class="mt-4 space-y-3">
+        {
+          editions.map((edition) => (
+            <li>
+              <a
+                href={edition.href}
+                target="_blank"
+                rel="sponsored nofollow noopener noreferrer"
+                class="edition-card group"
+                aria-label={`${edition.title} on Amazon (opens in a new tab)`}
+              >
+                <span class="edition-card__number" aria-hidden="true">{edition.number}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="edition-card__title block">{edition.title}</span>
+                  <span class="mt-1 block text-sm leading-relaxed text-muted">{edition.subtitle}</span>
+                </span>
+                <span class="edition-card__cta" aria-hidden="true">Shop ↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="mt-5 text-xs leading-relaxed text-muted">
+        Search links for prints, frames and books in the spirit of this record. Purchases through them support the
+        archive at no extra cost to you.
+      </p>
+      <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+        {AMAZON_AFFILIATE_DISCLOSURE}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-frame-group]').forEach((group) => {
+    const preview = group.querySelector<HTMLElement>('[data-frame-preview]');
+    const label = group.querySelector<HTMLElement>('[data-frame-label]');
+    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-frame-option]'));
+    if (!preview) return;
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        preview.dataset.frame = button.dataset.frameOption ?? 'black';
+        buttons.forEach((candidate) => {
+          candidate.setAttribute('aria-pressed', String(candidate === button));
+        });
+        if (label) label.textContent = button.textContent?.trim() ?? '';
+      });
+    });
+  });
+</script>

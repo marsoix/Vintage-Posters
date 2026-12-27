@@ -1,0 +1,1931 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import {
+  BLOG_TITLE,
+  blogPostPath,
+  getArticle,
+  getBlogAsset,
+  getOtherArticles,
+  listArticleAssets,
+  type BlogSlug,
+} from '../../lib/blog';
+import { articleJsonLd, breadcrumbJsonLd } from '../../lib/seo';
+
+const slug: BlogSlug = 'art-deco-vs-art-nouveau-posters';
+const article = getArticle(slug);
+const others = getOtherArticles(slug);
+const assets = listArticleAssets(slug);
+const canonical = new URL(blogPostPath(slug), SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: BLOG_TITLE, href: '/blog/' },
+  { name: article.cardTitle, href: blogPostPath(slug) },
+];
+
+const WORDS = 2058;
+
+const toorop = getBlogAsset(slug, 'toorop-delftsche-slaolie');
+const zodiaque = getBlogAsset(slug, 'mucha-zodiaque');
+const salon = getBlogAsset(slug, 'salon-des-cent');
+const secession = getBlogAsset(slug, 'secession-1904');
+const cunard = getBlogAsset(slug, 'cunard-shoesmith');
+const fuji = getBlogAsset(slug, 'japan-fuji');
+const yunoyama = getBlogAsset(slug, 'japan-yunoyama');
+
+const eyeTest = [
+  {
+    key: 'Dates',
+    n: 'c. 1890–1910; peak 1895–1905. Lingers into the 1910s.',
+    d: 'c. 1920–1939; peak 1925–1935. Fades with the Second World War.',
+  },
+  {
+    key: 'The line',
+    n: 'Organic, asymmetrical, whiplash: stems, tendrils, hair and smoke in one continuous flow.',
+    d: 'Geometric, streamlined, symmetrical: arcs, steps, chevrons, sunbursts, speed lines.',
+  },
+  {
+    key: 'Colour',
+    n: 'Muted naturals — sage, olive, ochre, dusty rose, lilac — glowing like stained glass.',
+    d: 'High contrast and metallic sheen: black, gold, cream, lacquer red, jade, silver.',
+  },
+  {
+    key: 'The woman',
+    n: 'An allegory — Nature, Spring, the Arts — floating in flowing robes, her hair dissolving into ornament.',
+    d: 'A modern type — sleek, active, streamlined, with a bob, a long cigarette holder, a racing car.',
+  },
+  {
+    key: 'Lettering',
+    n: 'Hand-drawn and pliable: letters sprout leaves, bend to the frame or hide inside the picture.',
+    d: 'Architectural: geometric sans-serifs, slab capitals, condensed towers, ruled lines, hard symmetry.',
+  },
+  {
+    key: 'Motifs',
+    n: 'Poppies, irises, peacock feathers, dragonflies, bats, moons, lilies, long-stemmed cups.',
+    d: 'Liners, skyscrapers, aeroplanes, fountains, sunbursts, leaping deer, wheels, ziggurats.',
+  },
+  {
+    key: 'Mood',
+    n: 'Dreamy, sensuous, a little mysterious; a medieval garden in modern dress.',
+    d: 'Cool, confident, glamorous; luxury as machinery, speed as elegance.',
+  },
+  {
+    key: 'Ancestry',
+    n: 'Symbolism, the Arts and Crafts revival, Pre-Raphaelites, Japanese woodblock prints.',
+    d: 'Cubism, De Stijl, the Ballets Russes, ancient Egypt, the machine and the Manhattan skyline.',
+  },
+];
+
+const crib = [
+  {
+    title: 'Date first, style second',
+    body: 'A poster from 1900 is almost certainly Nouveau territory; one from 1928 is almost certainly Déco. The interesting years are 1910 to 1922, when both were in the room and designers happily mixed them.',
+  },
+  {
+    title: 'Follow one edge',
+    body: 'Pick a sleeve, a lock of hair, a border. Does your eye keep travelling, curling back on itself, turning into a leaf? That is Nouveau. Does it stop dead at a corner, turn ninety degrees and march on? That is Déco.',
+  },
+  {
+    title: 'Watch the figures',
+    body: 'Nouveau women float and dissolve; they are ideas of Woman rather than people going somewhere. Déco women are going somewhere: dancing, driving, diving, holding a cocktail. Exceptions exist — styles are not laws — but the rule of thumb holds.',
+  },
+  {
+    title: 'Read the letters',
+    body: 'In Nouveau, the type is part of the drawing: it bends, drips, blossoms. In Déco, the type is a building: all capitals, wide tracking, clean rectangles, sometimes set inside a geometric frame or a sunburst.',
+  },
+  {
+    title: 'Look at the finish',
+    body: 'Nouveau loves the hand: lithographic crayon, watercolour tints, arched and irregular frames, botanical borders. Déco loves the machine: metallic inks, hard-edged blocks, ruled borders, symmetry so neat it almost hums.',
+  },
+];
+
+const jsonLd = [
+  articleJsonLd(article, canonical, {
+    images: assets.map((asset) => asset.file),
+    wordCount: WORDS,
+  }),
+  breadcrumbJsonLd(crumbs),
+];
+---
+
+<BaseLayout
+  title={article.cardTitle}
+  description={article.excerpt}
+  canonical={canonical}
+  image={toorop.file}
+  imageAlt={toorop.alt}
+  type="article"
+  publishedTime={article.published}
+  authorName={article.author.name}
+  jsonLd={jsonLd}
+>
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&family=Poiret+One&display=swap"
+  />
+
+  <div class="md">
+    <article>
+    <!-- Top rule -->
+    <div class="md-top">
+      <div class="md-top__n">
+        <span class="md-top__title">The Eye Test</span>
+        <span class="md-top__sub">A column by Margot Delacroix</span>
+      </div>
+      <div class="md-top__d">
+        <span>Column No. 12</span>
+        <span>Brussels · 20 November 2026</span>
+      </div>
+    </div>
+
+    <!-- Headline -->
+    <header class="md-head">
+      <p class="md-head__kicker">Decorative-arts field guide · {article.readingMinutes} min read</p>
+      <h1 class="md-headline">
+        <span class="md-headline__n">Art Nouveau</span>
+        <span class="md-headline__vs">vs</span>
+        <span class="md-headline__d">Art Déco</span>
+      </h1>
+      <p class="md-head__tagline">One line grows. <em>The other snaps.</em></p>
+      <p class="md-head__deck">
+        Two decorative styles, one century of confusion. Here is how to tell them apart in sixty
+        seconds, where the labels start to blur, and what to check before you take one home.
+      </p>
+      <p class="md-head__byline">
+        By <strong>Margot Delacroix</strong>, decorative-arts curator and print dealer ·
+        {article.author.location}
+      </p>
+    </header>
+
+    <!-- Duel -->
+    <section class="md-duel" aria-label="Art Nouveau and Art Déco compared">
+      <div class="md-duel__side md-duel__side--n">
+        <p class="md-duel__label">Team tendril</p>
+        <p class="md-duel__name md-duel__name--n">Art Nouveau</p>
+        <p class="md-duel__dates">c. 1890 — 1910 · the line that grows</p>
+
+        <figure class="md-duel__figure">
+          <div class="md-mount md-mount--n">
+            <img
+              src={toorop.file}
+              alt={toorop.alt}
+              width={toorop.width}
+              height={toorop.height}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="md-duel__cap">
+            <span class="md-duel__no">Fig. 1</span>
+            {toorop.caption}
+            <span class="md-credit md-credit--n">
+              {toorop.credit}
+              {' · '}
+              {toorop.licenseUrl ? (
+                <a href={toorop.licenseUrl} target="_blank" rel="noopener noreferrer">{toorop.license}</a>
+              ) : (
+                toorop.license
+              )}
+              {' · '}
+              <a href={toorop.sourceUrl} target="_blank" rel="noopener noreferrer">Rijksmuseum record</a>
+              {toorop.recordUrl && (
+                <>
+                  {' · '}
+                  <a href={toorop.recordUrl} target="_blank" rel="noopener noreferrer">Europeana</a>
+                </>
+              )}
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="md-duel__side md-duel__side--d">
+        <p class="md-duel__label md-duel__label--d">Team turbine</p>
+        <p class="md-duel__name md-duel__name--d">Art Déco</p>
+        <p class="md-duel__dates md-duel__dates--d">c. 1920 — 1939 · the line that snaps</p>
+
+        <figure class="md-duel__figure">
+          <div class="md-mount md-mount--d">
+            <img
+              src={cunard.file}
+              alt={cunard.alt}
+              width={cunard.width}
+              height={cunard.height}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="md-duel__cap md-duel__cap--d">
+            <span class="md-duel__no md-duel__no--d">Fig. 2</span>
+            {cunard.caption}
+            <span class="md-credit md-credit--d">
+              {cunard.credit}
+              {' · '}
+              {cunard.license}
+              {' · '}
+              <a href={cunard.sourceUrl} target="_blank" rel="noopener noreferrer">{cunard.source}</a>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <span class="md-duel__vs" aria-hidden="true">vs</span>
+    </section>
+
+    <!-- Intro -->
+    <section class="md-intro">
+      <div class="md-measure">
+        <p class="md-drop">
+          Somewhere in every print fair, sooner or later, someone holds up two posters and asks me
+          whether they are “the same thing”. They are not. One was drawn to look as though it grew out
+          of the paper; the other was built to look as though it came off a production line. Both are
+          decorative, both are luxurious, and both were once described as “modern” — which is exactly
+          why they get muddled.
+        </p>
+        <p>
+          The first style is <strong>Art Nouveau</strong>, French for “new art”: a label that began
+          floating around Brussels and Paris in the 1880s, was taken up by Samuel Bing’s gallery
+          Maison de l’Art Nouveau in Paris in 1895, and then travelled under a dozen local names. In
+          Germany it became <em>Jugendstil</em>, after the Munich magazine <em>Jugend</em>; in Vienna
+          it was the Secession; in Italy, <em>Stile Liberty</em>; in the Netherlands, <em>Nieuwe
+          Kunst</em> — or, after one famous salad-oil advertisement, simply <em>sla-olie stijl</em>.
+        </p>
+        <p>
+          The second style is <strong>Art Déco</strong>, short for the Paris world’s fair of 1925, the
+          <em>Exposition internationale des arts décoratifs et industriels modernes</em>. Nobody in
+          the 1920s actually called the style “Art Déco”; contemporaries said “modern”, “moderne” or
+          “Style 1925”. The snappier label only stuck in the 1960s, when collectors and museums went
+          looking for a name for all those lacquered cabinets, sunburst mirrors and gold-lined
+          cocktail bars.
+        </p>
+        <p>
+          So here is my working test, the one I use across the auction table. In under a minute, ask
+          one question: <em>does the line grow, or does it snap?</em> If it curls like a stem, you are
+          in Nouveau country. If it clicks into a right angle, you are in Déco territory. And if it
+          looks like a plant that went to engineering school, congratulations — you have found the
+          grey zone, which is where the best arguments live.
+        </p>
+      </div>
+    </section>
+
+    <!-- 60-second eye test -->
+    <section class="md-testband" aria-labelledby="eyetest-heading">
+      <div class="md-shell">
+        <div class="md-testband__head">
+          <p class="md-label md-label--gold">The sixty-second eye test</p>
+          <h2 id="eyetest-heading" class="md-testband__title">
+            Eight things to check <em>before</em> you decide.
+          </h2>
+          <p class="md-testband__lede">
+            Read down the middle column, then the right. If a poster gives you three or more points on
+            one side, that side is winning. If it splits them evenly, slow down and enjoy the hybrid.
+          </p>
+        </div>
+
+        <div class="md-test" role="table" aria-label="Art Nouveau and Art Déco compared">
+          <div class="md-test__row md-test__row--head" role="row">
+            <div class="md-test__key" role="columnheader">Look at…</div>
+            <div class="md-test__n md-test__n--head" role="columnheader">Art Nouveau</div>
+            <div class="md-test__d md-test__d--head" role="columnheader">Art Déco</div>
+          </div>
+          {
+            eyeTest.map((row) => (
+              <div class="md-test__row" role="row">
+                <div class="md-test__key" role="rowheader">{row.key}</div>
+                <div class="md-test__n" role="cell">{row.n}</div>
+                <div class="md-test__d" role="cell">{row.d}</div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Specimen A -->
+    <section class="md-specimen md-specimen--n" aria-labelledby="spec-a-heading">
+      <div class="md-shell">
+        <header class="md-specimen__head">
+          <p class="md-pill md-pill--n">Specimen A · Art Nouveau</p>
+          <h2 id="spec-a-heading" class="md-specimen__title md-specimen__title--n">
+            The line that grows
+          </h2>
+        </header>
+
+        <div class="md-gallery">
+          <figure class="md-card md-card--n">
+            <div class="md-mount md-mount--n md-mount--small">
+              <img
+                src={zodiaque.file}
+                alt={zodiaque.alt}
+                width={zodiaque.width}
+                height={zodiaque.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span class="md-card__no">Fig. 3 · Alphonse Mucha, 1896–97</span>
+              {zodiaque.caption}
+              <span class="md-credit md-credit--n">
+                {zodiaque.credit}
+                {' · '}
+                {zodiaque.licenseUrl ? (
+                  <a href={zodiaque.licenseUrl} target="_blank" rel="noopener noreferrer">{zodiaque.license}</a>
+                ) : (
+                  zodiaque.license
+                )}
+                {' · '}
+                <a href={zodiaque.sourceUrl} target="_blank" rel="noopener noreferrer">{zodiaque.source}</a>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="md-card md-card--n">
+            <div class="md-mount md-mount--n md-mount--small">
+              <img
+                src={salon.file}
+                alt={salon.alt}
+                width={salon.width}
+                height={salon.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span class="md-card__no">Fig. 4 · Alphonse Mucha, 1896</span>
+              {salon.caption}
+              <span class="md-credit md-credit--n">
+                {salon.credit}
+                {' · '}
+                {salon.licenseUrl ? (
+                  <a href={salon.licenseUrl} target="_blank" rel="noopener noreferrer">{salon.license}</a>
+                ) : (
+                  salon.license
+                )}
+                {' · '}
+                <a href={salon.sourceUrl} target="_blank" rel="noopener noreferrer">Rijksmuseum record</a>
+                {salon.recordUrl && (
+                  <>
+                    {' · '}
+                    <a href={salon.recordUrl} target="_blank" rel="noopener noreferrer">Europeana</a>
+                  </>
+                )}
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="md-columns">
+          <p class="md-drop md-drop--n">
+            Start with Jan Toorop’s poster for Delft salad oil at the top of this page. The commission
+            came from the Nederlandsche Oliefabriek, an oil manufacturer in Delft, and the product is
+            almost an afterthought: somewhere near the bottom, one woman is dressing a salad. What
+            fills the sheet is hair, drapery and line — long, continuous, unembarrassed curves that
+            leap from a sleeve to a shadow to the edge of the frame. The poster was such a success
+            that it gave Dutch Art Nouveau its nickname: the “salad-oil style”.
+          </p>
+          <p>
+            Now look at Alphonse Mucha, the Czech illustrator who became the toast of Paris after
+            designing a poster for Sarah Bernhardt in 1894. His women are not characters so much as
+            atmospheres. In <em>Zodiaque</em>, made for the literary review <em>La Plume</em>, a calm
+            profile sits at the centre of a ring of zodiac medallions, wrapped in botanical scrolls.
+            In the poster for the twentieth <em>Salon des Cent</em> exhibition at the review’s offices
+            on rue Bonaparte, the sitter’s olive-green hair becomes the actual architecture of the
+            design.
+          </p>
+          <p>
+            That is the Nouveau instinct in a sentence: <strong>there is no empty space, only
+            ornament waiting to be drawn</strong>. A poster is conceived like a stained-glass window
+            for the street — every centimetre leaded into the whole. But notice what the ornament is
+            doing. It is not decoration applied on top of the advertisement. It <em>is</em> the
+            advertisement: the hair sells the oil, the halo sells the magazine, the arabesque sells
+            the exhibition. When you look at a Nouveau poster, follow a single contour from beginning
+            to end. If it never quite wants to stop, you are looking at the real thing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specimen B -->
+    <section class="md-specimen md-specimen--d" aria-labelledby="spec-b-heading">
+      <div class="md-shell">
+        <header class="md-specimen__head">
+          <p class="md-pill md-pill--d">Specimen B · Art Déco</p>
+          <h2 id="spec-b-heading" class="md-specimen__title md-specimen__title--d">
+            The line that snaps
+          </h2>
+        </header>
+
+        <div class="md-deco-grid">
+          <div class="md-deco-text">
+            <p>
+              The 1925 Paris exposition was conceived as a showcase for a modern decorative art that
+              would leave historicist pastiche behind: furniture in ebony and sharkskin, lacquer
+              screens, wrought-iron gates, cut glass, jewellery, and pavilions full of the new
+              geometry. Its organisers insisted on modern design, and the exhibitors answered with
+              stepped forms, stylised flowers, fountains of chevrons and a great deal of gold. When
+              the fair closed, “Style 1925” went out into the world, took root in department stores,
+              ocean liners, cinema palaces and Manhattan skyscrapers, and became the look we now call
+              Art Déco.
+            </p>
+            <p>
+              Where Nouveau’s line keeps moving, Déco’s line arrives and stops. It loves the vertical
+              because the vertical is fast: tower, funnel, lift shaft, the pleated skirt of a
+              skyscraper. It loves symmetry because symmetry reads from a distance and photographs
+              well in chrome. And it loves contrast — black against gold, lacquer red against cream —
+              because contrast is what luxury looks like when it has to catch the eye from a taxi.
+            </p>
+          </div>
+          <blockquote class="md-deco-quote">
+            <p>Art Nouveau asks you to fall into the picture. Art Déco asks you to admire the machine that made it.</p>
+            <cite>— M. D., Brussels</cite>
+          </blockquote>
+          <div class="md-deco-text md-deco-text--wide">
+            <p>
+              Kenneth Denton Shoesmith’s 1925 poster for Cunard is the style’s great set piece. A
+              four-funnelled liner steams straight at us down a pink river, wedged between canyon
+              walls of black skyscrapers pricked with lit windows; a tugboat’s silhouette fills the
+              foreground, and a pale electric streak slashes the night sky. There is no wave in
+              sight, no weather, no passengers. Only the cathedral of the machine and the city that
+              owns it. This is what Art Déco did to the travel poster: it turned the journey into an
+              approach to a monument.
+            </p>
+            <p>
+              Keep an eye on the sources. Déco was a magpie style from the start: Cubism gave it
+              fractured planes, the Ballets Russes gave it colour and the exotic, the discovery of
+              Tutankhamun’s tomb in 1922 gave it Egyptian steps and lotus capitals, and American
+              commercial art gave it the skyline. By the late 1920s you could find it from Paris
+              to Melbourne to Osaka — streamlined, gilded and perfectly at home on the side of a
+              railway carriage.
+            </p>
+          </div>
+          <ul class="md-deco-tags" aria-label="Art Déco hallmarks">
+            <li>Streamlined</li>
+            <li>Symmetrical</li>
+            <li>Metallic</li>
+            <li>Vertical</li>
+            <li>Machine-age</li>
+            <li>Glamorous</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grey zone -->
+    <section class="md-grey" aria-labelledby="grey-heading">
+      <div class="md-shell">
+        <header class="md-specimen__head">
+          <p class="md-pill md-pill--grey">The grey zone · When the labels fail</p>
+          <h2 id="grey-heading" class="md-specimen__title md-specimen__title--grey">
+            Neither vine nor turbine
+          </h2>
+        </header>
+
+        <div class="md-grey__gallery">
+          <figure class="md-card md-card--grey md-card--grey-wide">
+            <div class="md-mount md-mount--grey">
+              <img
+                src={secession.file}
+                alt={secession.alt}
+                width={secession.width}
+                height={secession.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span class="md-card__no md-card__no--grey">Fig. 5 · Leopold Stolba, 1904</span>
+              {secession.caption}
+              <span class="md-credit md-credit--grey">
+                {secession.credit}
+                {' · '}
+                {secession.licenseUrl ? (
+                  <a href={secession.licenseUrl} target="_blank" rel="noopener noreferrer">{secession.license}</a>
+                ) : (
+                  secession.license
+                )}
+                {' · '}
+                <a href={secession.sourceUrl} target="_blank" rel="noopener noreferrer">{secession.source}</a>
+                {secession.recordUrl && (
+                  <>
+                    {' · '}
+                    <a href={secession.recordUrl} target="_blank" rel="noopener noreferrer">Europeana</a>
+                  </>
+                )}
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="md-card md-card--grey">
+            <div class="md-mount md-mount--grey">
+              <img
+                src={fuji.file}
+                alt={fuji.alt}
+                width={fuji.width}
+                height={fuji.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span class="md-card__no md-card__no--grey">Fig. 6 · Japanese Government Railways, 1930s</span>
+              {fuji.caption}
+              <span class="md-credit md-credit--grey">
+                {fuji.credit}
+                {' · '}
+                {fuji.license}
+                {' · '}
+                <a href={fuji.sourceUrl} target="_blank" rel="noopener noreferrer">{fuji.source}</a>
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="md-card md-card--grey">
+            <div class="md-mount md-mount--grey">
+              <img
+                src={yunoyama.file}
+                alt={yunoyama.alt}
+                width={yunoyama.width}
+                height={yunoyama.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span class="md-card__no md-card__no--grey">Fig. 7 · Japanese Government Railways, 1930s</span>
+              {yunoyama.caption}
+              <span class="md-credit md-credit--grey">
+                {yunoyama.credit}
+                {' · '}
+                {yunoyama.license}
+                {' · '}
+                <a href={yunoyama.sourceUrl} target="_blank" rel="noopener noreferrer">{yunoyama.source}</a>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="md-columns md-columns--grey">
+          <p class="md-drop md-drop--grey">
+            Vienna, 1904. The Secession — founded in 1897 by Gustav Klimt, Koloman Moser, Josef
+            Hoffmann and others — had begun as a floral, whiplash-loving revolt against historicist
+            Vienna. Within a few years its designers were reaching for the ruler. Leopold Stolba’s
+            poster for the Secession’s twentieth exhibition sets a pale, mask-like face inside a
+            black-and-amber checkerboard halo, then stacks geometric lettering above and below it.
+            There are no tendrils left. It is not yet Art Déco — the hand is still that of
+            <em>Jugendstil</em> — but the door to the 1920s is already standing open.
+          </p>
+          <p>
+            Then there are the Japanese railway posters of the 1930s, which show the traffic going the
+            other way. Japan had given European poster artists their model of flat colour and daring
+            cropping since the 1860s, when woodblock prints first reached Paris. Now the Japanese
+            Government Railways were commissioning posters that absorbed everything the West had
+            learned about streamlining and turned it into something unmistakably local.
+          </p>
+          <p>
+            Look at <em>Peerless Mt. Fuji</em>: the mountain, lake and pine are cropped and flattened
+            into stacked colour planes under a slab of geometric type. Look at <em>Autumn: Red Leaves
+            at Yunoyama Onsen</em>: slopes of vermilion and ochre, a bridge the size of a fingernail,
+            a sky ruled like a measuring tape. File these under Déco, under Japanese modernism or
+            under plain excellent design; the operating principle is the same — compose with masses,
+            not outlines. And notice how easily the labels break. Glasgow has its own geometric
+            <em>fin de siècle</em>. The Amsterdam School bends brick into waves. Between 1910 and 1922
+            half of Europe was designing in both languages at once. Style is not a team sport.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crib sheet -->
+    <section class="md-crib" aria-labelledby="crib-heading">
+      <div class="md-shell">
+        <header class="md-crib__head">
+          <p class="md-label md-label--n">The collector’s crib sheet</p>
+          <h2 id="crib-heading" class="md-crib__title">Five habits for the auction table</h2>
+        </header>
+
+        <ol class="md-crib__grid">
+          {
+            crib.map((item, index) => (
+              <li class="md-crib__card">
+                <span class="md-crib__num">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))
+          }
+          <li class="md-crib__note">
+            <p class="md-crib__note-label">A dealer’s aside</p>
+            <p>
+              Style gets you to the right shelf; condition decides the price. Check the margins
+              (Nouveau posters were often trimmed to fit a frame), look for pinholes, water stains
+              and backed paper, and read the small credits at the foot. A printer’s imprint is a
+              fingerprint. And remember that both styles were revived: the 1960s turned Nouveau into
+              psychedelia, the 1970s and ’80s turned Déco into a logo. A poster printed in 1972 can
+              look older than its seller admits. Buy the printer’s name, not just the mood.
+            </p>
+          </li>
+        </ol>
+
+        <div class="md-measure md-close">
+          <p class="md-drop md-drop--n">
+            I have spent twenty years cataloguing these objects, and the labels have never once been
+            the point. They are maps, not territories: useful for finding your way, dangerous when
+            you mistake them for the place itself. Art Nouveau and Art Déco were both commercial
+            styles, both answers to the same question — how do you make an ordinary object look like
+            a luxury? One answered with a garden, the other with a machine.
+          </p>
+          <p>
+            So the next time two posters start arguing across a booth, do not referee. Look at the
+            line. If it grows, let it grow. If it snaps, listen to the click. One grows; one snaps.
+            You will see which is which in about six seconds — and then you can spend the rest of the
+            afternoon on the exceptions, where the real pleasure lives.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Author -->
+    <section class="md-authorband" aria-label="About the author">
+      <div class="md-shell md-authorband__inner">
+        <span class="md-authorband__avatar" aria-hidden="true">{article.author.initials}</span>
+        <div>
+          <p class="md-authorband__label">The Eye Test · Column No. 12</p>
+          <h2>{article.author.name}</h2>
+          <p class="md-authorband__role">{article.author.role} · {article.author.location}</p>
+          <p class="md-authorband__bio">{article.author.bio}</p>
+          <p class="md-authorband__meta">Published 20 November 2026 · {article.readingMinutes} min read</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Others -->
+    <section class="md-next" aria-labelledby="md-next-heading">
+      <div class="md-shell">
+        <p class="md-label md-label--n">The Journal · Issue 01</p>
+        <h2 id="md-next-heading" class="md-next__title">More from the other desks</h2>
+        <div class="md-next__grid">
+          {
+            others.map((other) => (
+              <a
+                href={blogPostPath(other.slug)}
+                class="md-next__card"
+                style={`background:${other.tone.deep}; color:#faf5e8`}
+              >
+                <span class="md-next__topic" style={`color:${other.tone.accent}`}>{other.topic}</span>
+                <strong>{other.cardTitle}</strong>
+                <span class="md-next__excerpt">{other.excerpt}</span>
+                <span class="md-next__author">{other.author.name} · {other.readingMinutes} min</span>
+                <span class="md-next__go">Read the essay →</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section class="md-sources" aria-labelledby="md-sources-heading">
+      <div class="md-shell">
+        <p class="md-label md-label--n">Plates &amp; credits</p>
+        <h2 id="md-sources-heading" class="md-sources__title">Sources for this column</h2>
+        <p class="md-sources__intro">
+          Seven posters, three open collections: the Europeana Record API (Rijksmuseum and Museum
+          für Kunst und Gewerbe Hamburg), the Art Institute of Chicago API and Wikimedia Commons.
+          Images are hosted locally, optimised, and linked back to their catalogue records.
+        </p>
+        <ol>
+          {
+            assets.map((asset) => (
+              <li>
+                <strong>{asset.artist}</strong>, <em>{asset.title}</em> ({asset.date}). {asset.institution}.
+                {' '}
+                {asset.licenseUrl ? (
+                  <a href={asset.licenseUrl} target="_blank" rel="noopener noreferrer">{asset.license}</a>
+                ) : (
+                  asset.license
+                )}
+                {' · '}
+                <a href={asset.sourceUrl} target="_blank" rel="noopener noreferrer">{asset.source}</a>
+                {asset.recordUrl && (
+                  <>
+                    {' · '}
+                    <a href={asset.recordUrl} target="_blank" rel="noopener noreferrer">Europeana record</a>
+                  </>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+        <p class="md-sources__note">
+          A note on attribution: several of these posters carry no recorded designer in their
+          catalogue records; they are credited to the commissioning airline, railway or government
+          body, as the institutions do. The Japanese railway posters are listed by the source archive
+          as public domain; public domain status can vary by jurisdiction.
+        </p>
+        <a class="md-back" href="/blog/">← Back to {BLOG_TITLE}</a>
+      </div>
+    </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .md {
+    --cream: #f3ecda;
+    --paper: #faf5e8;
+    --sage: #7d8f69;
+    --moss: #2f3a2a;
+    --blush: #c98a7d;
+    --gold: #c9a227;
+    --black: #11100e;
+    --lacquer: #9e2a2b;
+    --grey: #d8d3c4;
+    --grey-ink: #23211d;
+    background: var(--cream);
+    color: var(--moss);
+    font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    font-size: 18px;
+    line-height: 1.76;
+    overflow-x: clip;
+  }
+
+  .md-shell {
+    margin-inline: auto;
+    max-width: 1140px;
+    padding-inline: 1.25rem;
+    width: 100%;
+  }
+
+  .md-measure {
+    margin-inline: auto;
+    max-width: 43rem;
+  }
+
+  .md a {
+    color: inherit;
+  }
+
+  /* Top */
+  .md-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+  }
+
+  .md-top__n {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.9rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(47, 58, 42, 0.25);
+  }
+
+  .md-top__title {
+    color: var(--moss);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .md-top__sub,
+  .md-top__d {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .md-top__sub {
+    color: var(--moss);
+    opacity: 0.75;
+  }
+
+  .md-top__d {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--black);
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* Headline */
+  .md-head {
+    margin-inline: auto;
+    max-width: 62rem;
+    padding: 2.5rem 1.25rem 2rem;
+    text-align: center;
+  }
+
+  .md-head__kicker,
+  .md-label,
+  .md-pill {
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .md-head__kicker {
+    margin: 0;
+    color: var(--moss);
+    opacity: 0.72;
+  }
+
+  .md-headline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem 0.9rem;
+    margin: 0.9rem 0 0;
+    line-height: 0.98;
+  }
+
+  .md-headline__n {
+    color: var(--moss);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.7rem, 7.4vw, 5.6rem);
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+
+  .md-headline__vs {
+    color: var(--blush);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.2rem, 2.4vw, 1.9rem);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .md-headline__d {
+    padding: 0.04em 0.24em 0.1em;
+    background: var(--black);
+    color: var(--gold);
+    font-family: 'Poiret One', 'Jost', sans-serif;
+    font-size: clamp(2.9rem, 7.8vw, 5.9rem);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.08;
+  }
+
+  .md-head__tagline {
+    margin: 1.4rem 0 0;
+    color: var(--moss);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .md-head__tagline em {
+    color: var(--lacquer);
+  }
+
+  .md-head__deck {
+    margin: 1.1rem auto 0;
+    max-width: 38rem;
+    color: var(--moss);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .md-head__byline {
+    margin: 1.2rem 0 0;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--moss);
+    opacity: 0.85;
+  }
+
+  /* Duel */
+  .md-duel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-block: 1px solid rgba(47, 58, 42, 0.25);
+  }
+
+  .md-duel__side {
+    padding: 2.5rem 1.25rem 2.75rem;
+  }
+
+  .md-duel__side--n {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(201, 138, 125, 0.28), transparent 16rem),
+      radial-gradient(circle at 92% 92%, rgba(125, 143, 105, 0.28), transparent 18rem),
+      #ece5d2;
+    color: var(--moss);
+  }
+
+  .md-duel__side--d {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201, 162, 39, 0.16), transparent 22rem),
+      var(--black);
+    color: #eadfc4;
+  }
+
+  .md-duel__label {
+    margin: 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+
+  .md-duel__label--d {
+    color: var(--gold);
+  }
+
+  .md-duel__name {
+    margin: 0.35rem 0 0;
+    line-height: 1;
+  }
+
+  .md-duel__name--n {
+    color: var(--moss);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.3rem, 4.6vw, 3.5rem);
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .md-duel__name--d {
+    color: var(--gold);
+    font-family: 'Poiret One', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .md-duel__dates {
+    margin: 0.55rem 0 1.6rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--moss);
+    opacity: 0.78;
+  }
+
+  .md-duel__dates--d {
+    color: #d8c48a;
+    opacity: 0.95;
+  }
+
+  .md-duel__figure {
+    margin: 0 auto;
+    max-width: 23rem;
+  }
+
+  .md-mount {
+    padding: 0.75rem;
+  }
+
+  .md-mount img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .md-mount--n {
+    background: var(--paper);
+    box-shadow:
+      0 0 0 1px rgba(47, 58, 42, 0.2),
+      0 26px 40px -28px rgba(47, 58, 42, 0.65);
+    transform: rotate(-1.2deg);
+  }
+
+  .md-mount--d {
+    padding: 0.7rem;
+    background: #0b0a09;
+    box-shadow:
+      0 0 0 1px var(--gold),
+      inset 0 0 0 3px #0b0a09,
+      0 0 0 4px rgba(201, 162, 39, 0.55),
+      0 30px 44px -24px rgba(0, 0, 0, 0.9);
+    transform: rotate(1.2deg);
+  }
+
+  .md-mount--small {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .md-duel__cap {
+    margin-top: 1.2rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .md-duel__cap--d {
+    color: #e6dcc0;
+  }
+
+  .md-duel__no {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--sage);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .md-duel__no--d {
+    color: var(--gold);
+  }
+
+  .md-credit {
+    display: block;
+    margin-top: 0.7rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgba(47, 58, 42, 0.2);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.03em;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .md-credit--n {
+    color: #4a5640;
+  }
+
+  .md-credit--d,
+  .md-credit--grey {
+    border-top-color: rgba(201, 162, 39, 0.35);
+    color: #cbbf9f;
+  }
+
+  .md-credit--grey {
+    border-top-color: rgba(35, 33, 29, 0.25);
+    color: #4a463d;
+  }
+
+  .md-credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .md-credit--n a:hover {
+    color: var(--lacquer);
+  }
+
+  .md-credit--d a:hover {
+    color: var(--gold);
+  }
+
+  .md-duel__vs {
+    display: none;
+  }
+
+  /* Intro */
+  .md-intro {
+    padding: 3rem 1.25rem 3.25rem;
+  }
+
+  .md-intro p {
+    margin: 0 0 1.15rem;
+  }
+
+  .md-intro strong {
+    color: var(--moss);
+    font-weight: 700;
+  }
+
+  .md-drop::first-letter {
+    float: left;
+    margin: 0.09em 0.14em 0 0;
+    color: var(--sage);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 4.2em;
+    font-weight: 700;
+    line-height: 0.78;
+  }
+
+  .md-drop--n::first-letter {
+    color: var(--sage);
+  }
+
+  .md-drop--grey::first-letter {
+    color: #5f6a54;
+  }
+
+  /* Eye test band */
+  .md-testband {
+    padding: 3.25rem 0 3.5rem;
+    background: var(--moss);
+    color: var(--cream);
+  }
+
+  .md-testband__head {
+    max-width: 44rem;
+    margin-bottom: 2rem;
+  }
+
+  .md-label {
+    display: block;
+    margin: 0 0 0.55rem;
+  }
+
+  .md-label--gold {
+    color: var(--gold);
+  }
+
+  .md-label--n {
+    color: var(--sage);
+  }
+
+  .md-testband__title {
+    margin: 0;
+    color: var(--cream);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  .md-testband__title em {
+    color: var(--blush);
+    font-weight: 400;
+  }
+
+  .md-testband__lede {
+    margin: 1rem 0 0;
+    color: #d9d4bf;
+    font-size: 0.96rem;
+    line-height: 1.68;
+  }
+
+  .md-test {
+    display: grid;
+    gap: 2px;
+    overflow: hidden;
+    background: var(--moss);
+    border: 2px solid var(--moss);
+  }
+
+  .md-test__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2px;
+    background: var(--moss);
+  }
+
+  .md-test__key,
+  .md-test__n,
+  .md-test__d {
+    padding: 0.9rem 0.95rem;
+    font-size: 0.86rem;
+    line-height: 1.58;
+  }
+
+  .md-test__key {
+    grid-column: 1 / -1;
+    padding: 0.5rem 0.95rem;
+    background: #263021;
+    color: var(--gold);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .md-test__n {
+    background: var(--cream);
+    color: var(--moss);
+    font-family: 'Lora', Georgia, serif;
+  }
+
+  .md-test__d {
+    background: var(--black);
+    color: #e9e0ca;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    font-weight: 400;
+  }
+
+  .md-test__n--head {
+    background: var(--sage);
+    color: #fffaf0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .md-test__d--head {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Poiret One', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+  }
+
+  /* Specimens */
+  .md-specimen {
+    padding: 3.25rem 0 3.5rem;
+  }
+
+  .md-specimen__head {
+    max-width: 46rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .md-pill {
+    display: inline-block;
+    margin: 0 0 0.7rem;
+    padding: 0.34rem 0.65rem;
+    line-height: 1;
+  }
+
+  .md-pill--n {
+    background: var(--sage);
+    color: #fffaf0;
+  }
+
+  .md-pill--d {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .md-pill--grey {
+    background: var(--grey-ink);
+    color: var(--cream);
+  }
+
+  .md-specimen__title {
+    margin: 0;
+    font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+    line-height: 1.03;
+  }
+
+  .md-specimen__title--n {
+    color: var(--moss);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .md-specimen__title--d {
+    color: var(--gold);
+    font-family: 'Poiret One', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+
+  .md-specimen__title--grey {
+    color: var(--grey-ink);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .md-gallery {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .md-card {
+    margin: 0;
+  }
+
+  .md-card figcaption {
+    max-width: 27rem;
+    margin: 1.15rem auto 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .md-card__no {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--sage);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .md-card__no--grey {
+    color: #56594d;
+  }
+
+  .md-columns p {
+    margin: 0 0 1.05rem;
+  }
+
+  .md-columns p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Specimen B (Deco) */
+  .md-specimen--d {
+    background:
+      radial-gradient(circle at 85% 12%, rgba(201, 162, 39, 0.18), transparent 20rem),
+      var(--black);
+    color: #e9e0ca;
+  }
+
+  .md-deco-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .md-deco-text p {
+    margin: 0 0 1.05rem;
+  }
+
+  .md-deco-quote {
+    margin: 0.5rem 0;
+    padding: 1.4rem 0 1.4rem 1.4rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .md-deco-quote p {
+    margin: 0;
+    color: var(--gold);
+    font-family: 'Poiret One', 'Jost', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+  }
+
+  .md-deco-quote cite {
+    display: block;
+    margin-top: 0.8rem;
+    color: #b8ab8a;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    font-style: normal;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .md-deco-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .md-deco-tags li {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid rgba(201, 162, 39, 0.55);
+    color: var(--gold);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Grey zone */
+  .md-grey {
+    padding: 3.25rem 0 3.5rem;
+    background: var(--grey);
+    color: var(--grey-ink);
+  }
+
+  .md-grey__gallery {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .md-mount--grey {
+    padding: 0.7rem;
+    background: #f4f0e5;
+    box-shadow:
+      0 0 0 1px rgba(35, 33, 29, 0.2),
+      0 22px 34px -26px rgba(35, 33, 29, 0.6);
+  }
+
+  .md-columns--grey strong {
+    font-weight: 700;
+  }
+
+  /* Crib sheet */
+  .md-crib {
+    padding: 3.25rem 0 3.75rem;
+  }
+
+  .md-crib__head {
+    max-width: 44rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .md-crib__title {
+    margin: 0;
+    color: var(--moss);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+  }
+
+  .md-crib__grid {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .md-crib__card {
+    padding: 1.3rem 1.3rem 1.35rem;
+    background: var(--paper);
+    border: 1px solid rgba(47, 58, 42, 0.18);
+    border-top: 4px solid var(--sage);
+  }
+
+  .md-crib__card:nth-child(even) {
+    border-top-color: var(--gold);
+  }
+
+  .md-crib__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--sage);
+    border-radius: 999px;
+    color: var(--moss);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .md-crib__card:nth-child(even) .md-crib__num {
+    border-color: var(--gold);
+    background: var(--black);
+    color: var(--gold);
+  }
+
+  .md-crib__card h3 {
+    margin: 0.85rem 0 0.4rem;
+    color: var(--moss);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .md-crib__card p {
+    margin: 0;
+    color: #4b5641;
+    font-size: 0.9rem;
+    line-height: 1.66;
+  }
+
+  .md-crib__note {
+    padding: 1.35rem 1.35rem 1.4rem;
+    background: var(--black);
+    color: #e6dcc0;
+    border-top: 4px solid var(--lacquer);
+  }
+
+  .md-crib__note-label {
+    margin: 0 0 0.5rem;
+    color: var(--gold);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .md-crib__note p:last-child {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.68;
+  }
+
+  .md-close {
+    margin-top: 2.5rem;
+  }
+
+  .md-close p {
+    margin: 0 0 1.1rem;
+  }
+
+  /* Author */
+  .md-authorband {
+    padding: 2.5rem 0;
+    background: var(--moss);
+    color: var(--cream);
+  }
+
+  .md-authorband__inner {
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .md-authorband__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Poiret One', sans-serif;
+    font-size: 1.7rem;
+  }
+
+  .md-authorband__label {
+    margin: 0 0 0.4rem;
+    color: var(--gold);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .md-authorband h2 {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .md-authorband__role {
+    margin: 0.35rem 0 0.85rem;
+    color: var(--blush);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .md-authorband__bio {
+    margin: 0 0 0.9rem;
+    max-width: 40rem;
+    color: #e2dcc9;
+    font-size: 0.95rem;
+    line-height: 1.68;
+  }
+
+  .md-authorband__meta {
+    margin: 0;
+    color: #b9c2a8;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Next */
+  .md-next {
+    padding: 3rem 0 3.25rem;
+  }
+
+  .md-next__title {
+    margin: 0 0 1.5rem;
+    color: var(--moss);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+  }
+
+  .md-next__grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .md-next__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.35rem 1.35rem 1.25rem;
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .md-next__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 30px -24px rgba(17, 16, 14, 0.8);
+  }
+
+  .md-next__topic {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .md-next__card strong {
+    margin-top: 0.5rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.18;
+  }
+
+  .md-next__excerpt {
+    margin-top: 0.55rem;
+    color: #e2dac6;
+    font-size: 0.87rem;
+    line-height: 1.58;
+  }
+
+  .md-next__author {
+    margin-top: 0.85rem;
+    color: #cfc4a6;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .md-next__go {
+    margin-top: 0.7rem;
+    color: #fff8e6;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* Sources */
+  .md-sources {
+    padding: 2.5rem 0 3.5rem;
+    border-top: 1px solid rgba(47, 58, 42, 0.25);
+  }
+
+  .md-sources__title {
+    margin: 0 0 0.8rem;
+    color: var(--moss);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .md-sources__intro,
+  .md-sources__note {
+    max-width: 46rem;
+    margin: 0 0 1rem;
+    color: #4b5641;
+    font-size: 0.86rem;
+    line-height: 1.66;
+  }
+
+  .md-sources ol {
+    max-width: 52rem;
+    margin: 0 0 1rem;
+    padding-left: 1.15rem;
+    color: #4b5641;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .md-sources li {
+    margin-bottom: 0.55rem;
+    overflow-wrap: anywhere;
+  }
+
+  .md-sources li strong {
+    color: var(--moss);
+  }
+
+  .md-sources a {
+    color: var(--moss);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+  }
+
+  .md-sources a:hover {
+    color: var(--lacquer);
+  }
+
+  .md-sources__note {
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(47, 58, 42, 0.2);
+  }
+
+  .md-back {
+    display: inline-block;
+    color: var(--moss);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .md-back:hover {
+    color: var(--lacquer);
+  }
+
+  /* Responsive */
+  @media (min-width: 640px) {
+    .md-shell {
+      padding-inline: 2rem;
+    }
+
+    .md-top {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .md-top__n {
+      padding-inline: 2rem;
+    }
+
+    .md-top__d {
+      padding-inline: 2rem;
+    }
+
+    .md-head {
+      padding: 3.25rem 2rem 2.5rem;
+    }
+
+    .md-duel__side {
+      padding-inline: 2rem;
+    }
+
+    .md-test__row {
+      grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .md-test__key {
+      grid-column: auto;
+      padding: 1rem 0.95rem;
+      font-size: 0.62rem;
+    }
+
+    .md-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .md-gallery .md-card:nth-child(2) {
+      margin-top: 2.75rem;
+    }
+
+    .md-columns {
+      columns: 2;
+      column-gap: 2.75rem;
+    }
+
+    .md-columns p:first-child {
+      margin-top: 0;
+    }
+
+    .md-crib__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .md-crib__note {
+      grid-column: 1 / -1;
+    }
+
+    .md-next__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .md-duel {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .md-duel__side {
+      padding: 3.25rem clamp(2rem, 4.5vw, 4.25rem) 3.5rem;
+    }
+
+    .md-duel__vs {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.7rem;
+      height: 3.7rem;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--black);
+      box-shadow:
+        0 0 0 3px var(--gold),
+        0 14px 24px -12px rgba(0, 0, 0, 0.65);
+      font-family: 'Poiret One', sans-serif;
+      font-size: 1.25rem;
+      line-height: 1;
+      transform: translate(-50%, -50%);
+    }
+
+    .md-deco-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 3rem;
+    }
+
+    .md-deco-quote {
+      align-self: center;
+      margin: 0;
+    }
+
+    .md-deco-text--wide,
+    .md-deco-tags {
+      grid-column: 1 / -1;
+    }
+
+    .md-deco-text--wide {
+      columns: 2;
+      column-gap: 3rem;
+    }
+
+    .md-deco-text--wide p:first-child {
+      margin-top: 0;
+    }
+
+    .md-grey__gallery {
+      grid-template-columns: 0.9fr 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .md-mount--grey {
+      transform: rotate(-0.8deg);
+    }
+
+    .md-card:nth-child(even) .md-mount--grey {
+      transform: rotate(0.8deg);
+    }
+
+    .md-specimen {
+      padding: 4rem 0 4.25rem;
+    }
+
+    .md-grey {
+      padding: 4rem 0 4.25rem;
+    }
+
+    .md-testband {
+      padding: 4rem 0 4.25rem;
+    }
+
+    .md-authorband__inner {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .md-crib__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .md-next__card {
+      transition: none;
+    }
+  }
+</style>

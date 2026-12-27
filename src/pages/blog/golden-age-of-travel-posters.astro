@@ -1,0 +1,1682 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import {
+  BLOG_TITLE,
+  blogPostPath,
+  getArticle,
+  getBlogAsset,
+  getOtherArticles,
+  listArticleAssets,
+  type BlogSlug,
+} from '../../lib/blog';
+import { articleJsonLd, breadcrumbJsonLd } from '../../lib/seo';
+
+const slug: BlogSlug = 'golden-age-of-travel-posters';
+const article = getArticle(slug);
+const others = getOtherArticles(slug);
+const assets = listArticleAssets(slug);
+const canonical = new URL(blogPostPath(slug), SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: BLOG_TITLE, href: '/blog/' },
+  { name: article.cardTitle, href: blogPostPath(slug) },
+];
+
+const WORDS = 2395;
+
+const hero = getBlogAsset(slug, 'red-star-line');
+const klm = getBlogAsset(slug, 'klm-dc2');
+const enit = getBlogAsset(slug, 'enit-riviera');
+const tar = getBlogAsset(slug, 'trans-australian-railway');
+const lufthansa = getBlogAsset(slug, 'lufthansa-ju52');
+const panam = getBlogAsset(slug, 'panam-japan');
+
+const stops = [
+  { id: 'ocean', no: '01', year: 'c. 1920s', label: 'Ocean' },
+  { id: 'air', no: '02', year: '1935', label: 'Air' },
+  { id: 'riviera', no: '03', year: 'c. 1920', label: 'Riviera' },
+  { id: 'rail', no: '04', year: 'c. 1940', label: 'Rail' },
+  { id: 'sky', no: '05', year: '1936', label: 'Sky' },
+  { id: 'coda', no: '06', year: 'c. 1950s', label: 'Coda' },
+];
+
+const jsonLd = [
+  articleJsonLd(article, canonical, {
+    images: assets.map((asset) => asset.file),
+    wordCount: WORDS,
+  }),
+  breadcrumbJsonLd(crumbs),
+];
+---
+
+<BaseLayout
+  title={article.cardTitle}
+  description={article.excerpt}
+  canonical={canonical}
+  image={hero.file}
+  imageAlt={hero.alt}
+  type="article"
+  publishedTime={article.published}
+  authorName={article.author.name}
+  jsonLd={jsonLd}
+>
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap"
+  />
+
+  <div class="lv">
+    <!-- Masthead strip -->
+    <div class="lv-strip">
+      <div class="lv-wrap lv-strip__inner">
+        <span class="lv-strip__brand"><i aria-hidden="true"></i> The Departure Lounge</span>
+        <span class="lv-strip__mid">Field notes on travel advertising</span>
+        <span class="lv-strip__date">Friday 6 November 2026</span>
+      </div>
+    </div>
+
+    <article>
+      <!-- Hero -->
+      <header class="lv-wrap lv-hero">
+        <div class="lv-hero__copy">
+          <p class="lv-tags">
+            <span class="lv-tag">Travel &amp; Tourism</span>
+            <span class="lv-tags__meta">Essay · {article.readingMinutes} min read</span>
+          </p>
+          <h1 class="lv-title">
+            The <em>Golden Age</em> of Travel Posters
+          </h1>
+          <p class="lv-deck">
+            How rail, ocean liners and airlines turned tourism into geometric art — and taught the world
+            to travel with its eyes.
+          </p>
+          <div class="lv-byline">
+            <span class="lv-byline__avatar" aria-hidden="true">{article.author.initials}</span>
+            <div>
+              <p class="lv-byline__name">{article.author.name}</p>
+              <p class="lv-byline__role">{article.author.role} · {article.author.location}</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="lv-hero__plate">
+          <div class="lv-postcard lv-postcard--hero">
+            <img
+              src={hero.file}
+              alt={hero.alt}
+              width={hero.width}
+              height={hero.height}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <span class="lv-postmark" aria-hidden="true">
+              <span>Red Star Line</span>
+              <span>Antwerpen — Amerika</span>
+              <span>Passenger Dept.</span>
+            </span>
+          </div>
+          <figcaption class="lv-cap">
+            <span class="lv-cap__no">Plate 01 · Cover</span>
+            {hero.caption}
+          </figcaption>
+          <p class="lv-credit">
+            <span>{hero.credit}</span>
+            <span>
+              {hero.licenseUrl ? (
+                <a href={hero.licenseUrl} target="_blank" rel="noopener noreferrer">{hero.license}</a>
+              ) : (
+                hero.license
+              )}
+              {' · '}
+              <a href={hero.sourceUrl} target="_blank" rel="noopener noreferrer">{hero.source}</a>
+              {hero.recordUrl && (
+                <>
+                  {' · '}
+                  <a href={hero.recordUrl} target="_blank" rel="noopener noreferrer">Europeana record</a>
+                </>
+              )}
+            </span>
+          </p>
+        </figure>
+      </header>
+
+      <!-- Departure board -->
+      <nav class="lv-board" aria-label="Itinerary: stops in this essay">
+        <div class="lv-wrap">
+          <p class="lv-board__head">
+            <span>Departure board</span>
+            <span>Six stops · 1920s — 1950s</span>
+          </p>
+          <ol class="lv-board__grid">
+            {
+              stops.map((stop) => (
+                <li>
+                  <a href={`#${stop.id}`}>
+                    <span class="lv-board__no">{stop.no}</span>
+                    <span class="lv-board__year">{stop.year}</span>
+                    <span class="lv-board__label">{stop.label}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </nav>
+
+      <div class="lv-wrap lv-body">
+        <!-- Opening -->
+        <div class="lv-stop lv-stop--intro">
+          <div class="lv-stop__rail" aria-hidden="true">
+            <span class="lv-stop__no">→</span>
+            <span class="lv-stop__tag">Briefing</span>
+          </div>
+          <div class="lv-stop__content lv-intro">
+            <p class="lv-drop">
+              You are standing on a quay in Antwerp, sometime between the wars. The air smells of coal
+              smoke and wet rope. A black hull the length of a city block slides past the mole, and in
+              your coat pocket is a ticket that costs more than a month’s rent.
+            </p>
+            <p>
+              The poster pasted to the harbour wall makes you a promise it never puts in writing: that
+              the crossing is not a passage but an overture, that the sea is violet and the sky is
+              lacquered yellow, and that somewhere out there a continent is waiting to be stepped onto.
+              You fold the timetable away. Of course you do. That is what a good travel poster does —
+              it sells the journey twice, first as transport and then as a story you will tell for the
+              rest of your life.
+            </p>
+            <p>
+              The years we now call the golden age of travel posters, roughly the 1920s to the 1950s,
+              were not the first time resorts advertised themselves on paper. But they were the first
+              time the transport companies and tourist boards had both the money and the machinery to
+              turn the whole planet into a visual language. The old ornamental curves of Art Nouveau
+              belonged to a slower world; the new century wanted shapes that read from a moving tram.
+              So the poster learned to speak in diagonals, flat planes of unmodulated colour and type
+              cut so tight you could feel the wind on it.
+            </p>
+            <p>
+              I spent nine years planning routes for an airline before I started collecting timetables
+              and lithographs, and the thing I still can’t get over is how much the posters resemble a
+              well-written schedule. Everything is where it needs to be, nothing is wasted, and the
+              whole thing is pointing somewhere else. Come with me through six stops. You will want to
+              pack light.
+            </p>
+          </div>
+        </div>
+
+        <!-- 01 Ocean -->
+        <section id="ocean" class="lv-stop">
+          <div class="lv-stop__rail" aria-hidden="true">
+            <span class="lv-stop__no">01</span>
+            <span class="lv-stop__tag">Ocean</span>
+          </div>
+          <div class="lv-stop__content">
+            <p class="lv-stop__kicker">Stop 01 · The Atlantic crossing</p>
+            <h2>The liner as a stage set</h2>
+            <p class="lv-open">
+              Look again at Henri Cassiers’s poster for the Red Star Line at the top of this page. The
+              ship is not sailing, exactly; it is <em>entering</em>, like a tenor arriving downstage. Its
+              black hull carries the name <em>Finland</em> in small letters, as if the vessel were a
+              character with a part to play, and the waves break against it in violet parenthesis marks.
+            </p>
+            <p>
+              Cassiers was a painter and illustrator from Antwerp who understood that the emigrant and
+              the tourist want different things from the same ticket. The Red Star Line carried both:
+              from 1871 until the 1930s its steamers linked Antwerp with Philadelphia and New York, and
+              the poster’s hand-lettered “Antwerpen–Amerika” is aimed squarely at the second- and
+              third-class passenger who has saved for years. Yet what Cassiers shows is pure
+              first-night theatre. Two men in a rowing boat — one old, in a red coat, one young, in
+              orange — watch the liner pass, their little boat almost swallowed by the scale of it.
+            </p>
+            <p>
+              That boat is the trick. It gives you somewhere to stand inside the picture. You are not
+              looking at the ship from the dock; you are out on the water, close enough to feel the
+              swell. Cassiers framed the sea as a proscenium, and a decade later the Art Deco designers
+              would do the same thing with less paint and more ruler. The ocean liner never lost its
+              stage set. It just changed costume.
+            </p>
+          </div>
+        </section>
+
+        <!-- 02 Air -->
+        <section id="air" class="lv-stop">
+          <div class="lv-stop__rail" aria-hidden="true">
+            <span class="lv-stop__no">02</span>
+            <span class="lv-stop__tag">Air</span>
+          </div>
+          <div class="lv-stop__content">
+            <p class="lv-stop__kicker">Stop 02 · KLM’s cutaway aeroplane</p>
+            <h2>Proof you can see inside</h2>
+
+            <figure class="lv-spread__figure lv-figure lv-figure--right">
+              <div class="lv-postcard lv-postcard--tilt-r">
+                <img
+                  src={klm.file}
+                  alt={klm.alt}
+                  width={klm.width}
+                  height={klm.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="lv-cap">
+                <span class="lv-cap__no">Plate 02 · KLM, 1935</span>
+                {klm.caption}
+              </figcaption>
+              <p class="lv-credit">
+                <span>{klm.credit}</span>
+                <span>
+                  {klm.license}
+                  {' · '}
+                  <a href={klm.sourceUrl} target="_blank" rel="noopener noreferrer">{klm.source}</a>
+                </span>
+              </p>
+            </figure>
+
+            <p class="lv-open">
+              Flying in 1935 still needed an argument. The KLM poster for the Fokker–Douglas DC-2 does
+              not ask you to trust the aeroplane; it opens it up like a watch. The silver fuselage is
+              sliced lengthwise to show the flight deck, the little rows of passengers in blue and
+              yellow, and the luggage stowed in the tail. A KLM mechanic in a flat cap is already
+              climbing inside. Flying may have been daring, the cutaway says, but everything here is
+              accounted for.
+            </p>
+            <p>
+              Everything else is pure geometry. The aircraft banks on the diagonal from top left to
+              bottom right; below it the earth is reduced to a checkerwork of Dutch fields in two flat
+              blues, crossed by a pale strip that reads like a map in a spy film. There is no horizon,
+              no cloud, no haze — only the red band at the foot carrying the whole message in white
+              capitals: K.L.M. Royal Dutch Air Lines, Fokker–Douglas DC 2, to the Continent and the Far
+              East. “Far East” is the word that dates it. By the mid-1930s KLM’s DC-2s were opening the
+              long route to Batavia, and the poster wants you to see the aeroplane as a bridge between
+              a Dutch field and the other side of the map.
+            </p>
+            <p>
+              Note also the language. The poster is in English, aimed at a British or North American
+              traveller who might not otherwise think of Amsterdam as the gateway to Asia. In the golden
+              age, a national airline sold more than a ticket: it sold the idea that its country was
+              on the way to somewhere else. Geometry was the most economical way to say it.
+            </p>
+          </div>
+        </section>
+
+        <!-- 03 Riviera -->
+        <section id="riviera" class="lv-stop">
+          <div class="lv-stop__rail" aria-hidden="true">
+            <span class="lv-stop__no">03</span>
+            <span class="lv-stop__tag">Riviera</span>
+          </div>
+          <div class="lv-stop__content">
+            <p class="lv-stop__kicker">Stop 03 · ENIT and the Italian coast</p>
+            <h2>Italy, sold as evening light</h2>
+
+            <figure class="lv-figure lv-figure--left lv-figure--tall">
+              <div class="lv-postcard lv-postcard--tilt-l">
+                <img
+                  src={enit.file}
+                  alt={enit.alt}
+                  width={enit.width}
+                  height={enit.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="lv-cap">
+                <span class="lv-cap__no">Plate 03 · ENIT, c. 1920</span>
+                {enit.caption}
+              </figcaption>
+              <p class="lv-credit">
+                <span>{enit.credit}</span>
+                <span>
+                  <a href={enit.licenseUrl} target="_blank" rel="noopener noreferrer">{enit.license}</a>
+                  {' · '}
+                  <a href={enit.sourceUrl} target="_blank" rel="noopener noreferrer">{enit.source}</a>
+                </span>
+              </p>
+            </figure>
+
+            <p class="lv-open">
+              Not every golden-age poster is in a hurry. Mario Borgoni’s view for ENIT, Italy’s state
+              tourist department founded in 1919, slows the pulse at once. We are on a hillside above
+              Portofino, looking down through the dark blades of an agave and the tall candelabra of
+              its flower stalk. Below: a bay of deep blue water, a white ship at anchor, the pastel
+              patchwork of the village, and wooded headlands folding into the evening.
+            </p>
+            <p>
+              This is a poster about transport in which the transport has been hidden. The train and the
+              steamer that brought you are not invited into the frame. What is on offer is a vantage
+              point — the <em>belvedere</em>, that old Italian invention in which architecture is
+              designed around a view. Borgoni positions you in a garden and lets the landscape do the
+              talking. The lettering panel at the foot is as calm and even as a hotel sign, and the only
+              drama is the one nature provides: the deep pea-green of the leaves against the cobalt sea.
+            </p>
+            <p>
+              ENIT’s poster campaigns helped turn the Italian Riviera into a destination for a new
+              interwar middle class — a clientele that wanted scenery and modernity at the same time.
+              But there is an honest way to enjoy the image and still notice what it leaves out. The
+              agave itself is a plant that travelled from the Americas, like so many of the people who
+              built the Riviera’s hotels. The terrace is real; the emptiness is the advertisement. Next
+              to Cassiers’s theatre, Borgoni’s poster is a masterclass in the opposite approach: sell
+              the pause, not the speed.
+            </p>
+          </div>
+        </section>
+
+        <!-- 04 Rail -->
+        <section id="rail" class="lv-stop">
+          <div class="lv-stop__rail" aria-hidden="true">
+            <span class="lv-stop__no">04</span>
+            <span class="lv-stop__tag">Rail</span>
+          </div>
+          <div class="lv-stop__content">
+            <p class="lv-stop__kicker">Stop 04 · The Trans-Australian Railway</p>
+            <h2>The camel, the train and the map</h2>
+
+            <figure class="lv-figure lv-figure--wide">
+              <div class="lv-postcard lv-postcard--flat">
+                <img
+                  src={tar.file}
+                  alt={tar.alt}
+                  width={tar.width}
+                  height={tar.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="lv-cap">
+                <span class="lv-cap__no">Plate 04 · Commonwealth Railways, c. 1940</span>
+                {tar.caption}
+              </figcaption>
+              <p class="lv-credit">
+                <span>{tar.credit}</span>
+                <span>
+                  {tar.license}
+                  {' · '}
+                  <a href={tar.sourceUrl} target="_blank" rel="noopener noreferrer">{tar.source}</a>
+                </span>
+              </p>
+            </figure>
+
+            <p class="lv-open">
+              Now jump to the other side of the world, and to a poster that wears its geography on its
+              sleeve. The Trans-Australian Railway had opened in 1917, joining Port Augusta in South
+              Australia to Kalgoorlie in Western Australia and completing the rail link across the
+              continent. By the time Commonwealth Railways issued this poster, around 1940, the line
+              was a point of national pride: it crossed the Nullarbor Plain, it cut days off the journey
+              between Sydney and Perth, and it let a passenger stay in the same carriage while the
+              desert unrolled for nearly a thousand miles.
+            </p>
+            <p>
+              The design is a lesson in how to fit a whole continent onto one sheet. A cut-out white map
+              of Australia sits behind the action like a shadow play; in front of it a camel and rider
+              pick their way across an orange dune while a green locomotive marked “To Perth” hauls red
+              and cream carriages across the middle distance. The camel is the oldest transport in the
+              picture and the train is the newest, and both share the same sky. The title crashes across
+              the top at an angle — “Travel by TRANS-AUSTRALIAN RAILWAY”, with the T in coral red — and
+              the black band at the foot lands the sales pitch: “in Comfort — save Days — Across
+              Australia”.
+            </p>
+            <p>
+              It is worth remembering who actually opened up that desert. From the 1860s, cameleers and
+              their camels — many of them from Afghanistan and British India — carried supplies, mail and
+              the materials for the railway itself across the interior. By the 1940s the railway had
+              largely replaced them, and the poster could turn the camel into a picturesque emblem of
+              the old outback. The golden age of travel loved that kind of contrast: old and new,
+              camel and locomotive, desert and timetable. It made a practical schedule feel like an
+              invitation to the edge of the map.
+            </p>
+          </div>
+        </section>
+
+        <!-- 05 Sky -->
+        <section id="sky" class="lv-stop">
+          <div class="lv-stop__rail" aria-hidden="true">
+            <span class="lv-stop__no">05</span>
+            <span class="lv-stop__tag">Sky</span>
+          </div>
+          <div class="lv-stop__content">
+            <p class="lv-stop__kicker">Stop 05 · Lufthansa’s Junkers Ju 52</p>
+            <h2>The stagecoach gets a rival</h2>
+
+            <figure class="lv-figure lv-figure--right lv-figure--small">
+              <div class="lv-postcard lv-postcard--tilt-r">
+                <img
+                  src={lufthansa.file}
+                  alt={lufthansa.alt}
+                  width={lufthansa.width}
+                  height={lufthansa.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="lv-cap">
+                <span class="lv-cap__no">Plate 05 · Max Ullmann, 1936</span>
+                {lufthansa.caption}
+              </figcaption>
+              <p class="lv-credit">
+                <span>{lufthansa.credit}</span>
+                <span>
+                  {lufthansa.license}
+                  {' · '}
+                  <a href={lufthansa.sourceUrl} target="_blank" rel="noopener noreferrer">{lufthansa.source}</a>
+                </span>
+              </p>
+            </figure>
+
+            <p class="lv-open">
+              Max Ullmann’s poster for Deutsche Lufthansa stages the oldest joke in transport
+              advertising. Down below, a yellow stagecoach rattles along behind its horses, a relic of
+              the coaching inns. Up above, a Junkers Ju 52 — corrugated metal, three engines, the
+              workhorse of 1930s European aviation — banks across a sky the colour of wet slate. The
+              stagecoach is not simply old-fashioned; it is slow, dusty and earthbound. The aeroplane is
+              not just fast; it is above the argument.
+            </p>
+            <p>
+              In 1936 the Ju 52 had only been flying for a few years, and Lufthansa was already using it
+              to knit together a network that stretched from the North Sea to the Mediterranean. The
+              poster’s composition is as blunt as a timetable: two vehicles, one sky, one winner. But
+              look at the tail of the aircraft. The swastika is there, small but unmistakable, and it
+              pulls the whole picture into history. By 1936 the Nazi regime had made aviation one of its
+              favourite proofs of national renewal, and Lufthansa’s glamorous image was part of that
+              projection, whatever Ullmann intended.
+            </p>
+            <p>
+              I keep this poster in the same drawer as the others because it shows what the golden age
+              was, not just what we wish it had been. Travel advertising has always been close to
+              politics: airlines and railways are national flags with wings or wheels. The geometry of
+              speed is not innocent. It is beautiful, and it is persuasive, and it is worth learning to
+              read the small mark on the tail as well as the big word at the bottom.
+            </p>
+          </div>
+        </section>
+
+        <!-- Geometry of speed feature -->
+        <aside class="lv-fieldnote" aria-labelledby="geometry-heading">
+          <p class="lv-fieldnote__label">Field note · The geometry of speed</p>
+          <h2 id="geometry-heading">Three moves that make a poster move</h2>
+          <div class="lv-geo">
+            <div>
+              <span class="lv-geo__no">A</span>
+              <h3>The diagonal</h3>
+              <p>
+                A level horizon is calm; a tilted one is departure. The KLM aeroplane, the Australian
+                railway title, Ullmann’s banking Ju 52 — all of them lean. A diagonal gives the eye
+                somewhere to go and convinces it that something is already happening.
+              </p>
+            </div>
+            <div>
+              <span class="lv-geo__no">B</span>
+              <h3>The cutaway</h3>
+              <p>
+                Show the inside and the machine stops being frightening. KLM’s sliced fuselage is a
+                promise of order disguised as a technical drawing: passengers, crew, luggage, all in
+                their places. Reassurance, printed in flat colour.
+              </p>
+            </div>
+            <div>
+              <span class="lv-geo__no">C</span>
+              <h3>The flat plane</h3>
+              <p>
+                Violet sea. Turquoise sky. Orange dune. Unmodulated colour reads faster than shading
+                because the eye does not have to adjust. In the golden age, flatness was not a style;
+                it was a delivery system for desire.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 06 Coda -->
+        <section id="coda" class="lv-stop">
+          <div class="lv-stop__rail" aria-hidden="true">
+            <span class="lv-stop__no">06</span>
+            <span class="lv-stop__tag">Coda</span>
+          </div>
+          <div class="lv-stop__content">
+            <p class="lv-stop__kicker">Stop 06 · After the war</p>
+            <h2>Then the face takes over</h2>
+
+            <figure class="lv-figure lv-figure--right lv-figure--small">
+              <div class="lv-postcard lv-postcard--tilt-r">
+                <img
+                  src={panam.file}
+                  alt={panam.alt}
+                  width={panam.width}
+                  height={panam.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="lv-cap">
+                <span class="lv-cap__no">Plate 06 · Pan Am, c. 1950s</span>
+                {panam.caption}
+              </figcaption>
+              <p class="lv-credit">
+                <span>{panam.credit}</span>
+                <span>
+                  {panam.license}
+                  {' · '}
+                  <a href={panam.sourceUrl} target="_blank" rel="noopener noreferrer">{panam.source}</a>
+                </span>
+              </p>
+            </figure>
+
+            <p class="lv-open">
+              By the 1950s the machine had won. The ocean crossing had become routine, the jet age was
+              about to shrink the map again, and Pan Am could sell a route to Tokyo without showing a
+              single aircraft. It gives us a face instead: a smiling woman in a cream-and-rust kimono,
+              hair dressed with flowers, holding a tea bowl against a flat sea-green ground. “Japan
+              via Pan Am,” says the thin outlined lettering, and the whole poster is a lesson in
+              hospitality.
+            </p>
+            <p>
+              After the war, the romance of speed gave way to the romance of welcome — and also to the
+              camera. Offset lithography and colour photography let airlines print glossy photographs of
+              beaches and hostesses far more cheaply than drawn lithographs. What the poster sold now
+              was not the vehicle but the person you would meet, or the person you might become.
+            </p>
+            <p>
+              It is a charming image, and a revealing one. The woman is not a traveller; she is the
+              destination, arranged for an American passenger’s comfort. The kimono, the tea bowl and
+              the smile are chosen signs of a country that had been at war with the United States a
+              decade earlier and was now being repackaged as a gracious host. The golden age did not end
+              when the artwork got worse. It ended when the story changed from “look how far you can
+              go” to “look how you will be received”. Both stories are still with us, every time an
+              airline advertises a smile.
+            </p>
+          </div>
+        </section>
+
+        <!-- Checklist -->
+        <aside class="lv-checklist" aria-labelledby="checklist-heading">
+          <p class="lv-checklist__label">Read it like a route planner</p>
+          <h2 id="checklist-heading">Five stops for your next poster</h2>
+          <ol>
+            <li>
+              <div>
+                <h3>Who is invited aboard?</h3>
+                <p>An emigrant with a trunk, a honeymooning couple, a businessman with a briefcase. The same ship can carry all three, but the poster usually picks one and shows you their seat.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Where does the poster put you?</h3>
+                <p>In Cassiers’s rowing boat, on Borgoni’s hillside terrace, on the dune beside the cameleer. Find your standing point — it tells you what kind of traveller the artist wants you to be.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>What has been removed?</h3>
+                <p>Weather, seasickness, customs queues, colonised places, the people who do the work. Every travel image is edited. The gaps are as eloquent as the highlights.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>How does the type move?</h3>
+                <p>Level type feels steady and official; tilted type feels like speed; condensed capitals feel like a timetable. Read the lettering as a score for the eye.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Who printed it, and for whom?</h3>
+                <p>Look for the printer, the language and the route named in the small print. A poster in English for the “Far East”, a Viennese booking imprint on a Belgian liner: the credit lines are the route map of the advertising business.</p>
+              </div>
+            </li>
+          </ol>
+        </aside>
+
+        <!-- Author -->
+        <section class="lv-author" aria-label="About the author">
+          <span class="lv-author__avatar" aria-hidden="true">{article.author.initials}</span>
+          <div>
+            <p class="lv-author__label">Written by</p>
+            <h2>{article.author.name}</h2>
+            <p class="lv-author__role">{article.author.role} · {article.author.location}</p>
+            <p class="lv-author__bio">{article.author.bio}</p>
+            <p class="lv-author__meta">Filed from Rotterdam · 6 November 2026 · {article.readingMinutes} min read</p>
+          </div>
+        </section>
+
+        <!-- Next departures -->
+        <section class="lv-next" aria-labelledby="next-heading">
+          <p class="lv-next__label">The Journal · Issue 01</p>
+          <h2 id="next-heading">Next departures</h2>
+          <div class="lv-next__grid">
+            {
+              others.map((other) => (
+                <a
+                  href={blogPostPath(other.slug)}
+                  class="lv-next__card"
+                  style={`border-top-color:${other.tone.accent}`}
+                >
+                  <span class="lv-next__topic">{other.topic}</span>
+                  <strong>{other.cardTitle}</strong>
+                  <span class="lv-next__excerpt">{other.excerpt}</span>
+                  <span class="lv-next__author">{other.author.name} · {other.readingMinutes} min</span>
+                  <span class="lv-next__go">Read the essay →</span>
+                </a>
+              ))
+            }
+          </div>
+        </section>
+
+        <!-- Sources -->
+        <section class="lv-sources" aria-labelledby="sources-heading">
+          <p class="lv-sources__label">Plates &amp; credits</p>
+          <h2 id="sources-heading">Sources for this essay</h2>
+          <p class="lv-sources__intro">
+            All six posters were fetched through public APIs — Europeana Record API and Wikimedia
+            Commons — verified and locally optimised. Click through to each record for the full
+            catalogue entry and licence.
+          </p>
+          <ol>
+            {
+              assets.map((asset) => (
+                <li>
+                  <strong>{asset.artist}</strong>, <em>{asset.title}</em> ({asset.date}). {asset.institution}.
+                  {' '}
+                  {asset.licenseUrl ? (
+                    <a href={asset.licenseUrl} target="_blank" rel="noopener noreferrer">{asset.license}</a>
+                  ) : (
+                    asset.license
+                  )}
+                  {' · '}
+                  <a href={asset.sourceUrl} target="_blank" rel="noopener noreferrer">{asset.source}</a>
+                  {asset.recordUrl && (
+                    <>
+                      {' · '}
+                      <a href={asset.recordUrl} target="_blank" rel="noopener noreferrer">Europeana record</a>
+                    </>
+                  )}
+                </li>
+              ))
+            }
+          </ol>
+          <p class="lv-sources__note">
+            Attribution note: <em>La Riviera italienne</em> by Mario Borgoni is reproduced under
+            CC BY 2.0, digitised by Flickr user trialsanderrors via Wikimedia Commons. Colour in
+            digitised posters reflects the source image; public domain status can vary by jurisdiction.
+          </p>
+          <a class="lv-back" href="/blog/">← Back to {BLOG_TITLE}</a>
+        </section>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .lv {
+    --navy: #0e2238;
+    --navy-2: #16304d;
+    --coral: #e4572e;
+    --gold: #f2b544;
+    --cream: #f6efe2;
+    --paper: #fcf7ee;
+    --ink: #16202c;
+    --muted: #56606c;
+    --line: #d7c9b3;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size: 18px;
+    line-height: 1.72;
+    overflow-x: clip;
+  }
+
+  .lv a {
+    color: inherit;
+  }
+
+  .lv-wrap {
+    margin-inline: auto;
+    max-width: 1160px;
+    padding-inline: 1.25rem;
+    width: 100%;
+  }
+
+  /* Strip */
+  .lv-strip {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .lv-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.5rem;
+    justify-content: space-between;
+    padding-block: 0.7rem;
+  }
+
+  .lv-strip__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  .lv-strip__brand i {
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--coral);
+  }
+
+  .lv-strip__date {
+    color: var(--gold);
+  }
+
+  /* Hero */
+  .lv-hero {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 2.5rem 3rem;
+    align-items: center;
+  }
+
+  .lv-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+    margin: 0 0 1.4rem;
+  }
+
+  .lv-tag {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .lv-tags__meta {
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .lv-title {
+    margin: 0;
+    color: var(--navy);
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: clamp(2.9rem, 7.6vw, 5.7rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 0.94;
+    text-transform: uppercase;
+  }
+
+  .lv-title em {
+    display: inline-block;
+    margin-block: 0.06em;
+    padding: 0 0.12em;
+    background: var(--coral);
+    color: #fffaf1;
+    font-style: normal;
+    line-height: 1.02;
+    transform: rotate(-1.2deg);
+  }
+
+  .lv-deck {
+    margin: 1.5rem 0 0;
+    max-width: 33rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--gold);
+    color: var(--muted);
+    font-size: 1.18rem;
+    line-height: 1.55;
+  }
+
+  .lv-byline {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.7rem;
+  }
+
+  .lv-byline__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .lv-byline__name {
+    margin: 0;
+    color: var(--navy);
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .lv-byline__role {
+    margin: 0.1rem 0 0;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Postcards */
+  .lv-hero__plate {
+    margin: 0;
+  }
+
+  .lv-postcard {
+    position: relative;
+    padding: 0.7rem;
+    background: #fffdf8;
+    box-shadow:
+      0 26px 44px -26px rgba(14, 34, 56, 0.55),
+      0 2px 0 rgba(14, 34, 56, 0.08);
+  }
+
+  .lv-postcard img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .lv-postcard--hero {
+    max-width: 25rem;
+    margin-inline: auto;
+    padding: 0.85rem;
+    transform: rotate(2.2deg);
+  }
+
+  .lv-postcard--tilt-r {
+    transform: rotate(1.8deg);
+  }
+
+  .lv-postcard--tilt-l {
+    transform: rotate(-1.8deg);
+  }
+
+  .lv-postcard--flat {
+    padding: 0.85rem;
+  }
+
+  .lv-postmark {
+    position: absolute;
+    right: -0.6rem;
+    top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    width: 6.4rem;
+    height: 6.4rem;
+    border: 2px solid var(--coral);
+    border-radius: 999px;
+    background: color-mix(in srgb, #fffdf8 82%, transparent);
+    color: var(--coral);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.46rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+    text-align: center;
+    text-transform: uppercase;
+    transform: rotate(11deg);
+  }
+
+  .lv-postmark span:nth-child(2) {
+    padding-block: 0.15rem;
+    border-block: 1px solid var(--coral);
+  }
+
+  .lv-cap {
+    margin-top: 1.15rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.62;
+  }
+
+  .lv-cap__no {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--coral);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .lv-credit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0.7rem 0 0;
+    padding-top: 0.6rem;
+    border-top: 1px dotted var(--line);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .lv-credit a,
+  .lv-sources a {
+    color: var(--navy);
+    text-decoration: underline;
+    text-decoration-color: var(--coral);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .lv-credit a:hover,
+  .lv-sources a:hover {
+    color: var(--coral);
+  }
+
+  /* Departure board */
+  .lv-board {
+    background: var(--navy);
+    color: var(--cream);
+    border-block: 4px solid var(--gold);
+  }
+
+  .lv-board__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0.9rem 0 0.2rem;
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .lv-board__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lv-board__grid a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.05rem 0.55rem;
+    padding: 0.85rem 0.7rem;
+    border-top: 1px solid rgba(242, 181, 68, 0.22);
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+
+  .lv-board__grid a:hover {
+    background: var(--navy-2);
+  }
+
+  .lv-board__no {
+    grid-row: span 2;
+    color: var(--coral);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    padding-top: 0.15rem;
+  }
+
+  .lv-board__year {
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .lv-board__label {
+    color: var(--cream);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  /* Body + stops */
+  .lv-body {
+    padding-top: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .lv-stop {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 2.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .lv-stop--intro {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .lv-stop__rail {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .lv-stop__no {
+    color: var(--coral);
+    font-family: 'Oswald', sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  .lv-stop__tag {
+    color: var(--navy);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .lv-stop__kicker {
+    margin: 0 0 0.4rem;
+    color: var(--coral);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .lv-stop h2,
+  .lv-fieldnote h2,
+  .lv-checklist h2,
+  .lv-next h2,
+  .lv-sources h2,
+  .lv-author h2 {
+    margin: 0 0 1.1rem;
+    color: var(--navy);
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.06;
+    text-transform: uppercase;
+  }
+
+  .lv-stop__content p {
+    margin: 0 0 1.05rem;
+  }
+
+  .lv-stop__content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .lv-stop__content em {
+    font-style: italic;
+  }
+
+  .lv-open::first-letter {
+    float: left;
+    margin: 0.08em 0.12em 0 0;
+    color: var(--coral);
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.4em;
+    font-weight: 600;
+    line-height: 0.8;
+  }
+
+  .lv-intro p {
+    margin: 0 0 1.05rem;
+    font-size: 1.06rem;
+  }
+
+  .lv-drop {
+    color: var(--navy);
+    font-size: 1.28rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* Figures */
+  .lv-figure {
+    margin: 0 0 1.8rem;
+  }
+
+  .lv-figure--small,
+  .lv-figure--tall,
+  .lv-figure--left,
+  .lv-figure--right {
+    max-width: 27rem;
+  }
+
+  .lv-figure--wide {
+    margin-inline: auto;
+    max-width: 40rem;
+    margin-bottom: 2rem;
+  }
+
+  .lv-figure figcaption,
+  .lv-figure .lv-credit {
+    max-width: 30rem;
+  }
+
+  /* Feature: geometry of speed */
+  .lv-fieldnote {
+    margin-block: 1.5rem 0.5rem;
+    padding: 2rem 1.4rem;
+    background: var(--navy);
+    color: var(--cream);
+    border-top: 4px solid var(--coral);
+  }
+
+  .lv-fieldnote__label,
+  .lv-checklist__label,
+  .lv-next__label,
+  .lv-sources__label,
+  .lv-author__label {
+    margin: 0 0 0.5rem;
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .lv-fieldnote h2 {
+    color: var(--cream);
+    margin-bottom: 1.6rem;
+  }
+
+  .lv-geo {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .lv-geo__no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+  }
+
+  .lv-geo h3 {
+    margin: 0.7rem 0 0.45rem;
+    color: var(--cream);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .lv-geo p {
+    margin: 0;
+    color: #d5dbe2;
+    font-size: 0.94rem;
+    line-height: 1.66;
+  }
+
+  /* Checklist */
+  .lv-checklist {
+    margin-block: 1.5rem 0.5rem;
+    padding: 2rem 1.4rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+  }
+
+  .lv-checklist__label {
+    color: var(--coral);
+  }
+
+  .lv-checklist ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: lv-check;
+  }
+
+  .lv-checklist li {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    padding: 1.05rem 0;
+    border-top: 1px dashed var(--line);
+    counter-increment: lv-check;
+  }
+
+  .lv-checklist li::before {
+    content: '✓';
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-top: 0.15rem;
+    border: 2px solid var(--navy);
+    color: var(--coral);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .lv-checklist h3 {
+    margin: 0 0 0.25rem;
+    color: var(--navy);
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .lv-checklist p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.62;
+  }
+
+  /* Author */
+  .lv-author {
+    display: grid;
+    gap: 1.1rem;
+    margin-block: 1.5rem 0.5rem;
+    padding: 1.8rem 1.4rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+
+  .lv-author__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 999px;
+    background: var(--coral);
+    color: #fffaf1;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .lv-author__label {
+    color: var(--coral);
+  }
+
+  .lv-author h2 {
+    margin-bottom: 0.2rem;
+    font-size: 1.9rem;
+  }
+
+  .lv-author__role {
+    margin: 0 0 0.8rem;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .lv-author__bio {
+    margin: 0 0 0.9rem;
+    font-size: 0.96rem;
+    line-height: 1.68;
+  }
+
+  .lv-author__meta {
+    margin: 0;
+    padding-top: 0.7rem;
+    border-top: 1px dotted var(--line);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Next departures */
+  .lv-next {
+    margin-block: 1.5rem 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .lv-next__label {
+    color: var(--coral);
+  }
+
+  .lv-next__grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .lv-next__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.2rem 1.2rem 1.1rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--coral);
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .lv-next__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 28px -24px rgba(14, 34, 56, 0.6);
+  }
+
+  .lv-next__topic {
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .lv-next__card strong {
+    margin-top: 0.45rem;
+    color: var(--navy);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .lv-next__excerpt {
+    margin-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.58;
+  }
+
+  .lv-next__author {
+    margin-top: 0.8rem;
+    color: var(--navy);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .lv-next__go {
+    margin-top: 0.75rem;
+    color: var(--coral);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Sources */
+  .lv-sources {
+    margin-top: 2.5rem;
+    padding: 1.8rem 1.4rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+
+  .lv-sources__label {
+    color: var(--coral);
+  }
+
+  .lv-sources h2 {
+    font-size: 1.7rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .lv-sources__intro,
+  .lv-sources__note {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.65;
+  }
+
+  .lv-sources ol {
+    margin: 0 0 1rem;
+    padding-left: 1.15rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .lv-sources li {
+    margin-bottom: 0.55rem;
+    overflow-wrap: anywhere;
+  }
+
+  .lv-sources li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .lv-sources__note {
+    padding-top: 0.9rem;
+    border-top: 1px dotted var(--line);
+  }
+
+  .lv-back {
+    display: inline-block;
+    color: var(--navy);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .lv-back:hover {
+    color: var(--coral);
+  }
+
+  /* Responsive */
+  @media (min-width: 640px) {
+    .lv-wrap {
+      padding-inline: 2rem;
+    }
+
+    .lv-board__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lv-geo {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .lv-next__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .lv-hero {
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 3.5rem;
+      padding-block: 3.25rem 3.75rem;
+    }
+
+    .lv-board__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .lv-board__grid li + li a {
+      border-left: 1px solid rgba(242, 181, 68, 0.22);
+    }
+
+    .lv-stop {
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+      gap: 2rem;
+      padding-block: 3.25rem;
+    }
+
+    .lv-stop__rail {
+      position: relative;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+      padding-top: 0.15rem;
+    }
+
+    .lv-stop__rail::after {
+      content: '';
+      position: absolute;
+      left: 26px;
+      top: 3.2rem;
+      bottom: -3.25rem;
+      width: 1px;
+      background: repeating-linear-gradient(to bottom, var(--line) 0 5px, transparent 5px 11px);
+    }
+
+    .lv-stop:last-of-type .lv-stop__rail::after,
+    .lv-stop--intro .lv-stop__rail::after {
+      display: none;
+    }
+
+    .lv-stop--intro .lv-stop__rail {
+      padding-top: 0.4rem;
+    }
+
+    .lv-stop__no {
+      font-size: 3.2rem;
+    }
+
+    .lv-stop__tag {
+      padding-left: 0.15rem;
+      color: var(--muted);
+    }
+
+    .lv-stop__content {
+      max-width: 44rem;
+    }
+
+    .lv-figure--right {
+      float: right;
+      margin: 0.4rem 0 1.3rem 2.2rem;
+      width: 16.5rem;
+    }
+
+    .lv-figure--left {
+      float: left;
+      margin: 0.4rem 2.2rem 1.3rem 0;
+      width: 15.5rem;
+    }
+
+    .lv-figure--small.lv-figure--right {
+      width: 15.5rem;
+    }
+
+    .lv-figure--tall.lv-figure--left {
+      width: 15rem;
+    }
+
+    .lv-fieldnote,
+    .lv-checklist,
+    .lv-author,
+    .lv-sources {
+      margin-left: 10.5rem;
+    }
+
+    .lv-next {
+      margin-left: 10.5rem;
+    }
+
+    .lv-fieldnote {
+      padding: 2.5rem 2.25rem;
+    }
+
+    .lv-checklist {
+      padding: 2.25rem 2.25rem;
+    }
+
+    .lv-author {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.6rem;
+      padding: 2rem 2.25rem;
+    }
+
+    .lv-sources {
+      padding: 2rem 2.25rem;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .lv-figure--wide,
+    .lv-figure--left,
+    .lv-figure--right,
+    .lv-figure--small,
+    .lv-figure--tall {
+      float: none;
+      margin-inline: auto;
+      width: auto;
+    }
+
+    .lv-figure .lv-postcard {
+      max-width: 24rem;
+      margin-inline: auto;
+    }
+
+    .lv-figure figcaption,
+    .lv-figure .lv-credit {
+      margin-inline: auto;
+    }
+
+    .lv-postmark {
+      right: 0.4rem;
+      width: 5.2rem;
+      height: 5.2rem;
+      font-size: 0.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lv-board__grid a,
+    .lv-next__card {
+      transition: none;
+    }
+  }
+</style>

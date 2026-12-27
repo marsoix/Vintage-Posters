@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from '../components/gallery/Gallery';
+import CollectionCard from '../components/CollectionCard.astro';
+import { SITE } from '../config/site';
+import { getArchiveStats, getTagsInUse, posters } from '../lib/posters';
+import { getCollections, getCollectionsByKind } from '../lib/collections';
+import { BLOG_ARTICLES, blogPostPath, getHeroAsset } from '../lib/blog';
+import { websiteJsonLd, breadcrumbJsonLd } from '../lib/seo';
+
+const stats = getArchiveStats();
+const collections = getCollections().slice(0, 6);
+const tagCollections = getCollectionsByKind('tag');
+const tagsInUse = getTagsInUse();
+
+const heroItems = posters.slice(0, 3);
+
+const heroClasses = [
+  'left-0 top-10 z-20 w-[56%] -rotate-6',
+  'right-0 top-0 z-10 w-[52%] rotate-3',
+  'bottom-0 left-[20%] z-30 w-[58%] rotate-1',
+];
+---
+
+<BaseLayout
+  title={SITE.name}
+  description={SITE.description}
+  image={posters[0]?.thumbnail ?? SITE.ogImage}
+  jsonLd={[
+    websiteJsonLd(),
+    breadcrumbJsonLd([{ name: 'Home', href: '/' }]),
+  ]}
+>
+  <section class="relative overflow-hidden border-b border-line">
+    <div
+      class="mx-auto grid max-w-[1440px] gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-20"
+    >
+      <div class="animate-rise">
+        <p class="eyebrow flex items-center gap-3">
+          <span class="h-px w-8 bg-accent"></span>
+          {SITE.copy.heroEyebrow}
+        </p>
+        <h1 class="display-title mt-6 max-w-3xl text-[clamp(3rem,8vw,6.5rem)]">
+          {SITE.copy.heroTitleBefore} <span class="italic text-accent">{SITE.copy.heroTitleAccent}</span>
+          {SITE.copy.heroTitleAfter}
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          {SITE.description}
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#gallery" class="btn btn-primary">{SITE.copy.heroPrimaryCta}</a>
+          <a href="/collections/" class="btn">{SITE.copy.heroSecondaryCta}</a>
+        </div>
+        <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-5">
+          <div>
+            <dt class="eyebrow">{SITE.copy.statWorks}</dt>
+            <dd class="mt-1 font-display text-3xl font-medium">{stats.total}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">{SITE.copy.statCountries}</dt>
+            <dd class="mt-1 font-display text-3xl font-medium">{stats.countries}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">{SITE.copy.statYears}</dt>
+            <dd class="mt-1 font-display text-xl font-medium leading-tight sm:text-2xl">{stats.yearRange}</dd>
+          </div>
+        </dl>
+      </div>
+
+      {
+        heroItems.length > 0 && (
+          <div class="relative mx-auto hidden h-[34rem] w-full max-w-md lg:block" aria-hidden="true">
+            {heroItems.map((item, index) => (
+              <figure class:list={['paper-note absolute p-2.5', heroClasses[index]]}>
+                <img
+                  src={item.thumbnail}
+                  alt=""
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  class="w-full"
+                />
+                <figcaption class="px-1 pt-2 font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+                  {item.title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    {
+      tagCollections.length > 0 && (
+        <div class="border-t border-line bg-surface/30">
+          <div class="mx-auto flex max-w-[1440px] items-center gap-4 overflow-x-auto px-5 py-3 sm:px-8">
+            <span class="eyebrow shrink-0">{SITE.copy.popularLabel}</span>
+            {tagCollections.slice(0, 10).map((collection) => (
+              <a href={`/collections/${collection.slug}/`} class="chip shrink-0">
+                {collection.title}
+                <span class="text-muted">{collection.items.length}</span>
+              </a>
+            ))}
+            <a
+              href="/collections/"
+              class="ml-auto shrink-0 font-mono text-[9px] uppercase tracking-[0.14em] text-muted underline underline-offset-4 transition-colors hover:text-accent"
+            >
+              {SITE.copy.allCollections}
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </section>
+
+  <section id="gallery" class="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-14 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">{SITE.copy.galleryEyebrow}</p>
+        <h2 class="mt-2 font-display text-4xl font-medium tracking-tight sm:text-5xl">{SITE.copy.galleryTitle}</h2>
+      </div>
+      <p class="max-w-sm text-sm leading-relaxed text-muted">
+        {SITE.copy.galleryIntro}
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <Gallery
+        client:visible
+        items={posters}
+        ui={SITE.ui}
+        siteUrl={SITE.url}
+        itemsPerPage={SITE.itemsPerPage}
+      />
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-surface/30">
+    <div class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">{SITE.copy.collectionsEyebrow}</p>
+          <h2 class="mt-2 font-display text-4xl font-medium tracking-tight sm:text-5xl">{SITE.copy.collectionsTitle}</h2>
+        </div>
+        <a href="/collections/" class="btn">{SITE.copy.allCollections}</a>
+      </div>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {collections.map((collection) => <CollectionCard collection={collection} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="journal" class="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-14 sm:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">{SITE.copy.blogEyebrow}</p>
+        <h2 class="mt-2 max-w-2xl font-display text-4xl font-medium tracking-tight sm:text-5xl">
+          {SITE.copy.blogTitle}
+        </h2>
+      </div>
+      <a href="/blog/" class="btn">{SITE.copy.blogAllLabel}</a>
+    </div>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{SITE.copy.blogIntro}</p>
+
+    <div class="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      {
+        BLOG_ARTICLES.map((article) => {
+          const hero = getHeroAsset(article);
+          return (
+            <a
+              href={blogPostPath(article.slug)}
+              class="group flex flex-col bg-paper p-5 transition-colors hover:bg-surface"
+            >
+              <div class="flex items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                <span>No. {String(article.order).padStart(2, '0')} · {article.topic}</span>
+                <span>{article.readingMinutes} min</span>
+              </div>
+              <div
+                class="relative mt-4 flex aspect-[4/3] items-center justify-center overflow-hidden p-4"
+                style={`background:${article.tone.soft}; border-top: 3px solid ${article.tone.accent}`}
+              >
+                <img
+                  src={hero.file}
+                  alt={hero.alt}
+                  width={hero.width}
+                  height={hero.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="max-h-full w-auto max-w-full object-contain shadow-[0_16px_28px_-16px_rgba(0,0,0,0.55)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:-rotate-1"
+                />
+              </div>
+              <h3 class="mt-4 font-display text-xl font-medium leading-snug tracking-tight text-ink transition-colors group-hover:text-accent">
+                {article.cardTitle}
+              </h3>
+              <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{article.excerpt}</p>
+              <div class="mt-auto flex items-center gap-3 pt-5">
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-[9px] font-medium tracking-[0.08em]"
+                  style={`background:${article.tone.accent}; color:${article.tone.onAccent}`}
+                  aria-hidden="true"
+                >
+                  {article.author.initials}
+                </span>
+                <span class="min-w-0">
+                  <span class="block truncate text-xs font-semibold text-ink">{article.author.name}</span>
+                  <span class="block truncate font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
+                    {article.author.role}
+                  </span>
+                </span>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8">
+    <div class="grid gap-8 border border-line p-6 md:grid-cols-[1fr_1.3fr] md:p-10">
+      <div>
+        <p class="eyebrow">{SITE.copy.aboutEyebrow}</p>
+        <h2 class="mt-2 max-w-sm font-display text-3xl font-medium leading-tight tracking-tight">
+          {SITE.copy.aboutTitle}
+        </h2>
+      </div>
+      <div class="prose-archive max-w-2xl text-sm">
+        <p>
+          This archive is built from open cultural-heritage metadata and images. It is designed to be
+          cloned: change one site configuration file and the dataset, and the same structure can hold
+          museum photography, botanical plates, railway posters or any other visual collection.
+        </p>
+        <p>
+          Every record keeps a link to its source institution, its exact license and related works, so
+          the archive remains useful for research as well as browsing. No accounts, no tracking, no
+          backend.
+        </p>
+        <p class="pt-1 text-xs">
+          <span class="font-mono uppercase tracking-[0.12em] text-muted">
+            {tagsInUse.length} categories · {stats.eras} eras · {stats.providers} institutions
+          </span>
+        </p>
+        <a href="/about/" class="mt-4 inline-flex font-mono text-[10px] uppercase tracking-[0.14em]">
+          {SITE.copy.readMore} →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

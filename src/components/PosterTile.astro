@@ -1,0 +1,31 @@
+---
+import type { Poster } from '../types/poster';
+import { posterPath } from '../lib/format';
+
+interface Props {
+  item: Poster;
+}
+
+const { item } = Astro.props;
+const href = posterPath(item.id);
+---
+
+<figure class="poster-frame group p-2.5">
+  <a href={href} class="block overflow-hidden bg-paper-deep">
+    <img
+      src={item.thumbnail}
+      alt={`${item.title}${item.year ? `, ${item.year}` : ''}${item.country ? `, ${item.country}` : ''} — vintage poster`}
+      loading="lazy"
+      decoding="async"
+      class="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+    />
+  </a>
+  <figcaption class="px-1 pb-1 pt-3">
+    <a href={href} class="font-display text-base font-medium leading-snug transition-colors hover:text-accent">
+      {item.title}
+    </a>
+    <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+      {item.year ?? 'Undated'} · {item.country}
+    </p>
+  </figcaption>
+</figure>

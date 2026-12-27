@@ -1,0 +1,913 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../config/site';
+import {
+  BLOG_ARTICLES,
+  BLOG_DESCRIPTION,
+  BLOG_TITLE,
+  blogPostPath,
+  getArticleSources,
+  getHeroAsset,
+  listArticleAssets,
+  type BlogSlug,
+} from '../../lib/blog';
+import { blogIndexJsonLd, breadcrumbJsonLd } from '../../lib/seo';
+
+const canonical = new URL('/blog/', SITE.url).toString();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: BLOG_TITLE, href: '/blog/' },
+];
+
+const posts = BLOG_ARTICLES.map((article) => ({
+  article,
+  hero: getHeroAsset(article),
+  href: blogPostPath(article.slug),
+  url: new URL(blogPostPath(article.slug), SITE.url).toString(),
+}));
+
+const totalPlates = BLOG_ARTICLES.reduce(
+  (sum, article) => sum + listArticleAssets(article.slug).length,
+  0,
+);
+const sources = Array.from(new Set(BLOG_ARTICLES.flatMap((article) => getArticleSources(article.slug))));
+
+const highlights: Record<BlogSlug, string[]> = {
+  'golden-age-of-travel-posters': [
+    'The ocean liner as a stage set',
+    'Cutaway aeroplanes and the geometry of speed',
+    'The camel, the map and the timetable',
+  ],
+  'art-deco-vs-art-nouveau-posters': [
+    'The 60-second eye test',
+    'Two Muchas, one Toorop — and a Cunard liner',
+    'The grey zone: Vienna 1904 and 1930s Japan',
+  ],
+  'mid-century-modern-swiss-style-posters': [
+    'Two languages: illustration vs. typography',
+    'Anatomy of a Müller-Brockmann classic (as a diagram)',
+    'What the grid cannot fix',
+  ],
+  'lithography-early-advertising-art': [
+    'Grease, water and a slab of Solnhofen stone',
+    'Chéret’s fireworks, Lautrec’s silhouettes',
+    'How to read a lithograph in the print room',
+  ],
+};
+
+const jsonLd = [
+  blogIndexJsonLd(
+    canonical,
+    posts.map(({ article, url, hero }) => ({ article, url, image: hero.file })),
+  ),
+  breadcrumbJsonLd(crumbs),
+];
+---
+
+<BaseLayout
+  title={`${BLOG_TITLE} — Essays on vintage posters`}
+  description={BLOG_DESCRIPTION}
+  canonical={canonical}
+  image={posts[0].hero.file}
+  imageAlt={posts[0].hero.alt}
+  jsonLd={jsonLd}
+>
+  <div class="journal">
+    <section class="journal-masthead">
+      <div class="journal-shell">
+        <Breadcrumbs items={crumbs} />
+
+        <div class="journal-hero">
+          <div class="journal-hero__copy">
+            <p class="journal-kicker">
+              <span>{BLOG_TITLE} · Issue 01</span>
+              <span>November — December 2026</span>
+            </p>
+            <h1 class="journal-title">
+              Four writers.<br />
+              <em>Four ways</em> to look at a poster.
+            </h1>
+            <p class="journal-lede">
+              Most poster histories are told in one voice. This one is told in four. Each issue of the
+              Journal hands a different corner of poster history to a different writer — a route planner,
+              a curator, a typographer, a printmaker — and gives each of them their own page to design.
+            </p>
+            <dl class="journal-stats">
+              <div>
+                <dt>Essays</dt>
+                <dd>04</dd>
+              </div>
+              <div>
+                <dt>Plates</dt>
+                <dd>{totalPlates}</dd>
+              </div>
+              <div>
+                <dt>Open collections</dt>
+                <dd>{sources.length}</dd>
+              </div>
+              <div>
+                <dt>Published</dt>
+                <dd class="journal-stats__small">Nov — Dec 2026</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="journal-stack" aria-hidden="true">
+            {
+              posts.map(({ article, hero }, index) => (
+                <figure
+                  class={`journal-stack__card journal-stack__card--${index + 1}`}
+                  style={`--tint:${article.tone.soft}; --accent:${article.tone.accent}`}
+                >
+                  <img
+                    src={hero.file}
+                    alt=""
+                    width={hero.width}
+                    height={hero.height}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </figure>
+              ))
+            }
+            <span class="journal-stack__seal">
+              <span>VP</span>
+              Journal
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journal-essays" aria-labelledby="essays-heading">
+      <div class="journal-shell">
+        <header class="journal-section-head">
+          <p class="journal-kicker">The essays</p>
+          <h2 id="essays-heading">Read by voice, not by template.</h2>
+          <p>
+            No shared article layout, no house typeface, no common palette. What connects the four pieces
+            is the subject — printed persuasion — and the rule that every image is credited, licensed and
+            linked back to its source.
+          </p>
+        </header>
+
+        <div class="journal-list">
+          {
+            posts.map(({ article, hero, href }) => (
+              <article
+                class:list={['journal-row', article.order % 2 === 0 && 'journal-row--flip']}
+                style={`--accent:${article.tone.accent}; --deep:${article.tone.deep}; --soft:${article.tone.soft}`}
+              >
+                <a class="journal-row__plate" href={href} aria-label={`Read ${article.cardTitle}`}>
+                  <span class="journal-row__num" aria-hidden="true">
+                    {String(article.order).padStart(2, '0')}
+                  </span>
+                  <span class="journal-row__mount">
+                    <img
+                      src={hero.file}
+                      alt={hero.alt}
+                      width={hero.width}
+                      height={hero.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span class="journal-row__stamp">{article.topic}</span>
+                </a>
+
+                <div class="journal-row__body">
+                  <p class="journal-row__meta">
+                    <span>{article.publishedLabel}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{article.readingMinutes} min read</span>
+                  </p>
+                  <h3 class="journal-row__title">
+                    <a href={href}>{article.cardTitle}</a>
+                  </h3>
+                  <p class="journal-row__deck">{article.deck}</p>
+
+                  <ul class="journal-row__points">
+                    {highlights[article.slug].map((point) => (
+                      <li>{point}</li>
+                    ))}
+                  </ul>
+
+                  <div class="journal-row__byline">
+                    <span
+                      class="journal-row__avatar"
+                      style={`background:${article.tone.accent}; color:${article.tone.onAccent}`}
+                      aria-hidden="true"
+                    >
+                      {article.author.initials}
+                    </span>
+                    <span class="journal-row__who">
+                      <strong>{article.author.name}</strong>
+                      <small>
+                        {article.author.role} · {article.author.location}
+                      </small>
+                    </span>
+                  </div>
+
+                  <a class="journal-row__cta" href={href}>
+                    Read the essay <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="journal-contributors" aria-labelledby="contributors-heading">
+      <div class="journal-shell">
+        <header class="journal-section-head">
+          <p class="journal-kicker">The contributors</p>
+          <h2 id="contributors-heading">Four desks, four obsessions.</h2>
+        </header>
+
+        <div class="journal-people">
+          {
+            posts.map(({ article, href }) => (
+              <article class="journal-person">
+                <span
+                  class="journal-person__avatar"
+                  style={`background:${article.tone.accent}; color:${article.tone.onAccent}`}
+                  aria-hidden="true"
+                >
+                  {article.author.initials}
+                </span>
+                <h3>{article.author.name}</h3>
+                <p class="journal-person__role">
+                  {article.author.role}
+                  <br />
+                  {article.author.location}
+                </p>
+                <p class="journal-person__bio">{article.author.bio}</p>
+                <a class="journal-person__link" href={href}>
+                  {article.cardTitle} <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="journal-notes" aria-labelledby="notes-heading">
+      <div class="journal-shell journal-notes__inner">
+        <div>
+          <p class="journal-kicker">About the plates</p>
+          <h2 id="notes-heading">Open collections, properly credited.</h2>
+        </div>
+        <div class="journal-notes__body">
+          <p>
+            Every poster in this issue is reproduced from an openly licensed museum or archive record and
+            hosted locally as an optimised JPEG. Metadata was verified at build time against the
+            <a href="https://api.europeana.eu/" target="_blank" rel="noopener noreferrer">Europeana Record API</a>,
+            the <a href="https://api.artic.edu/docs/" target="_blank" rel="noopener noreferrer">Art Institute of Chicago API</a>
+            and the <a href="https://commons.wikimedia.org/w/api.php" target="_blank" rel="noopener noreferrer">Wikimedia Commons API</a>,
+            using the reproducible <code>npm run fetch:blog</code> script.
+          </p>
+          <p>
+            The institutions range from the Rijksmuseum and the Albertina to the Art Institute of Chicago
+            and the Smithsonian. Most works are in the public domain; the ENIT Riviera poster is reproduced
+            under CC BY 2.0 and credited to its digitising photographer. Each article lists its sources,
+            licences and any attribution notes at the foot of the page.
+          </p>
+          <p class="journal-notes__fine">
+            Spot a credit that could be fuller? The archive’s <a href="/about/">about page</a> explains how the
+            records are assembled and how to get in touch.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .journal {
+    --j-max: 1240px;
+  }
+
+  .journal-shell {
+    margin-inline: auto;
+    max-width: var(--j-max);
+    padding-inline: 1.25rem;
+  }
+
+  .journal-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    justify-content: space-between;
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* Masthead ---------------------------------------------------------------- */
+
+  .journal-masthead {
+    padding: 2.25rem 0 3.5rem;
+  }
+
+  .journal-hero {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 2.75rem;
+  }
+
+  .journal-title {
+    margin: 1.25rem 0 0;
+    max-width: 13ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.9rem, 6.4vw, 5.6rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+  }
+
+  .journal-title em {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .journal-lede {
+    margin: 1.6rem 0 0;
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.72;
+  }
+
+  .journal-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin: 2.2rem 0 0;
+    max-width: 36rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .journal-stats dt {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .journal-stats dd {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .journal-stats dd.journal-stats__small {
+    font-size: 0.86rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  /* Poster stack (decorative) ---------------------------------------------- */
+
+  .journal-stack {
+    position: relative;
+    height: clamp(24rem, 44vw, 35rem);
+    margin-inline: auto;
+    max-width: 34rem;
+    width: 100%;
+  }
+
+  .journal-stack::before {
+    position: absolute;
+    inset: 12% 6% 10% 8%;
+    border: 1px solid var(--line);
+    content: '';
+    transform: rotate(-2deg);
+  }
+
+  .journal-stack__card {
+    position: absolute;
+    margin: 0;
+    padding: 0.6rem;
+    width: 41%;
+    background: var(--tint);
+    border-top: 4px solid var(--accent);
+    box-shadow: 0 28px 44px -28px rgba(0, 0, 0, 0.55);
+  }
+
+  .journal-stack__card img {
+    display: block;
+    height: auto;
+    width: 100%;
+    box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  .journal-stack__card--1 {
+    left: 4%;
+    top: 6%;
+    transform: rotate(-6deg);
+    z-index: 2;
+  }
+
+  .journal-stack__card--2 {
+    right: 2%;
+    top: 0;
+    transform: rotate(4.5deg);
+    z-index: 1;
+  }
+
+  .journal-stack__card--3 {
+    left: 12%;
+    bottom: 0;
+    transform: rotate(3deg);
+    z-index: 3;
+  }
+
+  .journal-stack__card--4 {
+    right: 4%;
+    bottom: 5%;
+    transform: rotate(-3.5deg);
+    z-index: 4;
+  }
+
+  .journal-stack__seal {
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    width: 5.6rem;
+    height: 5.6rem;
+    border-radius: 999px;
+    background: #1a140e;
+    color: #f6efe2;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-transform: uppercase;
+    transform: translate(-50%, -50%) rotate(-8deg);
+    box-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.7);
+  }
+
+  .journal-stack__seal span {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  /* Section heads ----------------------------------------------------------- */
+
+  .journal-section-head {
+    max-width: 46rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .journal-section-head h2 {
+    margin: 0.8rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .journal-section-head > p:last-child:not(.journal-kicker) {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  /* Essay rows -------------------------------------------------------------- */
+
+  .journal-essays {
+    padding: 3.5rem 0 4.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .journal-list {
+    display: grid;
+    gap: 4.25rem;
+  }
+
+  .journal-row {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .journal-row__plate {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 20rem;
+    padding: 3.25rem 2rem 2.5rem;
+    background: var(--soft);
+    color: #1d1712;
+    text-decoration: none;
+    overflow: hidden;
+  }
+
+  .journal-row__plate::before {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(color-mix(in srgb, var(--deep) 16%, transparent) 1px, transparent 1px);
+    background-size: 14px 14px;
+    content: '';
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .journal-row__num {
+    position: absolute;
+    left: 1.1rem;
+    top: 0.4rem;
+    color: var(--deep);
+    font-family: var(--font-display);
+    font-size: clamp(4.4rem, 9vw, 7.2rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    opacity: 0.9;
+  }
+
+  .journal-row__mount {
+    position: relative;
+    display: block;
+    max-width: 15.5rem;
+    padding: 0.7rem;
+    background: #fbf7ef;
+    box-shadow: 0 30px 46px -26px rgba(0, 0, 0, 0.6);
+    transform: rotate(-2deg);
+    transition: transform 350ms ease;
+  }
+
+  .journal-row--flip .journal-row__mount {
+    transform: rotate(2deg);
+  }
+
+  .journal-row__plate:hover .journal-row__mount {
+    transform: rotate(0deg) scale(1.02);
+  }
+
+  .journal-row__mount img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .journal-row__stamp {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    padding: 0.45rem 0.7rem;
+    background: var(--deep);
+    color: #fbf7ef;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .journal-row__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .journal-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .journal-row__title {
+    margin: 0.9rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.3vw, 2.9rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .journal-row__title a {
+    color: var(--ink);
+    text-decoration: none;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    transition: background-size 300ms ease;
+  }
+
+  .journal-row__title a:hover {
+    background-size: 100% 2px;
+  }
+
+  .journal-row__deck {
+    margin: 1.1rem 0 0;
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .journal-row__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.35rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .journal-row__points li {
+    padding: 0.36rem 0.62rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+
+  .journal-row__byline {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+  }
+
+  .journal-row__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .journal-row__who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+
+  .journal-row__who strong {
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .journal-row__who small {
+    color: var(--muted);
+    font-size: 0.74rem;
+  }
+
+  .journal-row__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.35rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--accent);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 160ms ease, gap 160ms ease;
+  }
+
+  .journal-row__cta:hover {
+    gap: 0.8rem;
+    color: var(--accent);
+  }
+
+  /* Contributors ------------------------------------------------------------ */
+
+  .journal-contributors {
+    padding: 3.75rem 0 4.25rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+  }
+
+  .journal-people {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .journal-person {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 70%, transparent);
+  }
+
+  .journal-person__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .journal-person h3 {
+    margin: 1rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .journal-person__role {
+    margin: 0.45rem 0 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .journal-person__bio {
+    margin: 0.9rem 0 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.68;
+  }
+
+  .journal-person__link {
+    margin-top: auto;
+    padding-top: 1.2rem;
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+
+  .journal-person__link:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* Notes ------------------------------------------------------------------- */
+
+  .journal-notes {
+    padding: 3.75rem 0 4.25rem;
+  }
+
+  .journal-notes h2 {
+    margin: 0.8rem 0 0;
+    max-width: 14ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+
+  .journal-notes__body p {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.78;
+  }
+
+  .journal-notes__body a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  .journal-notes__body code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .journal-notes__fine {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem !important;
+  }
+
+  @media (min-width: 640px) {
+    .journal-shell {
+      padding-inline: 2rem;
+    }
+
+    .journal-people {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .journal-masthead {
+      padding: 2.75rem 0 4.25rem;
+    }
+
+    .journal-hero {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 3.5rem;
+    }
+
+    .journal-row {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 4rem;
+    }
+
+    .journal-row--flip .journal-row__plate {
+      order: 2;
+    }
+
+    .journal-row--flip .journal-row__body {
+      order: 1;
+    }
+
+    .journal-row__plate {
+      min-height: 30rem;
+      padding: 3.5rem 2.5rem 2.75rem;
+    }
+
+    .journal-row__mount {
+      max-width: 19rem;
+    }
+
+    .journal-notes__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 3.5rem;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .journal-people {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .journal-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journal-kicker {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .journal-row__mount,
+    .journal-row__title a,
+    .journal-row__cta {
+      transition: none;
+    }
+  }
+</style>

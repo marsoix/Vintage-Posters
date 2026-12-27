@@ -1,0 +1,37 @@
+{
+  "name": "vintage-posters-archive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A static, SEO-friendly archive of vintage posters and advertisements built with Astro, React, TypeScript and Tailwind CSS.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview",
+    "fetch:data": "node scripts/fetch-europeana.mjs",
+    "fetch:blog": "node scripts/fetch-blog-assets.mjs",
+    "export:pinterest": "node scripts/export-pinterest-csv.js"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.0.0",
+    "@astrojs/sitemap": "^3.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^5.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "overrides": {
+    "@astrojs/astro2tsx": "0.1.5"
+  }
+}

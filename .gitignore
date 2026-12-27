@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Astro
+.astro/
+dist/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Tooling
+.wrangler/
+*.log
+.DS_Store
+Thumbs.db
